@@ -60,8 +60,19 @@ Custo por run: `calculateCostUsdCents(model, tokensIn, tokensOut)` em `cost.ts`.
 
 ## 3. Structured Prompt (editor SDR) — `structured_prompt_config`
 
-Compilado para `system_prompt` no save via `compileStructuredPrompt()`
-(`packages/shared/src/ai-agent/structured-prompt.ts:54-143`). Componentes:
+**Fonte da verdade (#504, jun/2026):** `structured_prompt_config` é a **fonte
+editável**; `system_prompt` é **PROJEÇÃO gerada no SERVIDOR** no save (`configs.ts`
+via `resolveSavedSystemPrompt` → `compileStructuredPrompt`). Se o structured tem
+conteúdo autorado, a projeção do servidor **vence** o `system_prompt` mandado pelo
+client (mata o drift). Structured vazio/ausente → mantém o `system_prompt` raw
+(template). **Runtime lê `system_prompt`** (não o raw). Dois avisos:
+- **Prompt por nó** (`node.data.system_prompt`, no canvas) é **eixo separado** —
+  concatenado com o global no runtime; não passa por esta compilação.
+- **Salve antes de testar:** Tester e runtime usam o `system_prompt` SALVO; edição
+  não-salva não é testada.
+
+Compilado via `compileStructuredPrompt()`
+(`packages/shared/src/ai-agent/structured-prompt.ts`). Componentes:
 
 1. **Identity** (6 campos, interpolados nas regras): `agent_name`, `company`, `segment`,
    `channel`, `region`, `goal`.
@@ -121,8 +132,9 @@ Modelo (adapte `profile_label`/empresa ao caso):
   - Nao explique demais nem prometa prazo de retorno. Use so quando for realmente fora do
     escopo — duvida comum sobre o produto continua no fluxo normal.
 
-Requer a tool `stop_agent` habilitada e no `enabled_tools` do flow, e `allow_human_handoff: true`
-nos guardrails (senao `stop_agent` vira no-op).
+Requer a tool `stop_agent` **habilitada** (`is_enabled=true` — o runtime auto-inclui).
+(Jul/2026: `allow_human_handoff` NÃO é mais pré-requisito — a coluna guardrails é ignorada
+pelo runtime e `stop_agent` funciona sempre; ver §9.)
 
 ### 3.3 Exemplos KNOWN-GOOD (copie a forma, adapte o conteudo)
 
@@ -272,6 +284,17 @@ Um-para-muitos com `agent_configs`. Campos: `name` (unico por agente, snake_case
 `additionalProperties:false`), `execution_mode` (`native` | `n8n_webhook` | `mcp`),
 `native_handler`, `webhook_url`/`webhook_secret`, `mcp_server_id`, `is_enabled`.
 
+> ⚠️ **Fonte da verdade das tools (#502) — NÃO oriente por `enabled_tools`:**
+> - **Ações determinísticas** (disparadas por edge, sem LLM) → **action nodes do canvas**.
+> - **Tools chamadas pelo LLM** (webhook custom tipo `cotar_plano` + nativas) → **`agent_tools.is_enabled`**.
+>   O runtime **auto-inclui** toda tool `native`/`n8n_webhook` com `is_enabled=true` da config
+>   (`loadEnabledTools`), independente do canvas. **É a fonte principal.**
+> - **`flowConfig.enabled_tools`** → **legacy/secundário**, NÃO é UI ativa (só round-trip do
+>   FlowCanvas + seed de template). Para native/webhook é redundante com o `is_enabled`.
+> - **Exceção MCP:** o auto-include NÃO cobre `execution_mode='mcp'` → **tools MCP só chegam ao LLM
+>   via `enabled_tools`**. Por isso ele **não pode ser removido** ainda. Detalhes em
+>   `docs/AI_AGENT_CONFIG_AUDIT.md §5.1`.
+
 ### Presets nativos por categoria (catalogo real em `tool-presets.ts`)
 - **Handoff:** `stop_agent`, `close_conversation`
 - **Transferencia:** `transfer_to_user`, `transfer_to_agent`
@@ -376,14 +399,25 @@ Arquivo: `validation.ts:14-37`.
 
 ## 9. Guardrails — `guardrails` (JSONB)
 
-| Campo | Default | Significado |
-|---|---|---|
-| `max_iterations` | 5 | Limite do loop de tool-use |
-| `timeout_seconds` | 30 | Wall-clock por run (1–300) |
-| `cost_ceiling_tokens` | 20000 | Orcamento tokens in+out por run |
-| `allow_human_handoff` | true | Se false, `stop_agent` vira no-op |
+> ⚠️ **ESTADO REAL (auditoria Flow Canvas, jul/2026) — a coluna `guardrails` é
+> 100% IGNORADA pelo runtime, INCLUSIVE `allow_human_handoff`.** `stop_agent`/
+> handoff SEMPRE funcionam (o handler não consulta o campo). Únicos usos vivos:
+> toggle da UI (RulesTab) + export JSON. NÃO diga ao cliente/monte agente
+> assumindo que qualquer campo daqui muda o comportamento.
 
-Aplicados em runtime, nao pelo LLM. `assertWithinCostLimits()` antes do run.
+| Campo | Default | Status | Significado real |
+|---|---|---|---|
+| `max_iterations` | 5 | 🔴 **LEGACY — não lido** | Runtime usa constante fixa `DEFAULT_MAX_ITERATIONS=20` (+ `MAX_LLM_TOOL_PINGPONG=5`) |
+| `timeout_seconds` | 30 | 🔴 **LEGACY — não lido** | Timeout entre nós = 30s fixo; chamada OpenAI = **60s + 1 retry** (jul/2026) |
+| `cost_ceiling_tokens` | 20000 | 🔴 **LEGACY — não lido** | Teto de custo REAL vem de `agent_cost_limits` + `agent_usage_daily` (não deste campo) |
+| `allow_human_handoff` | true | 🔴 **NÃO enforçado (jul/2026)** | `stop_agent` funciona independente do valor; o campo é só UI/export |
+
+**Limites reais hoje:**
+- **Iterações / timeout:** constantes FIXAS do runner (não configuráveis por agente).
+  Loop de 20 nós esgotado agora fecha o run como **`failed` (error_msg=hit_max_iterations)** — visível no Histórico.
+- **Custo:** `assertWithinCostLimits()` lê `agent_cost_limits` (por agente/org, diário/mensal) + `agent_usage_daily`. Configurável no **Admin** (não nos guardrails).
+
+Ligar os campos ao runtime = trabalho futuro (issue #499).
 
 ---
 
@@ -398,7 +432,9 @@ Aplicados em runtime, nao pelo LLM. `assertWithinCostLimits()` antes do run.
 - **Intent router** (opcional, env `NATIVE_AI_INTENT_ROUTING=1`): se nenhuma condicao bate,
   classifica a 1a msg com gpt-4o-mini contra o `description` dos secundarios. Fallback → primario.
 - **Transferencia agente→agente:** tool nativa `transfer_to_agent` (PR3, tool-presets.ts:106).
-  Input: `target_agent_name` (ou `agent_config_id`) + `reason`. Runtime: troca `config_id`,
+  Input: `target_agent_name` (ou `agent_config_id`) + `reason`. **Jul/2026: resolucao por nome e
+  EXATA case-insensitive** (substring so com candidato unico; ambiguo = erro) — instrua a IA/config
+  a usar o NOME EXATO do agente, nao um trecho. Runtime: troca `config_id`,
   zera `current_node_id` (entra pelo entry node do novo flow), `ai_control_epoch +1` (invalida runs
   em voo), **preserva** `history_summary` e `variables`, cancela follow-ups do anterior, audita em
   `agent_transfers` (migration 188). Alvo precisa estar `active` e ter flow.
@@ -416,7 +452,35 @@ Aplicados em runtime, nao pelo LLM. `assertWithinCostLimits()` antes do run.
 Nos: `entry`, `ai_agent`, `action`, `condition`. Gatilhos de entrada: `conversation_started`,
 `keyword_match`, `segment_entered`, `pipeline_stage_entered`, `appointment_created`,
 `appointment_confirmed`. Edges: `default` | `tool_success:<tool>` | `<handle>` (via `emit_event`).
-Max iteracoes do runner: 20. `enabled_tools` (JSONB) controla tools por flow.
+Max iteracoes do runner: 20. `enabled_tools` (JSONB) é a lista base do flow —
+**legacy/secundário**, NÃO a fonte principal de tools (ver §4: tools do LLM vêm de
+`agent_tools.is_enabled` auto-incluído; MCP é a exceção que ainda depende de `enabled_tools`).
+
+### 11.1 Atualizações jul/2026 (auditoria Flow Canvas, PRs #516-518)
+
+- **"Criar agendamento" (action node) agora é RELATIVO**: `offset_days` (0–365) +
+  `time_of_day` ("HH:mm") no fuso da org — "daqui a 2 dias às 14:00". Runtime resolve a cada
+  execução; horário de hoje já passado rola pro dia seguinte. `start_at` absoluto (legado)
+  segue aceito mas é ARMADILHA (todo lead no mesmo horário; passada a data, falha pra sempre) —
+  o form mostra aviso + botão de migrar. **Sempre monte flows novos com o relativo.**
+- **Card novo "Enviar template fixo"** (`send_template_message`) na paleta — envia template
+  `fixed_response` sem IA (antes o runtime existia mas o card não).
+- **Nó de IA expõe campos avançados**: `model` por passo (override do modelo do agente),
+  `required_fields` (chips Nome/Telefone/E-mail + campos custom) com saídas de
+  completo/incompleto. Edges `tool_success:<tool>` são VÁLIDAS na validação (antes falso aviso).
+- **Conditions**: `lead_custom_field_equals` referencia por **`field_key`** (slug estável;
+  `field_name` legado aceito); `has_tag` é case-insensitive. Ramo escolhido sem edge deixa
+  rastro (guardrail `condition_dead_branch`), não é mais fim mudo.
+- **Triggers de agenda disparam SOMENTE quando a IA cria/confirma** (tool/ação/tap no menu) —
+  criação/confirmação manual na Agenda NÃO dispara. `keyword_match` sem match ABSORVE a
+  mensagem (lead sem resposta) — use só em agente secundário dedicado; keywords vazias = warning.
+- **Stage-entry no bulk**: o diálogo único de lote dispara "Entrou em etapa" quando a flag org
+  `bulk_stage_entry_automation=true` (default OFF) e ≤50 leads — paridade com o bulk do Kanban.
+- **Tap do menu de horários funciona no caminho NATIVO** (booking determinístico) e o menu
+  enviado fica VISÍVEL no chat do CRM (persistido em messages).
+- **Importar fluxo (P1A)**: botão "Importar fluxo" no toolbar do canvas — só `persia.flow`
+  schema v1, preview antes de aplicar, IDs regenerados, refs de outra conta bloqueadas/limpas.
+  Exportar fluxo inclui `reference_names` (id→nome de etapas/segmentações/atendentes).
 
 ---
 
@@ -424,11 +488,12 @@ Max iteracoes do runner: 20. `enabled_tools` (JSONB) controla tools por flow.
 
 | Tabela | Conteudo |
 |---|---|
-| `agent_runs` | 1 por execucao inbound: status, model, tokens_in/out, cost_usd_cents, duration_ms, is_test |
-| `agent_steps` | 1 por chamada LLM/tool/guardrail: step_type, tool_id, native_handler, input, output |
+| `agent_runs` | 1 por execucao: status, model, tokens_in/out, cost_usd_cents, duration_ms, is_test. **Jul/2026: flows por evento CRM (stage/segment/agenda) TAMBÉM geram run** (antes eram invisíveis) |
+| `agent_steps` | 1 por chamada LLM/tool/guardrail/edge: step_type, input, output. **Jul/2026: LIGADO por default** (`AGENT_STEP_AUDIT !== "0"`; antes era opt-in que ninguém setava → AuditTab sempre vazio). `edge_traversed` persiste o caminho do grafo |
 | `agent_conversations` | Estado runtime: current_node_id, history_summary, variables, human_handoff_at |
 
-Filtre `is_test=true` (runs do simulador) dos dashboards.
+Filtre `is_test=true` (runs do simulador) dos dashboards. "Por que o agente fez X com o lead Y?"
+agora é respondível: AuditTab mostra os passos (LLM/tools/guardrails/caminho do grafo) por run.
 
 ---
 
@@ -450,12 +515,19 @@ Coisas que travam de verdade ao montar um agente, em ordem de quanto custam temp
 1. **Mudou JSON no PC ≠ mudou no agente.** Regras/Roteiro/Templates so valem apos
    **Importar JSON (Substituir) + Salvar o agente** no editor. Testar sem reimportar e o erro nº 1.
 2. **Simulador NAO chama webhook tool.** Em dry-run o runtime retorna stub `{simulated:true}`
-   (runner.ts ~1616) — nunca bate no n8n nem traz valor real. Webhook/MCP so executam em
-   **mensagem real**. Pra testar cotacao via tool, use o WhatsApp real, nao o Simulador.
-3. **Criar a tool ≠ tool disponivel pro LLM.** O runtime so expoe tools no `enabled_tools` do
-   FLOW (allowlist por canvas, persistido ao **salvar o canvas**). Excecao: tools `n8n_webhook`
-   com `is_enabled=true` sao auto-incluidas (jun/2026, runner.ts ~326) — mas isso e recente;
-   build antiga exige a tool no `enabled_tools`. Sintoma de tool ausente: agente diz "vou verificar".
+   — nunca bate no n8n nem traz valor real. Webhook/MCP so executam em **mensagem real**.
+   Pra testar cotacao via tool, use o WhatsApp real, nao o Simulador.
+   - **Jul/2026: o Tester agora TEM histórico de conversa de verdade** — o transcript é
+     persistido (messages do lead Tester) e cada turno vê os anteriores + summary, igual à
+     produção. Antes cada turno via só a mensagem atual (o rótulo "conversa fiel" mentia).
+     "Resetar" limpa o transcript.
+   - **Jul/2026: o Tester do ADMIN funciona** — a rota `/api/ai-agent/tester` aceita
+     `Bearer CRM_API_SECRET` + `org_id` (o "PR 2b"); exige o secret IGUAL nos dois serviços
+     do EasyPanel. Antes o admin mandava o Bearer, a rota ignorava e sempre falhava.
+3. **Criar a tool ≠ tool disponivel pro LLM.** Fonte VIVA: `agent_tools.is_enabled=true`
+   (native + n8n_webhook sao AUTO-INCLUIDAS pelo runner). `enabled_tools` do flow e
+   legacy/secundario — a UNICA coisa que ainda depende dele e tool **MCP** (o auto-include
+   nao cobre `execution_mode='mcp'`). Sintoma de tool ausente: agente diz "vou verificar".
    - **Onde se LIGA uma tool (UI real):** card **"Ferramentas do agente"** (`QuickToolsCard`) na
      aba **Regras** — 5 toggles: Etiquetar / Mover no funil / **Agendar reuniao** (= menu
      interativo `offer_appointment_slots`) / Enviar midia / Notificar equipe. **Nao existe modal
@@ -487,3 +559,69 @@ Coisas que travam de verdade ao montar um agente, em ordem de quanto custam temp
 9. **Fallback seguro:** quando a UI de tools/canvas esta capenga, o caminho confiavel e
    **fonte estruturada** (preco/regra no prompt) — funciona sem depender do allowlist/webhook.
    A tool de cotacao e o "ideal" so quando a plataforma suporta de ponta a ponta.
+
+---
+
+## 15. Consumir um EXPORT JSON do agente (schema V1) — decompor pros blocos
+
+Desde jul/2026 o CRM exporta a config do agente como JSON seguro (read-only, sem secrets).
+Sao 3 artefatos, cada um com `schema_version` (hoje `1`; se vier `> 1`, o mapa abaixo pode estar
+defasado — avise). O CRM roda `findSecretLeaks`/`assertNoSecrets` no servidor E no client antes de
+sair, entao o JSON **nunca traz** `webhook_secret`/token/MCP auth.
+
+| Artefato | `kind` | Onde exporta (produto) | Pra que serve |
+|---|---|---|---|
+| Agente | `persia.agent` | aba Historico → "Exportar agente" | clonar/versionar/recriar um agente |
+| Contexto p/ IA | `persia.agent_context` | aba Historico → "Exportar contexto para IA" | recursos REAIS da org p/ montar agente compativel |
+| Fluxo | `persia.flow` | canvas → botao "Exportar fluxo" | topologia do canvas (nodes/edges/handles) |
+
+### 15.1 O CONTEXTO e a fonte de verdade da org (melhor que os snapshots jun/2026)
+Quando o usuario colar um `persia.agent_context`, ele traz os valores REAIS e ATUAIS daquela org —
+use direto, **sem chutar e sem o aviso "jun/2026"**:
+- `org_resources.pipelines[].stages[]` (name + outcome) → nomes EXATOS p/ `move_pipeline_stage`.
+- `org_resources.tags[].name` → tags que EXISTEM p/ `add_tag`/`remove_tag` (nao invente fora dessa lista).
+- `org_resources.agenda_services[]` → `slug`/`name`/`duration_minutes`/`professionals[]` p/ agenda nativa.
+- `org_resources.lead_custom_fields[]` → `key` reais p/ `set_lead_custom_field` (se vier `[]`, a tool e inutil ate criar campos).
+- `native_tools[]` → tools nativas DISPONIVEIS com `input_schema` + `when_to_use` (catalogo VIVO — melhor que a secao 4).
+- `canvas_action_types[]` → action nodes do canvas com `required_fields`.
+- `webhook_tools[]` → tools custom (n8n) com `name`/`description`/`input_schema` (SEM secret).
+- `rules[]` → invariantes de arquitetura (structured e a fonte; enabled_tools e legacy; so `allow_human_handoff` e real; etc).
+- `products_services` → catalogo oficial; hoje volta `{items:[], note}` (nao ha catalogo no CRM — use `agenda_services`).
+
+### 15.2 Decompor um `persia.agent` de volta pros blocos importaveis
+O export JUNTA tudo num objeto; o EDITOR importa POR BLOCO (secao 3.1). Nunca cole o `persia.agent`
+inteiro no "Importar JSON" — os validadores por bloco rejeitam. Mapa de decomposicao:
+
+| No export (`persia.agent`) | Vira no editor | Como entra |
+|---|---|---|
+| `agent_config.structured_prompt_config.identity` (6 campos) | Cadastro | digitar |
+| `…structured_prompt_config.tone` + `.personality_traits` | Personalidade | digitar (preset + chips) |
+| `…structured_prompt_config.master_prompt` | Apresentacao | digitar (textarea) |
+| `…structured_prompt_config.commercial_rules` | Roteiro | **Importar JSON** (array; `id` ja vem, e opcional) |
+| `…structured_prompt_config.prohibited_actions` | Regras Gerais | **Importar JSON** (array de strings) |
+| `agent_config.message_templates` | Templates | **Importar JSON** (array; `no_split` e ignorado) |
+| `agent_config.structured_sources` | Fontes estruturadas | modal, 1 por vez |
+| `agent.tools[]` (SO os `is_enabled:true`) | Ferramentas | ligar no card/aba (secao 3.1/4) |
+| `agent_config.humanization_config` / `validation_config` / `debounce_window_ms` | Knobs | campos |
+| `agent_config.guardrails.allow_human_handoff` | Guardrail | so ESSE e real (os outros 3 sao legacy) |
+| `agent_config.new_lead_stage` / `on_appointment_created_stage` (StageRef) | knobs de etapa | por nome (secao 1) |
+| `agent.flow` (nodes/edges/`enabled_tool_names`) | Canvas | secao 11 + 15.3 |
+
+> Entregue os blocos SEPARADOS (roteiro.json, regras.json, templates.json) + os campos manuais em
+> texto — igual a secao 3.4. O export so poupa o trabalho de ESCREVER: voce recorta dele, valida
+> contra os shapes da secao 3.3, e entrega no formato de sempre.
+
+### 15.3 Caveats ao recriar a partir de um export
+- **`system_prompt_preview` e SO PREVIEW** — NAO cole como prompt. Reconstrua do `structured_prompt_config`
+  (o servidor recompila o `system_prompt` no save). Ver #504 / secao 3.
+- **Secrets foram removidos:** `tools[].webhook_secret` e sempre `null`. Ao recriar uma tool
+  `n8n_webhook`/`mcp`, o usuario RECADASTRA o secret/HMAC nos dois lados (secao 14.5).
+- **`flow.enabled_tool_names` e por NOME** (nao id) — ligue as tools pelo nome no destino.
+- **Tools nativas nao "importam"** — sao presets; ligue os toggles equivalentes (secao 4/14.3).
+- **Importar FLUXO ja existe no produto (P1A, jul/2026)**: botao "Importar fluxo" no toolbar do
+  canvas — aceita so `persia.flow` schema v1, mostra preview (nos/conexoes/acoes/tools/avisos),
+  regenera TODOS os ids ao aplicar e salva pelo saveFlow normal. Referencias de OUTRA conta:
+  entrada estrangeira = erro bloqueante; refs em conditions/actions sao limpas + aviso. O export
+  de fluxo agora traz `reference_names` (id→nome de etapas/segmentacoes/atendentes).
+  **Importar AGENTE COMPLETO continua manual**: voce decompoe o export (tabela 15.2) e o usuario
+  cola bloco a bloco no editor (Roteiro/Regras/Templates) + digita os campos manuais.

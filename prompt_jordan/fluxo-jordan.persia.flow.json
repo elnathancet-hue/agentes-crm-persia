@@ -1,0 +1,113 @@
+{
+  "kind": "persia.flow",
+  "schema_version": 1,
+  "entry_node_id": "entry-1",
+  "nodes": [
+    {
+      "id": "entry-1",
+      "type": "entry",
+      "position": { "x": -760, "y": 0 },
+      "data": {
+        "label": "Conversa iniciada",
+        "trigger": "conversation_started",
+        "config": {}
+      }
+    },
+    {
+      "id": "ai-1",
+      "type": "ai_agent",
+      "position": { "x": -260, "y": 0 },
+      "data": {
+        "label": "Jordan",
+        "system_prompt": "",
+        "instructions": [
+          {
+            "id": "evt-lead-perdido",
+            "description": "Quando o lead disser claramente que NÃO quer o plano, não tem interesse, ou trouxer assunto totalmente fora de plano de saúde. Isso marca o lead como perdido: move para a etapa Não quer e encerra o atendimento. NÃO usar para dúvida comum sobre plano (isso continua no atendimento normal).",
+            "output_handle": "lead_perdido"
+          },
+          {
+            "id": "evt-encerrar",
+            "description": "Quando precisar encerrar o atendimento passando para um humano SEM marcar como perdido: reativação de plano cancelado (depois que o lead enviar nome e data de nascimento), pedido de atendimento presencial, ou pedido para falar com uma pessoa/atendente. Só encerra, sem mover no funil.",
+            "output_handle": "encerrar"
+          }
+        ],
+        "no_split": false
+      }
+    },
+    {
+      "id": "act-move-nao-quer",
+      "type": "action",
+      "position": { "x": 300, "y": 220 },
+      "data": {
+        "label": "Mover para Não quer",
+        "action_type": "move_pipeline_stage",
+        "config": {
+          "pipeline_id": "39b6ad0a-5f10-4f9f-8089-36c7fa1e3316",
+          "stage_id": "f4c090ee-da5a-4aa3-8695-34d07759c7d2",
+          "stage_name": "Não quer"
+        }
+      }
+    },
+    {
+      "id": "act-stop-agent",
+      "type": "action",
+      "position": { "x": 760, "y": 60 },
+      "data": {
+        "label": "Pausar agente (passar para humano)",
+        "action_type": "stop_agent",
+        "config": {
+          "reason": "Encerramento: lead perdido, reativação ou pedido de atendimento humano."
+        }
+      }
+    }
+  ],
+  "edges": [
+    {
+      "id": "edge-entry-ai",
+      "source": "entry-1",
+      "target": "ai-1",
+      "sourceHandle": "default",
+      "targetHandle": "in"
+    },
+    {
+      "id": "edge-lead-perdido-move",
+      "source": "ai-1",
+      "target": "act-move-nao-quer",
+      "sourceHandle": "lead_perdido",
+      "targetHandle": "in"
+    },
+    {
+      "id": "edge-move-nao-quer-stop",
+      "source": "act-move-nao-quer",
+      "target": "act-stop-agent",
+      "sourceHandle": "default",
+      "targetHandle": "in"
+    },
+    {
+      "id": "edge-encerrar-stop",
+      "source": "ai-1",
+      "target": "act-stop-agent",
+      "sourceHandle": "encerrar",
+      "targetHandle": "in"
+    }
+  ],
+  "enabled_tool_names": ["add_tag", "move_pipeline_stage", "offer_appointment_slots", "emit_event"],
+  "viewport": { "x": 60, "y": 80, "zoom": 0.7 },
+  "reference_names": {
+    "pipelines": {
+      "39b6ad0a-5f10-4f9f-8089-36c7fa1e3316": "Funil Principal"
+    },
+    "stages": {
+      "2afa12dc-6033-4108-bcd9-edb599555428": "Novo",
+      "c7ef7fde-15fd-4f20-ba41-53447f0d5fe4": "Contato",
+      "dbfaa534-53f0-4d97-ae5a-a168a991dabe": "Proposta",
+      "94c86010-1e95-4405-a79e-42bd242ea9ad": "Negociacao",
+      "61b1c5e0-e99a-47b4-af9e-e84113f2bf1d": "Fechado",
+      "f4c090ee-da5a-4aa3-8695-34d07759c7d2": "Não quer"
+    },
+    "agenda_services": {
+      "reuniao-de-fechamento": "Reunião de fechamento"
+    }
+  }
+}

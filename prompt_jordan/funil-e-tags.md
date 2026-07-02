@@ -1,56 +1,50 @@
-# Jordan — Funil (Kanban) + Tags
+# Jordan — Funil, Tags e Agendamento
 
-Organização de leads adicionada ao roteiro do Jordan. Usa só as **2 tools de 1-clique**
-(`add_tag` = *Etiquetar lead*, `move_pipeline_stage` = *Mover no funil*), que funcionam
-**sem** a flag `native_agent_tools_ui`.
+Movimento de funil, tags e agendamento entregues pelo Jordan **via tool, durante a conversa**
+(a IA chama a ferramenta e continua falando). Assim ele nunca sai da conversa no meio e continua
+lendo a fonte de preços para cotar.
 
-## Como habilitar
-No agente Jordan → aba **Regras** → card **"Ferramentas do agente"** → ligar:
+> **Por que não é por `emit_event`/nós de ação no meio:** o `emit_event` tira a IA da conversa e
+> encerra o turno antes de cotar. Só os **encerramentos** (lead perdido / handoff) ficam como nós
+> de ação determinísticos no fim do fluxo.
+
+## Arquitetura
+- **Fluxo** ([fluxo-jordan.persia.flow.json](fluxo-jordan.persia.flow.json)): `entry → nó de IA` +
+  duas saídas terminais — `lead_perdido` → mover **Não quer** → `stop_agent`; `encerrar` → `stop_agent`.
+- **Roteiro** ([roteiro-de-abordagem (1).json](roteiro-de-abordagem%20(1).json)): manda a IA chamar
+  `add_tag` / `move_pipeline_stage` / `offer_appointment_slots` nas fases certas.
+
+## Como habilitar (card "Ferramentas do agente", aba Regras — toggles 1-clique)
 - **Etiquetar lead** (`add_tag`)
 - **Mover no funil** (`move_pipeline_stage`)
+- **Agendar reunião** (`offer_appointment_slots`)
 
-Depois **Salvar**. (Só referenciar no roteiro depois de ligadas — o roteiro já traz as chamadas.)
+Depois **Salvar**. `stop_agent` é feito pelos nós de ação do fluxo (não precisa como tool).
 
-## Funil (criar estas etapas no CRM, com os nomes EXATOS)
-1. **Novo Lead** — estado inicial (lead entra)
-2. **Qualificando** — coletando idade/perfil
-3. **Cotação Enviada** — valores apresentados
-4. **Em Negociação** — dúvidas / objeção
-5. **Documentação** — sinal de compra, docs pedidos
-6. **Fechado / Perdido** — contratou (humano assume) ou saiu do escopo
+## Nomes reais usados (precisam existir no CRM, exatamente assim)
+**Funil (etapas):** Novo · Contato · Proposta · Negociacao · Fechado · Não quer
+**Tags:** Novo Lead · qualificado · Interessado · Negociando · cliente-fechado · agendou-reuniao
+**Serviço de agenda:** `reuniao-de-fechamento` (Reunião de fechamento)
 
-> ⚠️ Os nomes usados em `move_pipeline_stage` precisam bater **exatamente** com os nomes
-> das etapas no CRM. Se você renomear no CRM, ajuste no roteiro.
+## Mapa (fase do roteiro → o que a IA chama)
+| Fase | Tag | Move | Agenda |
+|---|---|---|---|
+| 2 · Idade (início) | `Novo Lead` | `Contato` | — |
+| 4 · Perfil PF/PJ definido | `qualificado` | — | — |
+| 6/7 · Cotação apresentada | `Interessado` | `Proposta` | — |
+| 8 · Dúvidas/negociação | `Negociando` | `Negociacao` | — |
+| 9 · Agendar reunião | `agendou-reuniao` | — | `offer_appointment_slots` (reuniao-de-fechamento) |
+| 10 · Sinal de compra/docs | `cliente-fechado` | `Fechado` | — |
+| 11 · Reativação | — | — | encerra (handle `encerrar` → stop) |
+| 12 · Fora do escopo | — | `Não quer` (se perdido) | encerra (handle `lead_perdido`/`encerrar`) |
 
-## Tags (criar no CRM)
-| Grupo | Tags |
-|---|---|
-| Perfil | `pf` · `pj-mei` · `menor-de-idade` |
-| Obstetrícia | `com-obstetricia` · `sem-obstetricia` |
-| Interesse | `interesse-vital` · `interesse-superior` |
-| Sinal | `lead-quente` |
-| Objeção | `objecao-preco` · `objecao-vai-pensar` |
-| Situação | `reativacao` · `pediu-presencial` · `fora-escopo` |
+## Preço
+Continua via **fonte estruturada** (`precos.json` / `promocoes-junho-2026.json`). O Jordan lê a
+tabela — não usa a tool `cotar_plano` (n8n). Se o `cotar_plano` estiver habilitado no agente,
+**desligue**, para não competir com a leitura da fonte.
 
-## Onde cada tool dispara (mapeado nas fases do roteiro)
-| Fase | Tags | Move para |
-|---|---|---|
-| 2 · Idade | — | **Qualificando** |
-| 3 · Menor | `menor-de-idade`, `pf` | — |
-| 4 · PF ou PJ/MEI | `pf` **ou** `pj-mei` | — |
-| 5 · Obstetrícia | `com-obstetricia` / `sem-obstetricia` | — |
-| 6 · Cotação PF | `interesse-vital`/`superior` (se citar) | **Cotação Enviada** |
-| 7 · Cotação PJ | `interesse-vital`/`superior` (se citar) | **Cotação Enviada** |
-| 8 · Dúvidas/objeção | `objecao-preco` / `objecao-vai-pensar` | **Em Negociação** |
-| 10 · Documentos | `lead-quente` | **Documentação** |
-| 11 · Reativação | `reativacao` | — |
-| 12 · Fora do escopo | `pediu-presencial` / `fora-escopo` | **Fechado / Perdido** |
-
-> **Fechamento ganho:** quando o lead efetivamente contrata, quem move para uma etapa de
-> "Ganho" é o humano que assume após a Fase 10 (o Jordan não confirma contratação sozinho).
-> Se quiser uma etapa separada de **Ganho**, crie no CRM e mova manualmente no fechamento.
-
-## Nota
-Preço permanece via **fonte estruturada** (`precos.json` / `promocoes-junho-2026.json`) — o
-Jordan lê a tabela, não usa a tool de cotação n8n. Nada mais no agente foi alterado além
-das chamadas de tag/funil adicionadas às fases.
+## Como subir
+1. Ligar os 3 toggles acima + Salvar.
+2. Reimportar [roteiro-de-abordagem (1).json](roteiro-de-abordagem%20(1).json) (Importar JSON → Substituir) + Salvar.
+3. No canvas → **Importar fluxo** → [fluxo-jordan.persia.flow.json](fluxo-jordan.persia.flow.json) → preview → Substituir.
+4. Conferir que a fonte de preços está ativa e o `cotar_plano` está desligado.

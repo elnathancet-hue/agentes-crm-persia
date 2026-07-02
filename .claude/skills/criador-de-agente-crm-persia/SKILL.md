@@ -8,9 +8,12 @@ description: |
   debounce, humanizacao, validacao de resposta, flow canvas, multi-agente/roteamento,
   guardrails, ou escolha de modelo. Triggers: "criar agente", "configurar agente IA",
   "agente de WhatsApp", "chatbot do CRM", "prompt do agente", "SDR", "atendente virtual",
-  "agente nao responde", "humanizar agente", "followup", "ferramentas do agente".
+  "agente nao responde", "humanizar agente", "followup", "ferramentas do agente",
+  "clonar agente", "importar agente", "montar agente a partir de JSON/export",
+  "exportar agente/fluxo/contexto".
   Le references/config-completo.md ANTES de configurar — contem TODOS os campos,
-  limites e tabelas. Para a API WhatsApp por baixo, ver skill uazapi-specialist.
+  limites e tabelas (secao 15 = consumir os EXPORTS JSON schema V1). Para a API
+  WhatsApp por baixo, ver skill uazapi-specialist.
   Para o resto do sistema, ver squad-crm-persia.
 ---
 
@@ -40,6 +43,17 @@ nativas** a um `system_prompt` cru e gigante.
 > `references/config-completo.md` secao 3.1 (formas de import) e 3.3 (exemplos known-good) como
 > fonte de verdade, e avise o usuario que os limites numericos (ranges/defaults) refletem jun/2026
 > e podem ter mudado por migration.
+>
+> **Se o usuario colar um EXPORT JSON do agente** (`persia.agent_context` / `persia.agent` /
+> `persia.flow`, schema V1 — feature de jul/2026), ele e a fonte AUTORITATIVA e VIVA daquela org e
+> tem PRECEDENCIA sobre o snapshot jun/2026: o `persia.agent_context` traz funis/tags/
+> `agenda_services`/tools nativas/regras REAIS (use direto, sem o aviso "jun/2026"); o `persia.agent`
+> e um agente known-good pra clonar/adaptar. **Como ler cada artefato, decompor o `persia.agent` de
+> volta pros blocos do editor e os caveats (preview-only, secrets removidos, tool por nome):
+> `references/config-completo.md` secao 15.** Jul/2026: **importar FLUXO ja existe no produto**
+> (botao "Importar fluxo" no toolbar do canvas — preview antes de aplicar, ids regenerados,
+> referencias de outra conta bloqueadas/limpas). Importar AGENTE COMPLETO segue manual:
+> voce decompoe o export e o usuario cola bloco a bloco no editor.
 
 ---
 
@@ -87,7 +101,8 @@ fluxo comercial e proibicoes. Detalhes da compilacao em `references/config-compl
 > **Fase padrao OBRIGATORIA — "Fora do escopo" → `stop_agent`:** todo roteiro termina com uma
 > fase que, quando o lead foge do assunto comercial ou pede um humano, responde curto
 > (`Certo, ja ja damos continuidade por aqui.`) e chama `stop_agent`. Exige `stop_agent` habilitada
-> e `allow_human_handoff: true`. Texto-modelo pronto em `references/config-completo.md` secao 3.2.
+> (jul/2026: `allow_human_handoff` NÃO é mais pré-requisito — guardrails são ignorados pelo
+> runtime; ver secao 9). Texto-modelo pronto em `references/config-completo.md` secao 3.2.
 
 ### 4. Tools (o que faz o agente AGIR)
 Um agente que so conversa nao converte. Anexe **tools nativas** (catalogo completo em
@@ -163,10 +178,16 @@ Configure `humanization_config`:
   e mecanica completa em `references/config-completo.md` secao 10.
 
 ### 9. Guardrails e teste (sempre antes de ativar)
-- `guardrails`: `max_iterations` (~5), `timeout_seconds` (~30), `cost_ceiling_tokens` (~20000),
-  `allow_human_handoff`.
+- `guardrails`: **a coluna é 100% IGNORADA pelo runtime (jul/2026) — INCLUSIVE
+  `allow_human_handoff`** (`stop_agent`/handoff funcionam sempre; o campo é só UI/export).
+  Limites reais: constantes fixas do runner (20 nós, 30s entre nós, 5 ping-pongs, OpenAI 60s)
+  + custo via `agent_cost_limits`/`agent_usage_daily` no Admin. **Não prometa que ajustar
+  guardrails muda algo.** Ver `references/config-completo.md` secao 9.
 - **Teste no simulador** (`Tester`, dry-run) ANTES de `status: active`. Verifique: persona,
   uso correto das tools, respeito as proibicoes, tamanho das mensagens.
+  **Jul/2026: o Tester mantém HISTÓRICO real entre turnos** (transcript persistido; "Resetar"
+  limpa) — dá pra validar conversa multi-turno de verdade. O Tester do **admin** também
+  funciona (rota aceita `CRM_API_SECRET`). Webhook/MCP seguem NÃO executando em dry-run.
 
 ---
 
@@ -182,8 +203,9 @@ Antes de dar qualquer JSON pro usuario, confira item a item — e o que evita re
 - [ ] **Regras Gerais:** e um `array` de **strings** (nao objetos)?
 - [ ] **Templates:** cada um tem `key` (so `[a-z0-9_]`, sem espaco), `name`, `message`? `mode`
   valido? Nao contei com `no_split` no import (e ignorado)?
-- [ ] **Tools:** so as necessarias, `snake_case`, e estao no `enabled_tools` do flow? `stop_agent`
-  presente p/ a fase de escopo? Agenda nativa exige `agenda_services` + `availability_rules` (NAO
+- [ ] **Tools:** so as necessarias, `snake_case`, **habilitadas** (`agent_tools.is_enabled=true` — o
+  runtime auto-inclui; NAO orientar por `enabled_tools`, que e legacy/secundario, so MCP depende)?
+  `stop_agent` presente p/ a fase de escopo? Agenda nativa exige `agenda_services` + `availability_rules` (NAO
   `calendar_connection_id`); so `schedule_event` (Google) precisa de `calendar_connection_id`.
 - [ ] **Validacao:** `blocked_promises` cobre o que o agente nao pode prometer (preco/desconto/prazo)?
 - [ ] **Status `draft`** ate testar no Simulador? Lembrei que webhook/agendamento real so roda no
@@ -206,9 +228,15 @@ Se algum item falhar, o import quebra ou o agente se comporta mal. Nao entregue 
 1. `status` esta `active`? Feature flag `native_agent_enabled` ligada na org?
 2. Conversa pausada? (`human_handoff_at`, `auto_pause_minutes`, `pause_keywords`, `pause_segment_ids`).
 3. Fora do `business_hours`? Lead em `pause_segment_ids`?
-4. Debounce ainda na janela (`next_flush_at` no futuro)? Cron de flush rodando?
-5. Estourou `cost_ceiling_tokens` / `timeout_seconds`? Veja `agent_runs`/`agent_steps`.
-6. Roteamento: nenhuma `entry_condition` bateu e nao ha primario? Veja `references/config-completo.md`.
+4. Debounce ainda na janela (`next_flush_at` no futuro)? Cron de flush rodando? **Jul/2026: o
+   watchdog loga `ai_agent_cron_watchdog_stale_queue`** quando a fila está parada >5min com o
+   webhook vivo — procure isso nos logs do EasyPanel; o AgentHealthCard também acusa (check "cron").
+5. Estourou limite de custo? Veja `agent_cost_limits` + `agent_usage_daily` (NÃO o `cost_ceiling_tokens` da coluna guardrails, que é legacy/ignorado). Timeout/iterações são fixos no runner. Runs em `agent_runs`.
+6. **Jul/2026: run failed NÃO consome mais o lote** — o flush retenta com backoff de 2min por
+   até 15min (`ai_agent_flush_requeued` nos logs) e só então descarta com alerta
+   (`ai_agent_flush_dropped_after_retries`). Loop de nós fecha como `failed`
+   (error_msg=`hit_max_iterations`) — visível no Histórico do agente (steps agora ON por default).
+7. Roteamento: nenhuma `entry_condition` bateu e nao ha primario? Veja `references/config-completo.md`.
 
 ---
 
@@ -217,6 +245,7 @@ antes de afirmar valores.** O contrato em `packages/shared/src/ai-agent/` muda p
 
 > ⚠️ **Antes de debugar "nao funciona", leia a secao 14 (Gotchas / licoes de campo) do
 > `config-completo.md`.** As armadilhas mais comuns: editar JSON mas nao reimportar+salvar; o
-> Simulador nao chamar webhook tool (so em msg real); criar tool mas ela nao estar no `enabled_tools`
-> do flow; e o prompt mandar ler a fonte em vez de chamar a tool. Quando a UI de tools/canvas estiver
+> Simulador nao chamar webhook tool (so em msg real); criar tool mas ela ficar com `is_enabled=false`
+> (o runtime auto-inclui as `is_enabled=true`; `enabled_tools` e legacy/secundario — so MCP depende dele);
+> e o prompt mandar ler a fonte em vez de chamar a tool. Quando a UI de tools/canvas estiver
 > capenga, o caminho confiavel e **fonte estruturada** (preco/regra no prompt), nao a tool de webhook.
