@@ -1,0 +1,143 @@
+{
+  "documento": {
+    "titulo": "Promoções Humana Saúde - Piauí",
+    "referencia": "Julho de 2026",
+    "estado": "Piauí",
+    "registro_ans_operadora": "357511"
+  },
+  "ofertas": [
+    {
+      "id": "superior-r2-piaui-institucional",
+      "tipo": "apresentacao_institucional",
+      "produto": "Superior R2",
+      "segmento": null,
+      "titulo": "Um plano superior em cada detalhe",
+      "desconto": null,
+      "beneficios_destacados": [
+        "Reembolso de consultas",
+        "Hospitais de excelência",
+        "Ampla rede credenciada"
+      ],
+      "abrangencia_divulgada": "Piauí",
+      "validade": null,
+      "contato": {
+        "chamada": "Contrate agora",
+        "telefone": "4004-7901"
+      },
+      "observacao": "A peça não informa percentual de desconto nem período promocional."
+    },
+    {
+      "id": "coletivo-empresarial-30-porcento-6-mensalidades",
+      "tipo": "promocao",
+      "produto": "Portfólio vigente Humana Saúde",
+      "segmento": "Coletivo Empresarial",
+      "titulo": "O plano de saúde completo para você, sua família e seu negócio",
+      "descricao": "Condições especiais pensadas para empresas que valorizam o bem-estar de quem faz o seu negócio acontecer.",
+      "desconto": {
+        "tipo": "percentual",
+        "percentual": 30,
+        "aplicacao": "nas 6 primeiras mensalidades",
+        "cronograma": [
+          {
+            "mensalidade": 1,
+            "percentual_desconto": 30
+          },
+          {
+            "mensalidade": 2,
+            "percentual_desconto": 30
+          },
+          {
+            "mensalidade": 3,
+            "percentual_desconto": 30
+          },
+          {
+            "mensalidade": 4,
+            "percentual_desconto": 30
+          },
+          {
+            "mensalidade": 5,
+            "percentual_desconto": 30
+          },
+          {
+            "mensalidade": 6,
+            "percentual_desconto": 30
+          }
+        ]
+      },
+      "abrangencia": "Todo o estado do Piauí",
+      "validade_ate": "2026-07-31",
+      "modalidades_elegiveis": [
+        "CPB-Básica",
+        "CP-Completa"
+      ],
+      "porte": "PME Porte I",
+      "condicao_original": "Válida para todo o estado do Piauí até 31/07/2026 para todo o portfólio vigente nas modalidades CPB-Básica e CP-Completa PME Porte I."
+    },
+    {
+      "id": "individual-familiar-100-primeira-50-segunda",
+      "tipo": "promocao",
+      "produto": "Plano Individual/Familiar",
+      "segmento": "Individual/Familiar",
+      "titulo": "O plano de saúde completo para você, sua família e seu negócio",
+      "descricao": "Condições especiais para você que valoriza o bem-estar da sua família.",
+      "desconto": {
+        "tipo": "percentual_escalonado",
+        "aplicacao": "primeira e segunda mensalidades",
+        "cronograma": [
+          {
+            "mensalidade": 1,
+            "percentual_desconto": 100
+          },
+          {
+            "mensalidade": 2,
+            "percentual_desconto": 50
+          }
+        ]
+      },
+      "abrangencia": "Todo o estado do Piauí",
+      "validade_ate": "2026-07-31",
+      "modalidades_elegiveis": [
+        "CP-Completa"
+      ],
+      "condicao_original": "Válida para todo o estado do Piauí até 31/07/2026 na modalidade de coparticipação CP-Completa."
+    },
+    {
+      "id": "individual-familiar-20-porcento-4-mensalidades",
+      "tipo": "promocao",
+      "produto": "Plano Individual/Familiar",
+      "segmento": "Individual/Familiar",
+      "titulo": "O plano de saúde completo para você e sua família",
+      "descricao": "Condições especiais pensadas para cuidar de você e de quem mais importa: consultas, exames, hospitalizações e muito mais, com qualidade, agilidade e cobertura completa para o que realmente importa.",
+      "desconto": {
+        "tipo": "percentual",
+        "percentual": 20,
+        "aplicacao": "nas 4 primeiras mensalidades",
+        "cronograma": [
+          {
+            "mensalidade": 1,
+            "percentual_desconto": 20
+          },
+          {
+            "mensalidade": 2,
+            "percentual_desconto": 20
+          },
+          {
+            "mensalidade": 3,
+            "percentual_desconto": 20
+          },
+          {
+            "mensalidade": 4,
+            "percentual_desconto": 20
+          }
+        ]
+      },
+      "abrangencia": "Todo o estado do Piauí",
+      "validade_ate": "2026-07-31",
+      "modalidades_elegiveis": [
+        "CPB-Básica",
+        "CP-Completa"
+      ],
+      "condicao_original": "Válida para todo o estado do Piauí até 31/07/2026 nas modalidades de coparticipação CPB-Básica e CP-Completa."
+    }
+  ]
+}

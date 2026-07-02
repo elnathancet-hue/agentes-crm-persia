@@ -14,7 +14,7 @@
   {
     "id": "opq8ejmw",
     "title": "Fase 3 — Classificar menor de idade",
-    "description": "Se o beneficiário tiver de 0 a 17 anos, tratar sempre como Pessoa Física — mesmo se o responsável tiver CNPJ/MEI.\nNão perguntar CNPJ/MEI para menor.\nNão perguntar obstetrícia para menor.\nAvançar direto para cotação Pessoa Física.\nUsar `Humana Saúde — Tabela de preços` para consultar a faixa etária correta (tabela pf_vital_sem_obstetricia + pf_superior).",
+    "description": "Se o beneficiário tiver de 0 a 17 anos, tratar sempre como Pessoa Física — mesmo se o responsável tiver CNPJ/MEI.\nNão perguntar CNPJ/MEI para menor.\nNão perguntar obstetrícia para menor.\nAvançar direto para cotação Pessoa Física.\nUsar as fontes oficiais de preços de julho/2026, linhas VITAL PF SEM OBSTETRÍCIA e SUPERIOR PF (campo valor_saude), na faixa etária correta.",
     "profile_label": "Para essa idade, vou seguir como Pessoa Física."
   },
   {
@@ -26,25 +26,25 @@
   {
     "id": "04xvz9xj",
     "title": "Fase 5 — Perguntar obstetrícia",
-    "description": "Usar esta fase somente para Pessoa Física adulta (18 anos ou mais).\nNão usar para PJ/MEI.\nNão usar para menor de idade.\nAguardar resposta antes de apresentar valores.\nSe o lead quiser obstetrícia: usar a tabela `pf_vital_com_obstetricia`.\nSe o lead não quiser ou não precisar de obstetrícia: usar a tabela `pf_vital_sem_obstetricia`.\nPular esta fase se a preferência de obstetrícia já foi informada anteriormente na conversa.",
+    "description": "Usar esta fase somente para Pessoa Física adulta (18 anos ou mais).\nNão usar para PJ/MEI.\nNão usar para menor de idade.\nAguardar resposta antes de apresentar valores.\nSe o lead quiser obstetrícia: usar a linha VITAL PF COM OBSTETRÍCIA.\nSe o lead não quiser ou não precisar de obstetrícia: usar a linha VITAL PF SEM OBSTETRÍCIA.\nPular esta fase se a preferência de obstetrícia já foi informada anteriormente na conversa.",
     "profile_label": "Você quer o plano com cobertura obstétrica ou sem obstetrícia?"
   },
   {
     "id": "gjo64zqz",
     "title": "Fase 6 — Apresentar cotação Pessoa Física",
-    "description": "Consultar somente `Humana Saúde — Tabela de preços` para os valores.\nUsar a tabela correta conforme a idade e a resposta de obstetrícia da fase anterior (pf_vital_com_obstetricia ou pf_vital_sem_obstetricia, mais pf_superior).\nNunca inventar valores.\nApresentar Vital PF (todas as modalidades) e Superior PF (todas as modalidades).\nPara PF, sempre mostrar DOIS valores por plano: valor cheio e valor promocional.\nNunca apresentar apenas R$ X sem identificar o plano e a modalidade.\nEnviar TODA a cotação em UMA ÚNICA MENSAGEM — nunca picotar em bolhas separadas.\nFinalizar perguntando qual opção melhor atende o lead.",
+    "description": "Consultar somente as fontes oficiais de preços de julho/2026; nunca inventar nem calcular valores.\nUsar a linha VITAL PF (COM ou SEM obstetrícia, conforme a resposta da fase anterior) e a linha SUPERIOR PF, na faixa etária correta.\nApresentar o valor_saude (mensalidade) de cada modalidade: Enfermaria e Apartamento, nas coparticipações Básica e Completa.\nNunca apresentar apenas R$ X sem identificar linha, acomodação e coparticipação.\nEnviar TODA a cotação em UMA ÚNICA MENSAGEM — nunca picotar em bolhas separadas.\nMencionar a promoção de adesão de julho (Copay Completa: 1ª mensalidade grátis e 2ª pela metade; Copay Básica: 20% nas 4 primeiras) sem calcular o valor já com desconto.\nFinalizar perguntando qual opção melhor atende o lead.",
     "profile_label": "Vou te passar as opções de Pessoa Física para essa faixa etária."
   },
   {
     "id": "w7a9apj9",
     "title": "Fase 7 — Apresentar cotação PJ/MEI",
-    "description": "Consultar somente `Humana Saúde — Tabela de preços` para os valores PJ/MEI — tabela pj_by_age_band.\nNão usar tabelas de Pessoa Física.\nApresentar Vital PJ/MEI e Superior PJ/MEI com todas as modalidades da faixa etária.\nPJ tem valor único por plano — não usar os termos 'valor cheio' ou 'valor promocional'.\nApresentar como: valor PJ/MEI deste mês.\nEnviar TODA a cotação em UMA ÚNICA MENSAGEM — nunca picotar em bolhas separadas.\nFinalizar perguntando qual opção faz mais sentido para o perfil do lead.",
+    "description": "Consultar somente a fonte oficial de preços PME/PJ de julho/2026; nunca inventar nem calcular valores.\nUsar as linhas VITAL PME I e SUPERIOR PME I, na faixa etária correta, apresentando o valor_saude (mensalidade) de cada modalidade (Enfermaria e Apartamento, Copay Básica e Completa).\nNão usar as tabelas de Pessoa Física.\nEnviar TODA a cotação em UMA ÚNICA MENSAGEM — nunca picotar em bolhas separadas.\nMencionar a promoção PJ de julho: 30% de desconto nas 6 primeiras mensalidades.\nFinalizar perguntando qual opção faz mais sentido para o perfil do lead.",
     "profile_label": "Vou te passar as opções PJ/MEI para essa faixa etária."
   },
   {
     "id": "jwikz832",
     "title": "Fase 8 — Responder dúvidas comerciais",
-    "description": "Usar esta fase quando o lead perguntar sobre carência, rede credenciada, cobertura, coparticipação ou condições comerciais.\nConsultar as fontes estruturadas antes de responder — nunca responder de memória.\nUsar `Humana Saúde — Tabela de preços` quando a dúvida envolver plano, valor, faixa, carência ou rede credenciada.\nSe não tiver a informação na fonte: usar apenas a frase 'Vou verificar essa informação e já te aviso por aqui.' — nunca inventar.\nNão dizer que vai contatar hospital, clínica, maternidade ou parceiro.\nApós responder, retomar o fluxo comercial.",
+    "description": "Usar esta fase quando o lead perguntar sobre rede, onde o plano atende, cobertura, coparticipação ou condições comerciais.\nConsultar as fontes estruturadas antes de responder — nunca responder de memória.\nPara rede ou onde o plano atende, usar as abrangências (municípios) das fontes de preços.\nPara valores de coparticipação, usar a tabela de coparticipação das fontes de preços.\nPara CARÊNCIA: as fontes atuais não trazem carência; responder apenas 'Vou verificar essa informação e já te aviso por aqui.' e nunca inventar.\nNão dizer que vai contatar hospital, clínica, maternidade ou parceiro.\nApós responder, retomar o fluxo comercial.",
     "profile_label": "Vou verificar essa informação e já te aviso por aqui."
   },
   {
