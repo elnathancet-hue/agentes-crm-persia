@@ -1,0 +1,1837 @@
+{
+  "schema_version": "1.0",
+  "metadata": {
+    "titulo": "Portfólio Produtos PF Piauí",
+    "competencia": "2026-07",
+    "oferta_inicio": "2026-07-01",
+    "oferta_fim": "2026-07-31",
+    "estado_comercializacao": "Piauí",
+    "tipo_portfolio": "Pessoa Física",
+    "moeda": "BRL",
+    "fonte": "PRODUTOS_PF_PI_JULHO26.pdf",
+    "observacao": "Valores mensais transcritos das tabelas do portfólio. Campos nulos representam N/A no material.",
+    "inconsistencias_fonte": [
+      "Na página 5, o campo Tipo aparece sem valor; foi normalizado como Individual/Familiar por consistência com o portfólio PF e as demais páginas da mesma linha.",
+      "A página 25 mostra o registro ANS 496.999/23-5 para Odonto Pleno, enquanto rodapés das tabelas citam 497.003/23-9 para Humana Odonto Pleno PF.",
+      "O rodapé da página 24 menciona produto Superior, embora a tabela da página seja do plano Referência PF; os dados da tabela foram tratados como fonte principal."
+    ]
+  },
+  "planos_saude": [
+    {
+      "id": "vital-pf-sem-obstetricia-enfermaria-completa",
+      "linha": "VITAL PF SEM OBSTETRÍCIA",
+      "acomodacao": "ENFERMARIA",
+      "coparticipacao": "COMPLETA",
+      "registro_ans": "502.540/25-1",
+      "tipo_contratacao": "Individual/Familiar",
+      "segmentacao": "Ambulatorial + Hospitalar",
+      "obstetricia": false,
+      "abrangencia": "Timon (MA) e Teresina (PI)",
+      "pagina_fonte": 5,
+      "precos_mensais": [
+        {
+          "faixa_etaria": "00-18",
+          "idade_min": 0,
+          "idade_max": 18,
+          "valor_saude": 156.74,
+          "valor_combo_essencial": 143.21,
+          "valor_combo_odonto_pleno": 148.58
+        },
+        {
+          "faixa_etaria": "19-23",
+          "idade_min": 19,
+          "idade_max": 23,
+          "valor_saude": 172.43,
+          "valor_combo_essencial": 157.19,
+          "valor_combo_odonto_pleno": 162.56
+        },
+        {
+          "faixa_etaria": "24-28",
+          "idade_min": 24,
+          "idade_max": 28,
+          "valor_saude": 193.1,
+          "valor_combo_essencial": 175.61,
+          "valor_combo_odonto_pleno": 180.98
+        },
+        {
+          "faixa_etaria": "29-33",
+          "idade_min": 29,
+          "idade_max": 33,
+          "valor_saude": 220.13,
+          "valor_combo_essencial": 199.7,
+          "valor_combo_odonto_pleno": 205.07
+        },
+        {
+          "faixa_etaria": "34-38",
+          "idade_min": 34,
+          "idade_max": 38,
+          "valor_saude": 265.03,
+          "valor_combo_essencial": 239.71,
+          "valor_combo_odonto_pleno": 245.08
+        },
+        {
+          "faixa_etaria": "39-43",
+          "idade_min": 39,
+          "idade_max": 43,
+          "valor_saude": 323.06,
+          "valor_combo_essencial": 291.43,
+          "valor_combo_odonto_pleno": 296.8
+        },
+        {
+          "faixa_etaria": "44-48",
+          "idade_min": 44,
+          "idade_max": 48,
+          "valor_saude": 403.21,
+          "valor_combo_essencial": 362.85,
+          "valor_combo_odonto_pleno": 368.22
+        },
+        {
+          "faixa_etaria": "49-53",
+          "idade_min": 49,
+          "idade_max": 53,
+          "valor_saude": 522.53,
+          "valor_combo_essencial": 469.19,
+          "valor_combo_odonto_pleno": 474.56
+        },
+        {
+          "faixa_etaria": "54-58",
+          "idade_min": 54,
+          "idade_max": 58,
+          "valor_saude": 692.35,
+          "valor_combo_essencial": 620.52,
+          "valor_combo_odonto_pleno": 625.89
+        },
+        {
+          "faixa_etaria": "59+",
+          "idade_min": 59,
+          "idade_max": null,
+          "valor_saude": 928.47,
+          "valor_combo_essencial": 830.94,
+          "valor_combo_odonto_pleno": 836.31
+        }
+      ]
+    },
+    {
+      "id": "vital-pf-sem-obstetricia-enfermaria-basica",
+      "linha": "VITAL PF SEM OBSTETRÍCIA",
+      "acomodacao": "ENFERMARIA",
+      "coparticipacao": "BÁSICA",
+      "registro_ans": "502.540/25-1",
+      "tipo_contratacao": "Individual/Familiar",
+      "segmentacao": "Ambulatorial + Hospitalar",
+      "obstetricia": false,
+      "abrangencia": "Timon (MA) e Teresina (PI)",
+      "pagina_fonte": 6,
+      "precos_mensais": [
+        {
+          "faixa_etaria": "00-18",
+          "idade_min": 0,
+          "idade_max": 18,
+          "valor_saude": 184.68,
+          "valor_combo_essencial": 171.15,
+          "valor_combo_odonto_pleno": 176.52
+        },
+        {
+          "faixa_etaria": "19-23",
+          "idade_min": 19,
+          "idade_max": 23,
+          "valor_saude": 203.16,
+          "valor_combo_essencial": 187.92,
+          "valor_combo_odonto_pleno": 193.29
+        },
+        {
+          "faixa_etaria": "24-28",
+          "idade_min": 24,
+          "idade_max": 28,
+          "valor_saude": 227.52,
+          "valor_combo_essencial": 210.03,
+          "valor_combo_odonto_pleno": 215.4
+        },
+        {
+          "faixa_etaria": "29-33",
+          "idade_min": 29,
+          "idade_max": 33,
+          "valor_saude": 259.36,
+          "valor_combo_essencial": 238.93,
+          "valor_combo_odonto_pleno": 244.3
+        },
+        {
+          "faixa_etaria": "34-38",
+          "idade_min": 34,
+          "idade_max": 38,
+          "valor_saude": 312.27,
+          "valor_combo_essencial": 286.95,
+          "valor_combo_odonto_pleno": 292.32
+        },
+        {
+          "faixa_etaria": "39-43",
+          "idade_min": 39,
+          "idade_max": 43,
+          "valor_saude": 380.64,
+          "valor_combo_essencial": 349.01,
+          "valor_combo_odonto_pleno": 354.38
+        },
+        {
+          "faixa_etaria": "44-48",
+          "idade_min": 44,
+          "idade_max": 48,
+          "valor_saude": 475.06,
+          "valor_combo_essencial": 434.71,
+          "valor_combo_odonto_pleno": 440.08
+        },
+        {
+          "faixa_etaria": "49-53",
+          "idade_min": 49,
+          "idade_max": 53,
+          "valor_saude": 615.66,
+          "valor_combo_essencial": 562.32,
+          "valor_combo_odonto_pleno": 567.69
+        },
+        {
+          "faixa_etaria": "54-58",
+          "idade_min": 54,
+          "idade_max": 58,
+          "valor_saude": 815.75,
+          "valor_combo_essencial": 743.92,
+          "valor_combo_odonto_pleno": 749.29
+        },
+        {
+          "faixa_etaria": "59+",
+          "idade_min": 59,
+          "idade_max": null,
+          "valor_saude": 1093.94,
+          "valor_combo_essencial": 996.42,
+          "valor_combo_odonto_pleno": 1001.79
+        }
+      ]
+    },
+    {
+      "id": "vital-pf-sem-obstetricia-apartamento-completa",
+      "linha": "VITAL PF SEM OBSTETRÍCIA",
+      "acomodacao": "APARTAMENTO",
+      "coparticipacao": "COMPLETA",
+      "registro_ans": "502.541/25-9",
+      "tipo_contratacao": "Individual/Familiar",
+      "segmentacao": "Ambulatorial + Hospitalar",
+      "obstetricia": false,
+      "abrangencia": "Timon (MA) e Teresina (PI)",
+      "pagina_fonte": 7,
+      "precos_mensais": [
+        {
+          "faixa_etaria": "00-18",
+          "idade_min": 0,
+          "idade_max": 18,
+          "valor_saude": 190.72,
+          "valor_combo_essencial": 177.19,
+          "valor_combo_odonto_pleno": 182.56
+        },
+        {
+          "faixa_etaria": "19-23",
+          "idade_min": 19,
+          "idade_max": 23,
+          "valor_saude": 209.8,
+          "valor_combo_essencial": 194.56,
+          "valor_combo_odonto_pleno": 199.93
+        },
+        {
+          "faixa_etaria": "24-28",
+          "idade_min": 24,
+          "idade_max": 28,
+          "valor_saude": 234.95,
+          "valor_combo_essencial": 217.46,
+          "valor_combo_odonto_pleno": 222.83
+        },
+        {
+          "faixa_etaria": "29-33",
+          "idade_min": 29,
+          "idade_max": 33,
+          "valor_saude": 267.84,
+          "valor_combo_essencial": 247.41,
+          "valor_combo_odonto_pleno": 252.78
+        },
+        {
+          "faixa_etaria": "34-38",
+          "idade_min": 34,
+          "idade_max": 38,
+          "valor_saude": 322.46,
+          "valor_combo_essencial": 297.15,
+          "valor_combo_odonto_pleno": 302.52
+        },
+        {
+          "faixa_etaria": "39-43",
+          "idade_min": 39,
+          "idade_max": 43,
+          "valor_saude": 393.09,
+          "valor_combo_essencial": 361.46,
+          "valor_combo_odonto_pleno": 366.83
+        },
+        {
+          "faixa_etaria": "44-48",
+          "idade_min": 44,
+          "idade_max": 48,
+          "valor_saude": 490.6,
+          "valor_combo_essencial": 450.25,
+          "valor_combo_odonto_pleno": 455.62
+        },
+        {
+          "faixa_etaria": "49-53",
+          "idade_min": 49,
+          "idade_max": 53,
+          "valor_saude": 635.79,
+          "valor_combo_essencial": 582.45,
+          "valor_combo_odonto_pleno": 587.82
+        },
+        {
+          "faixa_etaria": "54-58",
+          "idade_min": 54,
+          "idade_max": 58,
+          "valor_saude": 842.41,
+          "valor_combo_essencial": 770.59,
+          "valor_combo_odonto_pleno": 775.96
+        },
+        {
+          "faixa_etaria": "59+",
+          "idade_min": 59,
+          "idade_max": null,
+          "valor_saude": 1129.71,
+          "valor_combo_essencial": 1032.19,
+          "valor_combo_odonto_pleno": 1037.56
+        }
+      ]
+    },
+    {
+      "id": "vital-pf-sem-obstetricia-apartamento-basica",
+      "linha": "VITAL PF SEM OBSTETRÍCIA",
+      "acomodacao": "APARTAMENTO",
+      "coparticipacao": "BÁSICA",
+      "registro_ans": "502.541/25-9",
+      "tipo_contratacao": "Individual/Familiar",
+      "segmentacao": "Ambulatorial + Hospitalar",
+      "obstetricia": false,
+      "abrangencia": "Timon (MA) e Teresina (PI)",
+      "pagina_fonte": 8,
+      "precos_mensais": [
+        {
+          "faixa_etaria": "00-18",
+          "idade_min": 0,
+          "idade_max": 18,
+          "valor_saude": 225.45,
+          "valor_combo_essencial": 211.92,
+          "valor_combo_odonto_pleno": 217.29
+        },
+        {
+          "faixa_etaria": "19-23",
+          "idade_min": 19,
+          "idade_max": 23,
+          "valor_saude": 248.01,
+          "valor_combo_essencial": 232.77,
+          "valor_combo_odonto_pleno": 238.14
+        },
+        {
+          "faixa_etaria": "24-28",
+          "idade_min": 24,
+          "idade_max": 28,
+          "valor_saude": 277.74,
+          "valor_combo_essencial": 260.25,
+          "valor_combo_odonto_pleno": 265.62
+        },
+        {
+          "faixa_etaria": "29-33",
+          "idade_min": 29,
+          "idade_max": 33,
+          "valor_saude": 316.62,
+          "valor_combo_essencial": 296.19,
+          "valor_combo_odonto_pleno": 301.56
+        },
+        {
+          "faixa_etaria": "34-38",
+          "idade_min": 34,
+          "idade_max": 38,
+          "valor_saude": 381.18,
+          "valor_combo_essencial": 355.87,
+          "valor_combo_odonto_pleno": 361.24
+        },
+        {
+          "faixa_etaria": "39-43",
+          "idade_min": 39,
+          "idade_max": 43,
+          "valor_saude": 464.68,
+          "valor_combo_essencial": 433.05,
+          "valor_combo_odonto_pleno": 438.42
+        },
+        {
+          "faixa_etaria": "44-48",
+          "idade_min": 44,
+          "idade_max": 48,
+          "valor_saude": 579.94,
+          "valor_combo_essencial": 539.59,
+          "valor_combo_odonto_pleno": 544.96
+        },
+        {
+          "faixa_etaria": "49-53",
+          "idade_min": 49,
+          "idade_max": 53,
+          "valor_saude": 751.57,
+          "valor_combo_essencial": 698.23,
+          "valor_combo_odonto_pleno": 703.6
+        },
+        {
+          "faixa_etaria": "54-58",
+          "idade_min": 54,
+          "idade_max": 58,
+          "valor_saude": 995.82,
+          "valor_combo_essencial": 924.0,
+          "valor_combo_odonto_pleno": 929.37
+        },
+        {
+          "faixa_etaria": "59+",
+          "idade_min": 59,
+          "idade_max": null,
+          "valor_saude": 1335.44,
+          "valor_combo_essencial": 1237.92,
+          "valor_combo_odonto_pleno": 1243.29
+        }
+      ]
+    },
+    {
+      "id": "vital-pf-com-obstetricia-enfermaria-completa",
+      "linha": "VITAL PF COM OBSTETRÍCIA",
+      "acomodacao": "ENFERMARIA",
+      "coparticipacao": "COMPLETA",
+      "registro_ans": "500.039/24-4",
+      "tipo_contratacao": "Individual/Familiar",
+      "segmentacao": "Ambulatorial + Hospitalar + Obstetrícia",
+      "obstetricia": true,
+      "abrangencia": "Timon (MA) e Teresina (PI)",
+      "pagina_fonte": 10,
+      "precos_mensais": [
+        {
+          "faixa_etaria": "00-18",
+          "idade_min": 0,
+          "idade_max": 18,
+          "valor_saude": 172.25,
+          "valor_combo_essencial": 158.72,
+          "valor_combo_odonto_pleno": 164.09
+        },
+        {
+          "faixa_etaria": "19-23",
+          "idade_min": 19,
+          "idade_max": 23,
+          "valor_saude": 189.49,
+          "valor_combo_essencial": 174.25,
+          "valor_combo_odonto_pleno": 179.62
+        },
+        {
+          "faixa_etaria": "24-28",
+          "idade_min": 24,
+          "idade_max": 28,
+          "valor_saude": 212.22,
+          "valor_combo_essencial": 194.73,
+          "valor_combo_odonto_pleno": 200.1
+        },
+        {
+          "faixa_etaria": "29-33",
+          "idade_min": 29,
+          "idade_max": 33,
+          "valor_saude": 241.93,
+          "valor_combo_essencial": 221.5,
+          "valor_combo_odonto_pleno": 226.87
+        },
+        {
+          "faixa_etaria": "34-38",
+          "idade_min": 34,
+          "idade_max": 38,
+          "valor_saude": 291.28,
+          "valor_combo_essencial": 265.96,
+          "valor_combo_odonto_pleno": 271.33
+        },
+        {
+          "faixa_etaria": "39-43",
+          "idade_min": 39,
+          "idade_max": 43,
+          "valor_saude": 355.08,
+          "valor_combo_essencial": 323.44,
+          "valor_combo_odonto_pleno": 328.81
+        },
+        {
+          "faixa_etaria": "44-48",
+          "idade_min": 44,
+          "idade_max": 48,
+          "valor_saude": 443.12,
+          "valor_combo_essencial": 402.76,
+          "valor_combo_odonto_pleno": 408.13
+        },
+        {
+          "faixa_etaria": "49-53",
+          "idade_min": 49,
+          "idade_max": 53,
+          "valor_saude": 574.3,
+          "valor_combo_essencial": 520.95,
+          "valor_combo_odonto_pleno": 526.32
+        },
+        {
+          "faixa_etaria": "54-58",
+          "idade_min": 54,
+          "idade_max": 58,
+          "valor_saude": 760.95,
+          "valor_combo_essencial": 689.11,
+          "valor_combo_odonto_pleno": 694.48
+        },
+        {
+          "faixa_etaria": "59+",
+          "idade_min": 59,
+          "idade_max": null,
+          "valor_saude": 1020.44,
+          "valor_combo_essencial": 922.9,
+          "valor_combo_odonto_pleno": 928.27
+        }
+      ]
+    },
+    {
+      "id": "vital-pf-com-obstetricia-enfermaria-basica",
+      "linha": "VITAL PF COM OBSTETRÍCIA",
+      "acomodacao": "ENFERMARIA",
+      "coparticipacao": "BÁSICA",
+      "registro_ans": "500.039/24-4",
+      "tipo_contratacao": "Individual/Familiar",
+      "segmentacao": "Ambulatorial + Hospitalar + Obstetrícia",
+      "obstetricia": true,
+      "abrangencia": "Timon (MA) e Teresina (PI)",
+      "pagina_fonte": 11,
+      "precos_mensais": [
+        {
+          "faixa_etaria": "00-18",
+          "idade_min": 0,
+          "idade_max": 18,
+          "valor_saude": 203.29,
+          "valor_combo_essencial": 189.76,
+          "valor_combo_odonto_pleno": 195.13
+        },
+        {
+          "faixa_etaria": "19-23",
+          "idade_min": 19,
+          "idade_max": 23,
+          "valor_saude": 223.63,
+          "valor_combo_essencial": 208.39,
+          "valor_combo_odonto_pleno": 213.76
+        },
+        {
+          "faixa_etaria": "24-28",
+          "idade_min": 24,
+          "idade_max": 28,
+          "valor_saude": 250.46,
+          "valor_combo_essencial": 232.97,
+          "valor_combo_odonto_pleno": 238.34
+        },
+        {
+          "faixa_etaria": "29-33",
+          "idade_min": 29,
+          "idade_max": 33,
+          "valor_saude": 285.52,
+          "valor_combo_essencial": 265.09,
+          "valor_combo_odonto_pleno": 270.46
+        },
+        {
+          "faixa_etaria": "34-38",
+          "idade_min": 34,
+          "idade_max": 38,
+          "valor_saude": 343.77,
+          "valor_combo_essencial": 318.45,
+          "valor_combo_odonto_pleno": 323.82
+        },
+        {
+          "faixa_etaria": "39-43",
+          "idade_min": 39,
+          "idade_max": 43,
+          "valor_saude": 419.06,
+          "valor_combo_essencial": 387.42,
+          "valor_combo_odonto_pleno": 392.79
+        },
+        {
+          "faixa_etaria": "44-48",
+          "idade_min": 44,
+          "idade_max": 48,
+          "valor_saude": 522.97,
+          "valor_combo_essencial": 482.61,
+          "valor_combo_odonto_pleno": 487.98
+        },
+        {
+          "faixa_etaria": "49-53",
+          "idade_min": 49,
+          "idade_max": 53,
+          "valor_saude": 677.78,
+          "valor_combo_essencial": 624.43,
+          "valor_combo_odonto_pleno": 629.8
+        },
+        {
+          "faixa_etaria": "54-58",
+          "idade_min": 54,
+          "idade_max": 58,
+          "valor_saude": 898.07,
+          "valor_combo_essencial": 826.23,
+          "valor_combo_odonto_pleno": 831.6
+        },
+        {
+          "faixa_etaria": "59+",
+          "idade_min": 59,
+          "idade_max": null,
+          "valor_saude": 1204.3,
+          "valor_combo_essencial": 1106.77,
+          "valor_combo_odonto_pleno": 1112.14
+        }
+      ]
+    },
+    {
+      "id": "vital-pf-com-obstetricia-apartamento-completa",
+      "linha": "VITAL PF COM OBSTETRÍCIA",
+      "acomodacao": "APARTAMENTO",
+      "coparticipacao": "COMPLETA",
+      "registro_ans": "500.038/24-6",
+      "tipo_contratacao": "Individual/Familiar",
+      "segmentacao": "Ambulatorial + Hospitalar + Obstetrícia",
+      "obstetricia": true,
+      "abrangencia": "Timon (MA) e Teresina (PI)",
+      "pagina_fonte": 12,
+      "precos_mensais": [
+        {
+          "faixa_etaria": "00-18",
+          "idade_min": 0,
+          "idade_max": 18,
+          "valor_saude": 201.14,
+          "valor_combo_essencial": 187.61,
+          "valor_combo_odonto_pleno": 192.98
+        },
+        {
+          "faixa_etaria": "19-23",
+          "idade_min": 19,
+          "idade_max": 23,
+          "valor_saude": 221.26,
+          "valor_combo_essencial": 206.02,
+          "valor_combo_odonto_pleno": 211.39
+        },
+        {
+          "faixa_etaria": "24-28",
+          "idade_min": 24,
+          "idade_max": 28,
+          "valor_saude": 247.81,
+          "valor_combo_essencial": 230.32,
+          "valor_combo_odonto_pleno": 235.69
+        },
+        {
+          "faixa_etaria": "29-33",
+          "idade_min": 29,
+          "idade_max": 33,
+          "valor_saude": 282.49,
+          "valor_combo_essencial": 262.06,
+          "valor_combo_odonto_pleno": 267.43
+        },
+        {
+          "faixa_etaria": "34-38",
+          "idade_min": 34,
+          "idade_max": 38,
+          "valor_saude": 340.13,
+          "valor_combo_essencial": 314.81,
+          "valor_combo_odonto_pleno": 320.18
+        },
+        {
+          "faixa_etaria": "39-43",
+          "idade_min": 39,
+          "idade_max": 43,
+          "valor_saude": 414.62,
+          "valor_combo_essencial": 382.98,
+          "valor_combo_odonto_pleno": 388.35
+        },
+        {
+          "faixa_etaria": "44-48",
+          "idade_min": 44,
+          "idade_max": 48,
+          "valor_saude": 517.45,
+          "valor_combo_essencial": 477.09,
+          "valor_combo_odonto_pleno": 482.46
+        },
+        {
+          "faixa_etaria": "49-53",
+          "idade_min": 49,
+          "idade_max": 53,
+          "valor_saude": 670.61,
+          "valor_combo_essencial": 617.26,
+          "valor_combo_odonto_pleno": 622.63
+        },
+        {
+          "faixa_etaria": "54-58",
+          "idade_min": 54,
+          "idade_max": 58,
+          "valor_saude": 888.55,
+          "valor_combo_essencial": 816.72,
+          "valor_combo_odonto_pleno": 822.09
+        },
+        {
+          "faixa_etaria": "59+",
+          "idade_min": 59,
+          "idade_max": null,
+          "valor_saude": 1191.54,
+          "valor_combo_essencial": 1094.01,
+          "valor_combo_odonto_pleno": 1099.38
+        }
+      ]
+    },
+    {
+      "id": "vital-pf-com-obstetricia-apartamento-basica",
+      "linha": "VITAL PF COM OBSTETRÍCIA",
+      "acomodacao": "APARTAMENTO",
+      "coparticipacao": "BÁSICA",
+      "registro_ans": "500.038/24-6",
+      "tipo_contratacao": "Individual/Familiar",
+      "segmentacao": "Ambulatorial + Hospitalar + Obstetrícia",
+      "obstetricia": true,
+      "abrangencia": "Timon (MA) e Teresina (PI)",
+      "pagina_fonte": 13,
+      "precos_mensais": [
+        {
+          "faixa_etaria": "00-18",
+          "idade_min": 0,
+          "idade_max": 18,
+          "valor_saude": 237.96,
+          "valor_combo_essencial": 224.43,
+          "valor_combo_odonto_pleno": 229.8
+        },
+        {
+          "faixa_etaria": "19-23",
+          "idade_min": 19,
+          "idade_max": 23,
+          "valor_saude": 261.76,
+          "valor_combo_essencial": 246.52,
+          "valor_combo_odonto_pleno": 251.89
+        },
+        {
+          "faixa_etaria": "24-28",
+          "idade_min": 24,
+          "idade_max": 28,
+          "valor_saude": 293.17,
+          "valor_combo_essencial": 275.68,
+          "valor_combo_odonto_pleno": 281.05
+        },
+        {
+          "faixa_etaria": "29-33",
+          "idade_min": 29,
+          "idade_max": 33,
+          "valor_saude": 334.2,
+          "valor_combo_essencial": 313.77,
+          "valor_combo_odonto_pleno": 319.14
+        },
+        {
+          "faixa_etaria": "34-38",
+          "idade_min": 34,
+          "idade_max": 38,
+          "valor_saude": 402.39,
+          "valor_combo_essencial": 377.07,
+          "valor_combo_odonto_pleno": 382.44
+        },
+        {
+          "faixa_etaria": "39-43",
+          "idade_min": 39,
+          "idade_max": 43,
+          "valor_saude": 490.51,
+          "valor_combo_essencial": 458.87,
+          "valor_combo_odonto_pleno": 464.24
+        },
+        {
+          "faixa_etaria": "44-48",
+          "idade_min": 44,
+          "idade_max": 48,
+          "valor_saude": 612.16,
+          "valor_combo_essencial": 571.8,
+          "valor_combo_odonto_pleno": 577.17
+        },
+        {
+          "faixa_etaria": "49-53",
+          "idade_min": 49,
+          "idade_max": 53,
+          "valor_saude": 793.36,
+          "valor_combo_essencial": 740.01,
+          "valor_combo_odonto_pleno": 745.38
+        },
+        {
+          "faixa_etaria": "54-58",
+          "idade_min": 54,
+          "idade_max": 58,
+          "valor_saude": 1051.19,
+          "valor_combo_essencial": 979.36,
+          "valor_combo_odonto_pleno": 984.73
+        },
+        {
+          "faixa_etaria": "59+",
+          "idade_min": 59,
+          "idade_max": null,
+          "valor_saude": 1409.64,
+          "valor_combo_essencial": 1312.11,
+          "valor_combo_odonto_pleno": 1317.48
+        }
+      ]
+    },
+    {
+      "id": "ideal-pf-enfermaria-completa",
+      "linha": "IDEAL PF",
+      "acomodacao": "ENFERMARIA",
+      "coparticipacao": "COMPLETA",
+      "registro_ans": "502.545/25-1",
+      "tipo_contratacao": "Individual/Familiar",
+      "segmentacao": "Ambulatorial + Hospitalar + Obstetrícia",
+      "obstetricia": true,
+      "abrangencia": "Grupo de Municípios",
+      "pagina_fonte": 15,
+      "precos_mensais": [
+        {
+          "faixa_etaria": "00-18",
+          "idade_min": 0,
+          "idade_max": 18,
+          "valor_saude": 225.07,
+          "valor_combo_essencial": 211.54,
+          "valor_combo_odonto_pleno": 216.91
+        },
+        {
+          "faixa_etaria": "19-23",
+          "idade_min": 19,
+          "idade_max": 23,
+          "valor_saude": 247.59,
+          "valor_combo_essencial": 232.35,
+          "valor_combo_odonto_pleno": 237.72
+        },
+        {
+          "faixa_etaria": "24-28",
+          "idade_min": 24,
+          "idade_max": 28,
+          "valor_saude": 277.24,
+          "valor_combo_essencial": 259.76,
+          "valor_combo_odonto_pleno": 265.13
+        },
+        {
+          "faixa_etaria": "29-33",
+          "idade_min": 29,
+          "idade_max": 33,
+          "valor_saude": 316.07,
+          "valor_combo_essencial": 295.64,
+          "valor_combo_odonto_pleno": 301.01
+        },
+        {
+          "faixa_etaria": "34-38",
+          "idade_min": 34,
+          "idade_max": 38,
+          "valor_saude": 380.52,
+          "valor_combo_essencial": 355.21,
+          "valor_combo_odonto_pleno": 360.58
+        },
+        {
+          "faixa_etaria": "39-43",
+          "idade_min": 39,
+          "idade_max": 43,
+          "valor_saude": 463.88,
+          "valor_combo_essencial": 432.25,
+          "valor_combo_odonto_pleno": 437.62
+        },
+        {
+          "faixa_etaria": "44-48",
+          "idade_min": 44,
+          "idade_max": 48,
+          "valor_saude": 578.95,
+          "valor_combo_essencial": 538.6,
+          "valor_combo_odonto_pleno": 543.97
+        },
+        {
+          "faixa_etaria": "49-53",
+          "idade_min": 49,
+          "idade_max": 53,
+          "valor_saude": 750.28,
+          "valor_combo_essencial": 696.94,
+          "valor_combo_odonto_pleno": 702.31
+        },
+        {
+          "faixa_etaria": "54-58",
+          "idade_min": 54,
+          "idade_max": 58,
+          "valor_saude": 994.12,
+          "valor_combo_essencial": 922.3,
+          "valor_combo_odonto_pleno": 927.67
+        },
+        {
+          "faixa_etaria": "59+",
+          "idade_min": 59,
+          "idade_max": null,
+          "valor_saude": 1333.16,
+          "valor_combo_essencial": 1235.64,
+          "valor_combo_odonto_pleno": 1241.01
+        }
+      ]
+    },
+    {
+      "id": "ideal-pf-enfermaria-basica",
+      "linha": "IDEAL PF",
+      "acomodacao": "ENFERMARIA",
+      "coparticipacao": "BÁSICA",
+      "registro_ans": "502.545/25-1",
+      "tipo_contratacao": "Individual/Familiar",
+      "segmentacao": "Ambulatorial + Hospitalar + Obstetrícia",
+      "obstetricia": true,
+      "abrangencia": "Grupo de Municípios",
+      "pagina_fonte": 16,
+      "precos_mensais": [
+        {
+          "faixa_etaria": "00-18",
+          "idade_min": 0,
+          "idade_max": 18,
+          "valor_saude": 266.67,
+          "valor_combo_essencial": 253.14,
+          "valor_combo_odonto_pleno": 258.51
+        },
+        {
+          "faixa_etaria": "19-23",
+          "idade_min": 19,
+          "idade_max": 23,
+          "valor_saude": 293.35,
+          "valor_combo_essencial": 278.11,
+          "valor_combo_odonto_pleno": 283.48
+        },
+        {
+          "faixa_etaria": "24-28",
+          "idade_min": 24,
+          "idade_max": 28,
+          "valor_saude": 328.5,
+          "valor_combo_essencial": 311.01,
+          "valor_combo_odonto_pleno": 316.38
+        },
+        {
+          "faixa_etaria": "29-33",
+          "idade_min": 29,
+          "idade_max": 33,
+          "valor_saude": 374.49,
+          "valor_combo_essencial": 354.06,
+          "valor_combo_odonto_pleno": 359.43
+        },
+        {
+          "faixa_etaria": "34-38",
+          "idade_min": 34,
+          "idade_max": 38,
+          "valor_saude": 450.86,
+          "valor_combo_essencial": 425.55,
+          "valor_combo_odonto_pleno": 430.92
+        },
+        {
+          "faixa_etaria": "39-43",
+          "idade_min": 39,
+          "idade_max": 43,
+          "valor_saude": 549.62,
+          "valor_combo_essencial": 517.99,
+          "valor_combo_odonto_pleno": 523.36
+        },
+        {
+          "faixa_etaria": "44-48",
+          "idade_min": 44,
+          "idade_max": 48,
+          "valor_saude": 685.96,
+          "valor_combo_essencial": 645.61,
+          "valor_combo_odonto_pleno": 650.98
+        },
+        {
+          "faixa_etaria": "49-53",
+          "idade_min": 49,
+          "idade_max": 53,
+          "valor_saude": 888.96,
+          "valor_combo_essencial": 835.62,
+          "valor_combo_odonto_pleno": 840.99
+        },
+        {
+          "faixa_etaria": "54-58",
+          "idade_min": 54,
+          "idade_max": 58,
+          "valor_saude": 1177.87,
+          "valor_combo_essencial": 1106.05,
+          "valor_combo_odonto_pleno": 1111.42
+        },
+        {
+          "faixa_etaria": "59+",
+          "idade_min": 59,
+          "idade_max": null,
+          "valor_saude": 1579.58,
+          "valor_combo_essencial": 1482.06,
+          "valor_combo_odonto_pleno": 1487.43
+        }
+      ]
+    },
+    {
+      "id": "ideal-pf-apartamento-completa",
+      "linha": "IDEAL PF",
+      "acomodacao": "APARTAMENTO",
+      "coparticipacao": "COMPLETA",
+      "registro_ans": "502.546/25-0",
+      "tipo_contratacao": "Individual/Familiar",
+      "segmentacao": "Ambulatorial + Hospitalar + Obstetrícia",
+      "obstetricia": true,
+      "abrangencia": "Grupo de Municípios",
+      "pagina_fonte": 17,
+      "precos_mensais": [
+        {
+          "faixa_etaria": "00-18",
+          "idade_min": 0,
+          "idade_max": 18,
+          "valor_saude": 275.66,
+          "valor_combo_essencial": 262.13,
+          "valor_combo_odonto_pleno": 267.5
+        },
+        {
+          "faixa_etaria": "19-23",
+          "idade_min": 19,
+          "idade_max": 23,
+          "valor_saude": 303.24,
+          "valor_combo_essencial": 288.0,
+          "valor_combo_odonto_pleno": 293.37
+        },
+        {
+          "faixa_etaria": "24-28",
+          "idade_min": 24,
+          "idade_max": 28,
+          "valor_saude": 339.58,
+          "valor_combo_essencial": 322.09,
+          "valor_combo_odonto_pleno": 327.46
+        },
+        {
+          "faixa_etaria": "29-33",
+          "idade_min": 29,
+          "idade_max": 33,
+          "valor_saude": 387.13,
+          "valor_combo_essencial": 366.7,
+          "valor_combo_odonto_pleno": 372.07
+        },
+        {
+          "faixa_etaria": "34-38",
+          "idade_min": 34,
+          "idade_max": 38,
+          "valor_saude": 466.08,
+          "valor_combo_essencial": 440.77,
+          "valor_combo_odonto_pleno": 446.14
+        },
+        {
+          "faixa_etaria": "39-43",
+          "idade_min": 39,
+          "idade_max": 43,
+          "valor_saude": 568.18,
+          "valor_combo_essencial": 536.55,
+          "valor_combo_odonto_pleno": 541.92
+        },
+        {
+          "faixa_etaria": "44-48",
+          "idade_min": 44,
+          "idade_max": 48,
+          "valor_saude": 709.12,
+          "valor_combo_essencial": 668.76,
+          "valor_combo_odonto_pleno": 674.13
+        },
+        {
+          "faixa_etaria": "49-53",
+          "idade_min": 49,
+          "idade_max": 53,
+          "valor_saude": 918.98,
+          "valor_combo_essencial": 865.64,
+          "valor_combo_odonto_pleno": 871.01
+        },
+        {
+          "faixa_etaria": "54-58",
+          "idade_min": 54,
+          "idade_max": 58,
+          "valor_saude": 1217.65,
+          "valor_combo_essencial": 1145.82,
+          "valor_combo_odonto_pleno": 1151.19
+        },
+        {
+          "faixa_etaria": "59+",
+          "idade_min": 59,
+          "idade_max": null,
+          "valor_saude": 1632.94,
+          "valor_combo_essencial": 1535.41,
+          "valor_combo_odonto_pleno": 1540.78
+        }
+      ]
+    },
+    {
+      "id": "ideal-pf-apartamento-basica",
+      "linha": "IDEAL PF",
+      "acomodacao": "APARTAMENTO",
+      "coparticipacao": "BÁSICA",
+      "registro_ans": "502.546/25-0",
+      "tipo_contratacao": "Individual/Familiar",
+      "segmentacao": "Ambulatorial + Hospitalar + Obstetrícia",
+      "obstetricia": true,
+      "abrangencia": "Grupo de Municípios",
+      "pagina_fonte": 18,
+      "precos_mensais": [
+        {
+          "faixa_etaria": "00-18",
+          "idade_min": 0,
+          "idade_max": 18,
+          "valor_saude": 342.9,
+          "valor_combo_essencial": 313.85,
+          "valor_combo_odonto_pleno": 319.22
+        },
+        {
+          "faixa_etaria": "19-23",
+          "idade_min": 19,
+          "idade_max": 23,
+          "valor_saude": 377.2,
+          "valor_combo_essencial": 344.89,
+          "valor_combo_odonto_pleno": 350.26
+        },
+        {
+          "faixa_etaria": "24-28",
+          "idade_min": 24,
+          "idade_max": 28,
+          "valor_saude": 422.41,
+          "valor_combo_essencial": 385.8,
+          "valor_combo_odonto_pleno": 391.17
+        },
+        {
+          "faixa_etaria": "29-33",
+          "idade_min": 29,
+          "idade_max": 33,
+          "valor_saude": 481.55,
+          "valor_combo_essencial": 439.33,
+          "valor_combo_odonto_pleno": 444.7
+        },
+        {
+          "faixa_etaria": "34-38",
+          "idade_min": 34,
+          "idade_max": 38,
+          "valor_saude": 579.76,
+          "valor_combo_essencial": 528.22,
+          "valor_combo_odonto_pleno": 533.59
+        },
+        {
+          "faixa_etaria": "39-43",
+          "idade_min": 39,
+          "idade_max": 43,
+          "valor_saude": 706.77,
+          "valor_combo_essencial": 643.15,
+          "valor_combo_odonto_pleno": 648.52
+        },
+        {
+          "faixa_etaria": "44-48",
+          "idade_min": 44,
+          "idade_max": 48,
+          "valor_saude": 882.08,
+          "valor_combo_essencial": 801.81,
+          "valor_combo_odonto_pleno": 807.18
+        },
+        {
+          "faixa_etaria": "49-53",
+          "idade_min": 49,
+          "idade_max": 53,
+          "valor_saude": 1143.13,
+          "valor_combo_essencial": 1038.06,
+          "valor_combo_odonto_pleno": 1043.43
+        },
+        {
+          "faixa_etaria": "54-58",
+          "idade_min": 54,
+          "idade_max": 58,
+          "valor_saude": 1514.65,
+          "valor_combo_essencial": 1374.28,
+          "valor_combo_odonto_pleno": 1379.65
+        },
+        {
+          "faixa_etaria": "59+",
+          "idade_min": 59,
+          "idade_max": null,
+          "valor_saude": 2031.23,
+          "valor_combo_essencial": 1841.79,
+          "valor_combo_odonto_pleno": 1847.16
+        }
+      ]
+    },
+    {
+      "id": "superior-pf-enfermaria-completa",
+      "linha": "SUPERIOR PF",
+      "acomodacao": "ENFERMARIA",
+      "coparticipacao": "COMPLETA",
+      "registro_ans": "502.537/25-1",
+      "tipo_contratacao": "Individual/Familiar",
+      "segmentacao": "Ambulatorial + Hospitalar + Obstetrícia",
+      "obstetricia": true,
+      "abrangencia": "Grupo de Municípios",
+      "pagina_fonte": 20,
+      "precos_mensais": [
+        {
+          "faixa_etaria": "00-18",
+          "idade_min": 0,
+          "idade_max": 18,
+          "valor_saude": 282.69,
+          "valor_combo_essencial": 269.16,
+          "valor_combo_odonto_pleno": 274.53
+        },
+        {
+          "faixa_etaria": "19-23",
+          "idade_min": 19,
+          "idade_max": 23,
+          "valor_saude": 310.97,
+          "valor_combo_essencial": 295.73,
+          "valor_combo_odonto_pleno": 301.1
+        },
+        {
+          "faixa_etaria": "24-28",
+          "idade_min": 24,
+          "idade_max": 28,
+          "valor_saude": 348.25,
+          "valor_combo_essencial": 330.76,
+          "valor_combo_odonto_pleno": 336.13
+        },
+        {
+          "faixa_etaria": "29-33",
+          "idade_min": 29,
+          "idade_max": 33,
+          "valor_saude": 397.01,
+          "valor_combo_essencial": 376.58,
+          "valor_combo_odonto_pleno": 381.95
+        },
+        {
+          "faixa_etaria": "34-38",
+          "idade_min": 34,
+          "idade_max": 38,
+          "valor_saude": 477.99,
+          "valor_combo_essencial": 452.67,
+          "valor_combo_odonto_pleno": 458.04
+        },
+        {
+          "faixa_etaria": "39-43",
+          "idade_min": 39,
+          "idade_max": 43,
+          "valor_saude": 582.68,
+          "valor_combo_essencial": 551.05,
+          "valor_combo_odonto_pleno": 556.42
+        },
+        {
+          "faixa_etaria": "44-48",
+          "idade_min": 44,
+          "idade_max": 48,
+          "valor_saude": 727.23,
+          "valor_combo_essencial": 686.87,
+          "valor_combo_odonto_pleno": 692.24
+        },
+        {
+          "faixa_etaria": "49-53",
+          "idade_min": 49,
+          "idade_max": 53,
+          "valor_saude": 942.45,
+          "valor_combo_essencial": 889.1,
+          "valor_combo_odonto_pleno": 894.47
+        },
+        {
+          "faixa_etaria": "54-58",
+          "idade_min": 54,
+          "idade_max": 58,
+          "valor_saude": 1248.74,
+          "valor_combo_essencial": 1176.91,
+          "valor_combo_odonto_pleno": 1182.28
+        },
+        {
+          "faixa_etaria": "59+",
+          "idade_min": 59,
+          "idade_max": null,
+          "valor_saude": 1674.61,
+          "valor_combo_essencial": 1577.08,
+          "valor_combo_odonto_pleno": 1582.45
+        }
+      ]
+    },
+    {
+      "id": "superior-pf-enfermaria-basica",
+      "linha": "SUPERIOR PF",
+      "acomodacao": "ENFERMARIA",
+      "coparticipacao": "BÁSICA",
+      "registro_ans": "502.537/25-1",
+      "tipo_contratacao": "Individual/Familiar",
+      "segmentacao": "Ambulatorial + Hospitalar + Obstetrícia",
+      "obstetricia": true,
+      "abrangencia": "Grupo de Municípios",
+      "pagina_fonte": 21,
+      "precos_mensais": [
+        {
+          "faixa_etaria": "00-18",
+          "idade_min": 0,
+          "idade_max": 18,
+          "valor_saude": 335.82,
+          "valor_combo_essencial": 322.29,
+          "valor_combo_odonto_pleno": 327.66
+        },
+        {
+          "faixa_etaria": "19-23",
+          "idade_min": 19,
+          "idade_max": 23,
+          "valor_saude": 369.41,
+          "valor_combo_essencial": 354.17,
+          "valor_combo_odonto_pleno": 359.54
+        },
+        {
+          "faixa_etaria": "24-28",
+          "idade_min": 24,
+          "idade_max": 28,
+          "valor_saude": 413.7,
+          "valor_combo_essencial": 396.21,
+          "valor_combo_odonto_pleno": 401.58
+        },
+        {
+          "faixa_etaria": "29-33",
+          "idade_min": 29,
+          "idade_max": 33,
+          "valor_saude": 471.62,
+          "valor_combo_essencial": 451.19,
+          "valor_combo_odonto_pleno": 456.56
+        },
+        {
+          "faixa_etaria": "34-38",
+          "idade_min": 34,
+          "idade_max": 38,
+          "valor_saude": 567.82,
+          "valor_combo_essencial": 542.5,
+          "valor_combo_odonto_pleno": 547.87
+        },
+        {
+          "faixa_etaria": "39-43",
+          "idade_min": 39,
+          "idade_max": 43,
+          "valor_saude": 692.18,
+          "valor_combo_essencial": 660.55,
+          "valor_combo_odonto_pleno": 665.92
+        },
+        {
+          "faixa_etaria": "44-48",
+          "idade_min": 44,
+          "idade_max": 48,
+          "valor_saude": 863.9,
+          "valor_combo_essencial": 823.54,
+          "valor_combo_odonto_pleno": 828.91
+        },
+        {
+          "faixa_etaria": "49-53",
+          "idade_min": 49,
+          "idade_max": 53,
+          "valor_saude": 1119.55,
+          "valor_combo_essencial": 1066.21,
+          "valor_combo_odonto_pleno": 1071.58
+        },
+        {
+          "faixa_etaria": "54-58",
+          "idade_min": 54,
+          "idade_max": 58,
+          "valor_saude": 1483.42,
+          "valor_combo_essencial": 1411.59,
+          "valor_combo_odonto_pleno": 1416.96
+        },
+        {
+          "faixa_etaria": "59+",
+          "idade_min": 59,
+          "idade_max": null,
+          "valor_saude": 1989.32,
+          "valor_combo_essencial": 1891.79,
+          "valor_combo_odonto_pleno": 1897.16
+        }
+      ]
+    },
+    {
+      "id": "superior-pf-apartamento-completa",
+      "linha": "SUPERIOR PF",
+      "acomodacao": "APARTAMENTO",
+      "coparticipacao": "COMPLETA",
+      "registro_ans": "502.536/25-2",
+      "tipo_contratacao": "Individual/Familiar",
+      "segmentacao": "Ambulatorial + Hospitalar + Obstetrícia",
+      "obstetricia": true,
+      "abrangencia": "Grupo de Municípios",
+      "pagina_fonte": 22,
+      "precos_mensais": [
+        {
+          "faixa_etaria": "00-18",
+          "idade_min": 0,
+          "idade_max": 18,
+          "valor_saude": 347.31,
+          "valor_combo_essencial": 333.78,
+          "valor_combo_odonto_pleno": 339.15
+        },
+        {
+          "faixa_etaria": "19-23",
+          "idade_min": 19,
+          "idade_max": 23,
+          "valor_saude": 382.05,
+          "valor_combo_essencial": 366.81,
+          "valor_combo_odonto_pleno": 372.18
+        },
+        {
+          "faixa_etaria": "24-28",
+          "idade_min": 24,
+          "idade_max": 28,
+          "valor_saude": 427.84,
+          "valor_combo_essencial": 410.35,
+          "valor_combo_odonto_pleno": 415.72
+        },
+        {
+          "faixa_etaria": "29-33",
+          "idade_min": 29,
+          "idade_max": 33,
+          "valor_saude": 487.75,
+          "valor_combo_essencial": 467.32,
+          "valor_combo_odonto_pleno": 472.69
+        },
+        {
+          "faixa_etaria": "34-38",
+          "idade_min": 34,
+          "idade_max": 38,
+          "valor_saude": 587.21,
+          "valor_combo_essencial": 561.9,
+          "valor_combo_odonto_pleno": 567.27
+        },
+        {
+          "faixa_etaria": "39-43",
+          "idade_min": 39,
+          "idade_max": 43,
+          "valor_saude": 715.84,
+          "valor_combo_essencial": 684.21,
+          "valor_combo_odonto_pleno": 689.58
+        },
+        {
+          "faixa_etaria": "44-48",
+          "idade_min": 44,
+          "idade_max": 48,
+          "valor_saude": 893.41,
+          "valor_combo_essencial": 853.06,
+          "valor_combo_odonto_pleno": 858.43
+        },
+        {
+          "faixa_etaria": "49-53",
+          "idade_min": 49,
+          "idade_max": 53,
+          "valor_saude": 1157.83,
+          "valor_combo_essencial": 1104.49,
+          "valor_combo_odonto_pleno": 1109.86
+        },
+        {
+          "faixa_etaria": "54-58",
+          "idade_min": 54,
+          "idade_max": 58,
+          "valor_saude": 1534.11,
+          "valor_combo_essencial": 1462.28,
+          "valor_combo_odonto_pleno": 1467.65
+        },
+        {
+          "faixa_etaria": "59+",
+          "idade_min": 59,
+          "idade_max": null,
+          "valor_saude": 2057.32,
+          "valor_combo_essencial": 1959.79,
+          "valor_combo_odonto_pleno": 1965.16
+        }
+      ]
+    },
+    {
+      "id": "superior-pf-apartamento-basica",
+      "linha": "SUPERIOR PF",
+      "acomodacao": "APARTAMENTO",
+      "coparticipacao": "BÁSICA",
+      "registro_ans": "502.536/25-2",
+      "tipo_contratacao": "Individual/Familiar",
+      "segmentacao": "Ambulatorial + Hospitalar + Obstetrícia",
+      "obstetricia": true,
+      "abrangencia": "Grupo de Municípios",
+      "pagina_fonte": 23,
+      "precos_mensais": [
+        {
+          "faixa_etaria": "00-18",
+          "idade_min": 0,
+          "idade_max": 18,
+          "valor_saude": 413.36,
+          "valor_combo_essencial": 399.83,
+          "valor_combo_odonto_pleno": 405.2
+        },
+        {
+          "faixa_etaria": "19-23",
+          "idade_min": 19,
+          "idade_max": 23,
+          "valor_saude": 454.71,
+          "valor_combo_essencial": 439.47,
+          "valor_combo_odonto_pleno": 444.84
+        },
+        {
+          "faixa_etaria": "24-28",
+          "idade_min": 24,
+          "idade_max": 28,
+          "valor_saude": 509.2,
+          "valor_combo_essencial": 491.71,
+          "valor_combo_odonto_pleno": 497.08
+        },
+        {
+          "faixa_etaria": "29-33",
+          "idade_min": 29,
+          "idade_max": 33,
+          "valor_saude": 580.51,
+          "valor_combo_essencial": 560.08,
+          "valor_combo_odonto_pleno": 565.45
+        },
+        {
+          "faixa_etaria": "34-38",
+          "idade_min": 34,
+          "idade_max": 38,
+          "valor_saude": 698.88,
+          "valor_combo_essencial": 673.57,
+          "valor_combo_odonto_pleno": 678.94
+        },
+        {
+          "faixa_etaria": "39-43",
+          "idade_min": 39,
+          "idade_max": 43,
+          "valor_saude": 851.98,
+          "valor_combo_essencial": 820.35,
+          "valor_combo_odonto_pleno": 825.72
+        },
+        {
+          "faixa_etaria": "44-48",
+          "idade_min": 44,
+          "idade_max": 48,
+          "valor_saude": 1063.33,
+          "valor_combo_essencial": 1022.97,
+          "valor_combo_odonto_pleno": 1028.34
+        },
+        {
+          "faixa_etaria": "49-53",
+          "idade_min": 49,
+          "idade_max": 53,
+          "valor_saude": 1378.02,
+          "valor_combo_essencial": 1324.68,
+          "valor_combo_odonto_pleno": 1330.05
+        },
+        {
+          "faixa_etaria": "54-58",
+          "idade_min": 54,
+          "idade_max": 58,
+          "valor_saude": 1825.86,
+          "valor_combo_essencial": 1754.03,
+          "valor_combo_odonto_pleno": 1759.4
+        },
+        {
+          "faixa_etaria": "59+",
+          "idade_min": 59,
+          "idade_max": null,
+          "valor_saude": 2448.57,
+          "valor_combo_essencial": 2351.04,
+          "valor_combo_odonto_pleno": 2356.41
+        }
+      ]
+    },
+    {
+      "id": "referencia-pf-enfermaria-sem-coparticipacao",
+      "linha": "REFERÊNCIA PF",
+      "acomodacao": "ENFERMARIA",
+      "coparticipacao": "NÃO SE APLICA",
+      "registro_ans": "485.340/20-7",
+      "tipo_contratacao": "Individual/Familiar",
+      "segmentacao": "Ambulatorial + Hospitalar + Obstetrícia",
+      "obstetricia": true,
+      "abrangencia": "Grupo de Municípios",
+      "pagina_fonte": 24,
+      "precos_mensais": [
+        {
+          "faixa_etaria": "00-18",
+          "idade_min": 0,
+          "idade_max": 18,
+          "valor_saude": 890.52,
+          "valor_combo_essencial": null,
+          "valor_combo_odonto_pleno": null
+        },
+        {
+          "faixa_etaria": "19-23",
+          "idade_min": 19,
+          "idade_max": 23,
+          "valor_saude": 968.04,
+          "valor_combo_essencial": null,
+          "valor_combo_odonto_pleno": null
+        },
+        {
+          "faixa_etaria": "24-28",
+          "idade_min": 24,
+          "idade_max": 28,
+          "valor_saude": 1092.93,
+          "valor_combo_essencial": null,
+          "valor_combo_odonto_pleno": null
+        },
+        {
+          "faixa_etaria": "29-33",
+          "idade_min": 29,
+          "idade_max": 33,
+          "valor_saude": 1234.45,
+          "valor_combo_essencial": null,
+          "valor_combo_odonto_pleno": null
+        },
+        {
+          "faixa_etaria": "34-38",
+          "idade_min": 34,
+          "idade_max": 38,
+          "valor_saude": 1436.29,
+          "valor_combo_essencial": null,
+          "valor_combo_odonto_pleno": null
+        },
+        {
+          "faixa_etaria": "39-43",
+          "idade_min": 39,
+          "idade_max": 43,
+          "valor_saude": 1709.76,
+          "valor_combo_essencial": null,
+          "valor_combo_odonto_pleno": null
+        },
+        {
+          "faixa_etaria": "44-48",
+          "idade_min": 44,
+          "idade_max": 48,
+          "valor_saude": 2132.07,
+          "valor_combo_essencial": null,
+          "valor_combo_odonto_pleno": null
+        },
+        {
+          "faixa_etaria": "49-53",
+          "idade_min": 49,
+          "idade_max": 53,
+          "valor_saude": 2684.49,
+          "valor_combo_essencial": null,
+          "valor_combo_odonto_pleno": null
+        },
+        {
+          "faixa_etaria": "54-58",
+          "idade_min": 54,
+          "idade_max": 58,
+          "valor_saude": 3528.23,
+          "valor_combo_essencial": null,
+          "valor_combo_odonto_pleno": null
+        },
+        {
+          "faixa_etaria": "59+",
+          "idade_min": 59,
+          "idade_max": null,
+          "valor_saude": 4990.69,
+          "valor_combo_essencial": null,
+          "valor_combo_odonto_pleno": null
+        }
+      ]
+    }
+  ],
+  "abrangencias_detalhadas": {
+    "VITAL PF": [
+      "Timon (MA)",
+      "Teresina (PI)"
+    ],
+    "IDEAL PF": [
+      "Teresina (PI)",
+      "Timon (MA)",
+      "Caxias (MA)",
+      "José de Freitas (PI)",
+      "Coelho Neto (PI)",
+      "Campo Maior (PI)"
+    ],
+    "SUPERIOR PF": [
+      "Timon (MA)",
+      "Caxias (MA)",
+      "Codó (MA)",
+      "Bacabal (MA)",
+      "Coelho Neto (MA)",
+      "José de Freitas (PI)",
+      "Campo Maior (PI)",
+      "Picos (PI)",
+      "Bom Jesus (PI)",
+      "Piripiri (PI)",
+      "Floriano (PI)",
+      "Uruçuí (PI)",
+      "Teresina (PI)",
+      "Parnaíba (PI)"
+    ],
+    "REFERÊNCIA PF": null
+  },
+  "coparticipacao_procedimentos": {
+    "pagina_fonte": 3,
+    "observacao": "Os valores de coparticipação são reajustados anualmente. O limitador é por procedimento.",
+    "completa": {
+      "VITAL": [
+        {
+          "grupo": 1,
+          "procedimento": "Consulta eletiva",
+          "tipo_cobranca": "valor_fixo",
+          "valor": 20.0
+        },
+        {
+          "grupo": 2,
+          "procedimento": "Consulta em hospital (pronto-socorro)",
+          "tipo_cobranca": "valor_fixo",
+          "valor": 30.0
+        },
+        {
+          "grupo": 3,
+          "procedimento": "Exames (procedimentos simples)",
+          "tipo_cobranca": "percentual_com_limitador",
+          "percentual": 25,
+          "limitador": 25.0
+        },
+        {
+          "grupo": 4,
+          "procedimento": "Exames (procedimentos especiais)",
+          "tipo_cobranca": "percentual_com_limitador",
+          "percentual": 25,
+          "limitador": 80.0
+        },
+        {
+          "grupo": 5,
+          "procedimento": "Terapias - Grupo 1",
+          "tipo_cobranca": "percentual_com_limitador",
+          "percentual": 25,
+          "limitador": 30.0
+        },
+        {
+          "grupo": 6,
+          "procedimento": "Terapias - Grupo 2",
+          "tipo_cobranca": "isento"
+        },
+        {
+          "grupo": 7,
+          "procedimento": "Terapias - Grupo 3",
+          "tipo_cobranca": "percentual_com_limitador",
+          "percentual": 40,
+          "limitador": 70.0
+        },
+        {
+          "grupo": 8,
+          "procedimento": "Internação",
+          "tipo_cobranca": "isento"
+        }
+      ],
+      "IDEAL_E_SUPERIOR": [
+        {
+          "grupo": 1,
+          "procedimento": "Consulta eletiva",
+          "tipo_cobranca": "valor_fixo",
+          "valor": 20.0
+        },
+        {
+          "grupo": 2,
+          "procedimento": "Consulta em hospital (pronto-socorro)",
+          "tipo_cobranca": "valor_fixo",
+          "valor": 40.0
+        },
+        {
+          "grupo": 3,
+          "procedimento": "Exames (procedimentos simples)",
+          "tipo_cobranca": "percentual_com_limitador",
+          "percentual": 30,
+          "limitador": 25.0
+        },
+        {
+          "grupo": 4,
+          "procedimento": "Exames (procedimentos especiais)",
+          "tipo_cobranca": "percentual_com_limitador",
+          "percentual": 30,
+          "limitador": 80.0
+        },
+        {
+          "grupo": 5,
+          "procedimento": "Terapias - Grupo 1",
+          "tipo_cobranca": "percentual_com_limitador",
+          "percentual": 30,
+          "limitador": 30.0
+        },
+        {
+          "grupo": 6,
+          "procedimento": "Terapias - Grupo 2",
+          "tipo_cobranca": "isento"
+        },
+        {
+          "grupo": 7,
+          "procedimento": "Terapias - Grupo 3",
+          "tipo_cobranca": "percentual_com_limitador",
+          "percentual": 40,
+          "limitador": 70.0
+        },
+        {
+          "grupo": 8,
+          "procedimento": "Internação",
+          "tipo_cobranca": "isento"
+        }
+      ]
+    },
+    "basica": {
+      "VITAL_IDEAL_E_SUPERIOR": [
+        {
+          "grupo": 1,
+          "procedimento": "Consulta eletiva",
+          "tipo_cobranca": "isento"
+        },
+        {
+          "grupo": 2,
+          "procedimento": "Consulta em hospital (pronto-socorro)",
+          "tipo_cobranca": "isento"
+        },
+        {
+          "grupo": 3,
+          "procedimento": "Exames (procedimentos simples)",
+          "tipo_cobranca": "isento"
+        },
+        {
+          "grupo": 4,
+          "procedimento": "Exames (procedimentos especiais)",
+          "tipo_cobranca": "isento"
+        },
+        {
+          "grupo": 5,
+          "procedimento": "Terapias - Grupo 1",
+          "tipo_cobranca": "isento"
+        },
+        {
+          "grupo": 6,
+          "procedimento": "Terapias - Grupo 2",
+          "tipo_cobranca": "isento"
+        },
+        {
+          "grupo": 7,
+          "procedimento": "Terapias - Grupo 3",
+          "tipo_cobranca": "percentual_com_limitador",
+          "percentual": 40,
+          "limitador": 70.0
+        },
+        {
+          "grupo": 8,
+          "procedimento": "Internação",
+          "tipo_cobranca": "isento"
+        }
+      ]
+    },
+    "nao_se_aplica": {
+      "REFERÊNCIA PF": []
+    }
+  },
+  "beneficios_odontologicos_nos_combos": {
+    "combo_essencial": {
+      "produto": "Odonto NE Essencial M/PF",
+      "registro_ans": "493.410/22-5",
+      "valor_referencia_informado_no_rodape": 3.53,
+      "cobertura_resumida": "Urgência/Emergência e Prevenção"
+    },
+    "combo_odonto_pleno": {
+      "produto": "Humana Odonto Pleno PF",
+      "registro_ans_citado_nos_rodapes": "497.003/23-9"
+    }
+  },
+  "produtos_odontologicos": [
+    {
+      "produto": "Odonto Pleno",
+      "registro_ans_exibido": "496.999/23-5",
+      "preco_pf_a_partir_de": 33.9,
+      "moeda": "BRL",
+      "pagina_fonte": 25
+    },
+    {
+      "produto": "Odonto Master Orto",
+      "registro_ans_exibido": "497.034/23-9",
+      "preco_pf_a_partir_de": 117.9,
+      "moeda": "BRL",
+      "pagina_fonte": 25
+    }
+  ]
+}

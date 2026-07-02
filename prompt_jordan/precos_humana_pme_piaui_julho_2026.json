@@ -1,0 +1,2419 @@
+{
+  "schema_version": "1.0",
+  "metadata": {
+    "titulo": "Portfólio Produtos PJ Piauí - PME I",
+    "competencia": "2026-07",
+    "oferta_inicio": "2026-07-01",
+    "oferta_fim": "2026-07-31",
+    "estado_comercializacao": "Piauí",
+    "moeda": "BRL",
+    "fonte": "PRODUTOS_PME_I_PI_JULHO26.pdf",
+    "observacao": "Valores transcritos das tabelas do portfólio. Campos nulos representam N/A no material."
+  },
+  "planos_saude": [
+    {
+      "id": "ambulatorial-pme-i-ambulatorial-completa",
+      "linha": "AMBULATORIAL PME I",
+      "acomodacao": "AMBULATORIAL",
+      "coparticipacao": "COMPLETA",
+      "registro_ans": "495.612/23-5",
+      "tipo_contratacao": "Coletivo Empresarial",
+      "segmentacao": "Ambulatorial",
+      "abrangencia": "Timon (MA) e Teresina (PI)",
+      "pagina_fonte": 5,
+      "precos_mensais": [
+        {
+          "faixa_etaria": "00-18",
+          "idade_min": 0,
+          "idade_max": 18,
+          "valor_saude": 96.44,
+          "valor_combo_essencial": 82.91,
+          "valor_combo_odonto_pleno": 88.28
+        },
+        {
+          "faixa_etaria": "19-23",
+          "idade_min": 19,
+          "idade_max": 23,
+          "valor_saude": 106.1,
+          "valor_combo_essencial": 90.86,
+          "valor_combo_odonto_pleno": 96.23
+        },
+        {
+          "faixa_etaria": "24-28",
+          "idade_min": 24,
+          "idade_max": 28,
+          "valor_saude": 118.82,
+          "valor_combo_essencial": 101.33,
+          "valor_combo_odonto_pleno": 106.7
+        },
+        {
+          "faixa_etaria": "29-33",
+          "idade_min": 29,
+          "idade_max": 33,
+          "valor_saude": 135.45,
+          "valor_combo_essencial": 115.02,
+          "valor_combo_odonto_pleno": 120.39
+        },
+        {
+          "faixa_etaria": "34-38",
+          "idade_min": 34,
+          "idade_max": 38,
+          "valor_saude": 163.09,
+          "valor_combo_essencial": 137.77,
+          "valor_combo_odonto_pleno": 143.14
+        },
+        {
+          "faixa_etaria": "39-43",
+          "idade_min": 39,
+          "idade_max": 43,
+          "valor_saude": 198.78,
+          "valor_combo_essencial": 167.15,
+          "valor_combo_odonto_pleno": 172.52
+        },
+        {
+          "faixa_etaria": "44-48",
+          "idade_min": 44,
+          "idade_max": 48,
+          "valor_saude": 248.1,
+          "valor_combo_essencial": 207.74,
+          "valor_combo_odonto_pleno": 213.11
+        },
+        {
+          "faixa_etaria": "49-53",
+          "idade_min": 49,
+          "idade_max": 53,
+          "valor_saude": 321.53,
+          "valor_combo_essencial": 268.18,
+          "valor_combo_odonto_pleno": 273.55
+        },
+        {
+          "faixa_etaria": "54-58",
+          "idade_min": 54,
+          "idade_max": 58,
+          "valor_saude": 426.03,
+          "valor_combo_essencial": 354.2,
+          "valor_combo_odonto_pleno": 359.57
+        },
+        {
+          "faixa_etaria": "59+",
+          "idade_min": 59,
+          "idade_max": null,
+          "valor_saude": 571.31,
+          "valor_combo_essencial": 473.78,
+          "valor_combo_odonto_pleno": 479.15
+        }
+      ]
+    },
+    {
+      "id": "ambulatorial-pme-i-ambulatorial-basica",
+      "linha": "AMBULATORIAL PME I",
+      "acomodacao": "AMBULATORIAL",
+      "coparticipacao": "BÁSICA",
+      "registro_ans": "495.612/23-5",
+      "tipo_contratacao": "Coletivo Empresarial",
+      "segmentacao": "Ambulatorial",
+      "abrangencia": "Timon (MA) e Teresina (PI)",
+      "pagina_fonte": 6,
+      "precos_mensais": [
+        {
+          "faixa_etaria": "00-18",
+          "idade_min": 0,
+          "idade_max": 18,
+          "valor_saude": 111.9,
+          "valor_combo_essencial": 98.37,
+          "valor_combo_odonto_pleno": 103.74
+        },
+        {
+          "faixa_etaria": "19-23",
+          "idade_min": 19,
+          "idade_max": 23,
+          "valor_saude": 123.09,
+          "valor_combo_essencial": 107.85,
+          "valor_combo_odonto_pleno": 113.22
+        },
+        {
+          "faixa_etaria": "24-28",
+          "idade_min": 24,
+          "idade_max": 28,
+          "valor_saude": 137.86,
+          "valor_combo_essencial": 120.37,
+          "valor_combo_odonto_pleno": 125.74
+        },
+        {
+          "faixa_etaria": "29-33",
+          "idade_min": 29,
+          "idade_max": 33,
+          "valor_saude": 157.15,
+          "valor_combo_essencial": 136.72,
+          "valor_combo_odonto_pleno": 142.09
+        },
+        {
+          "faixa_etaria": "34-38",
+          "idade_min": 34,
+          "idade_max": 38,
+          "valor_saude": 189.22,
+          "valor_combo_essencial": 163.9,
+          "valor_combo_odonto_pleno": 169.27
+        },
+        {
+          "faixa_etaria": "39-43",
+          "idade_min": 39,
+          "idade_max": 43,
+          "valor_saude": 230.67,
+          "valor_combo_essencial": 199.03,
+          "valor_combo_odonto_pleno": 204.4
+        },
+        {
+          "faixa_etaria": "44-48",
+          "idade_min": 44,
+          "idade_max": 48,
+          "valor_saude": 287.86,
+          "valor_combo_essencial": 247.5,
+          "valor_combo_odonto_pleno": 252.87
+        },
+        {
+          "faixa_etaria": "49-53",
+          "idade_min": 49,
+          "idade_max": 53,
+          "valor_saude": 373.07,
+          "valor_combo_essencial": 319.72,
+          "valor_combo_odonto_pleno": 325.09
+        },
+        {
+          "faixa_etaria": "54-58",
+          "idade_min": 54,
+          "idade_max": 58,
+          "valor_saude": 494.32,
+          "valor_combo_essencial": 422.49,
+          "valor_combo_odonto_pleno": 427.86
+        },
+        {
+          "faixa_etaria": "59+",
+          "idade_min": 59,
+          "idade_max": null,
+          "valor_saude": 662.88,
+          "valor_combo_essencial": 565.35,
+          "valor_combo_odonto_pleno": 570.72
+        }
+      ]
+    },
+    {
+      "id": "vital-pme-i-coletiva-completa",
+      "linha": "VITAL PME I",
+      "acomodacao": "COLETIVA",
+      "coparticipacao": "COMPLETA",
+      "registro_ans": "500.043/24-2",
+      "tipo_contratacao": "Coletivo Empresarial",
+      "segmentacao": "Ambulatorial + Hospitalar + Obstetrícia",
+      "abrangencia": "Timon (MA) e Teresina (PI)",
+      "pagina_fonte": 8,
+      "precos_mensais": [
+        {
+          "faixa_etaria": "00-18",
+          "idade_min": 0,
+          "idade_max": 18,
+          "valor_saude": 106.81,
+          "valor_combo_essencial": 93.28,
+          "valor_combo_odonto_pleno": 98.65
+        },
+        {
+          "faixa_etaria": "19-23",
+          "idade_min": 19,
+          "idade_max": 23,
+          "valor_saude": 117.51,
+          "valor_combo_essencial": 102.27,
+          "valor_combo_odonto_pleno": 107.64
+        },
+        {
+          "faixa_etaria": "24-28",
+          "idade_min": 24,
+          "idade_max": 28,
+          "valor_saude": 131.6,
+          "valor_combo_essencial": 114.11,
+          "valor_combo_odonto_pleno": 119.48
+        },
+        {
+          "faixa_etaria": "29-33",
+          "idade_min": 29,
+          "idade_max": 33,
+          "valor_saude": 150.02,
+          "valor_combo_essencial": 129.59,
+          "valor_combo_odonto_pleno": 134.96
+        },
+        {
+          "faixa_etaria": "34-38",
+          "idade_min": 34,
+          "idade_max": 38,
+          "valor_saude": 180.63,
+          "valor_combo_essencial": 155.31,
+          "valor_combo_odonto_pleno": 160.68
+        },
+        {
+          "faixa_etaria": "39-43",
+          "idade_min": 39,
+          "idade_max": 43,
+          "valor_saude": 220.19,
+          "valor_combo_essencial": 188.55,
+          "valor_combo_odonto_pleno": 193.92
+        },
+        {
+          "faixa_etaria": "44-48",
+          "idade_min": 44,
+          "idade_max": 48,
+          "valor_saude": 274.78,
+          "valor_combo_essencial": 234.42,
+          "valor_combo_odonto_pleno": 239.79
+        },
+        {
+          "faixa_etaria": "49-53",
+          "idade_min": 49,
+          "idade_max": 53,
+          "valor_saude": 356.14,
+          "valor_combo_essencial": 302.79,
+          "valor_combo_odonto_pleno": 308.16
+        },
+        {
+          "faixa_etaria": "54-58",
+          "idade_min": 54,
+          "idade_max": 58,
+          "valor_saude": 471.88,
+          "valor_combo_essencial": 400.04,
+          "valor_combo_odonto_pleno": 405.41
+        },
+        {
+          "faixa_etaria": "59+",
+          "idade_min": 59,
+          "idade_max": null,
+          "valor_saude": 632.79,
+          "valor_combo_essencial": 535.25,
+          "valor_combo_odonto_pleno": 540.62
+        }
+      ]
+    },
+    {
+      "id": "vital-pme-i-coletiva-basica",
+      "linha": "VITAL PME I",
+      "acomodacao": "COLETIVA",
+      "coparticipacao": "BÁSICA",
+      "registro_ans": "500.043/24-2",
+      "tipo_contratacao": "Coletivo Empresarial",
+      "segmentacao": "Ambulatorial + Hospitalar + Obstetrícia",
+      "abrangencia": "Timon (MA) e Teresina (PI)",
+      "pagina_fonte": 9,
+      "precos_mensais": [
+        {
+          "faixa_etaria": "00-18",
+          "idade_min": 0,
+          "idade_max": 18,
+          "valor_saude": 130.44,
+          "valor_combo_essencial": 116.91,
+          "valor_combo_odonto_pleno": 122.28
+        },
+        {
+          "faixa_etaria": "19-23",
+          "idade_min": 19,
+          "idade_max": 23,
+          "valor_saude": 143.49,
+          "valor_combo_essencial": 128.25,
+          "valor_combo_odonto_pleno": 133.62
+        },
+        {
+          "faixa_etaria": "24-28",
+          "idade_min": 24,
+          "idade_max": 28,
+          "valor_saude": 160.7,
+          "valor_combo_essencial": 143.21,
+          "valor_combo_odonto_pleno": 148.58
+        },
+        {
+          "faixa_etaria": "29-33",
+          "idade_min": 29,
+          "idade_max": 33,
+          "valor_saude": 183.19,
+          "valor_combo_essencial": 162.76,
+          "valor_combo_odonto_pleno": 168.13
+        },
+        {
+          "faixa_etaria": "34-38",
+          "idade_min": 34,
+          "idade_max": 38,
+          "valor_saude": 220.57,
+          "valor_combo_essencial": 195.25,
+          "valor_combo_odonto_pleno": 200.62
+        },
+        {
+          "faixa_etaria": "39-43",
+          "idade_min": 39,
+          "idade_max": 43,
+          "valor_saude": 268.88,
+          "valor_combo_essencial": 237.24,
+          "valor_combo_odonto_pleno": 242.61
+        },
+        {
+          "faixa_etaria": "44-48",
+          "idade_min": 44,
+          "idade_max": 48,
+          "valor_saude": 335.55,
+          "valor_combo_essencial": 295.19,
+          "valor_combo_odonto_pleno": 300.56
+        },
+        {
+          "faixa_etaria": "49-53",
+          "idade_min": 49,
+          "idade_max": 53,
+          "valor_saude": 434.89,
+          "valor_combo_essencial": 381.54,
+          "valor_combo_odonto_pleno": 386.91
+        },
+        {
+          "faixa_etaria": "54-58",
+          "idade_min": 54,
+          "idade_max": 58,
+          "valor_saude": 576.21,
+          "valor_combo_essencial": 504.38,
+          "valor_combo_odonto_pleno": 509.75
+        },
+        {
+          "faixa_etaria": "59+",
+          "idade_min": 59,
+          "idade_max": null,
+          "valor_saude": 772.7,
+          "valor_combo_essencial": 675.17,
+          "valor_combo_odonto_pleno": 680.54
+        }
+      ]
+    },
+    {
+      "id": "vital-pme-i-individual-completa",
+      "linha": "VITAL PME I",
+      "acomodacao": "INDIVIDUAL",
+      "coparticipacao": "COMPLETA",
+      "registro_ans": "500.037/24-8",
+      "tipo_contratacao": "Coletivo Empresarial",
+      "segmentacao": "Ambulatorial + Hospitalar + Obstetrícia",
+      "abrangencia": "Timon (MA) e Teresina (PI)",
+      "pagina_fonte": 10,
+      "precos_mensais": [
+        {
+          "faixa_etaria": "00-18",
+          "idade_min": 0,
+          "idade_max": 18,
+          "valor_saude": 128.66,
+          "valor_combo_essencial": 115.13,
+          "valor_combo_odonto_pleno": 120.5
+        },
+        {
+          "faixa_etaria": "19-23",
+          "idade_min": 19,
+          "idade_max": 23,
+          "valor_saude": 141.53,
+          "valor_combo_essencial": 126.29,
+          "valor_combo_odonto_pleno": 131.66
+        },
+        {
+          "faixa_etaria": "24-28",
+          "idade_min": 24,
+          "idade_max": 28,
+          "valor_saude": 158.5,
+          "valor_combo_essencial": 141.01,
+          "valor_combo_odonto_pleno": 146.38
+        },
+        {
+          "faixa_etaria": "29-33",
+          "idade_min": 29,
+          "idade_max": 33,
+          "valor_saude": 180.7,
+          "valor_combo_essencial": 160.27,
+          "valor_combo_odonto_pleno": 165.64
+        },
+        {
+          "faixa_etaria": "34-38",
+          "idade_min": 34,
+          "idade_max": 38,
+          "valor_saude": 217.57,
+          "valor_combo_essencial": 192.25,
+          "valor_combo_odonto_pleno": 197.62
+        },
+        {
+          "faixa_etaria": "39-43",
+          "idade_min": 39,
+          "idade_max": 43,
+          "valor_saude": 265.21,
+          "valor_combo_essencial": 233.57,
+          "valor_combo_odonto_pleno": 238.94
+        },
+        {
+          "faixa_etaria": "44-48",
+          "idade_min": 44,
+          "idade_max": 48,
+          "valor_saude": 330.98,
+          "valor_combo_essencial": 290.62,
+          "valor_combo_odonto_pleno": 295.99
+        },
+        {
+          "faixa_etaria": "49-53",
+          "idade_min": 49,
+          "idade_max": 53,
+          "valor_saude": 428.95,
+          "valor_combo_essencial": 375.6,
+          "valor_combo_odonto_pleno": 380.97
+        },
+        {
+          "faixa_etaria": "54-58",
+          "idade_min": 54,
+          "idade_max": 58,
+          "valor_saude": 568.35,
+          "valor_combo_essencial": 496.52,
+          "valor_combo_odonto_pleno": 501.89
+        },
+        {
+          "faixa_etaria": "59+",
+          "idade_min": 59,
+          "idade_max": null,
+          "valor_saude": 762.17,
+          "valor_combo_essencial": 664.64,
+          "valor_combo_odonto_pleno": 670.01
+        }
+      ]
+    },
+    {
+      "id": "vital-pme-i-individual-basica",
+      "linha": "VITAL PME I",
+      "acomodacao": "INDIVIDUAL",
+      "coparticipacao": "BÁSICA",
+      "registro_ans": "500.037/24-8",
+      "tipo_contratacao": "Coletivo Empresarial",
+      "segmentacao": "Ambulatorial + Hospitalar + Obstetrícia",
+      "abrangencia": "Timon (MA) e Teresina (PI)",
+      "pagina_fonte": 11,
+      "precos_mensais": [
+        {
+          "faixa_etaria": "00-18",
+          "idade_min": 0,
+          "idade_max": 18,
+          "valor_saude": 158.03,
+          "valor_combo_essencial": 144.5,
+          "valor_combo_odonto_pleno": 149.87
+        },
+        {
+          "faixa_etaria": "19-23",
+          "idade_min": 19,
+          "idade_max": 23,
+          "valor_saude": 173.84,
+          "valor_combo_essencial": 158.6,
+          "valor_combo_odonto_pleno": 163.97
+        },
+        {
+          "faixa_etaria": "24-28",
+          "idade_min": 24,
+          "idade_max": 28,
+          "valor_saude": 194.68,
+          "valor_combo_essencial": 177.19,
+          "valor_combo_odonto_pleno": 182.56
+        },
+        {
+          "faixa_etaria": "29-33",
+          "idade_min": 29,
+          "idade_max": 33,
+          "valor_saude": 221.95,
+          "valor_combo_essencial": 201.52,
+          "valor_combo_odonto_pleno": 206.89
+        },
+        {
+          "faixa_etaria": "34-38",
+          "idade_min": 34,
+          "idade_max": 38,
+          "valor_saude": 267.23,
+          "valor_combo_essencial": 241.91,
+          "valor_combo_odonto_pleno": 247.28
+        },
+        {
+          "faixa_etaria": "39-43",
+          "idade_min": 39,
+          "idade_max": 43,
+          "valor_saude": 325.75,
+          "valor_combo_essencial": 294.11,
+          "valor_combo_odonto_pleno": 299.48
+        },
+        {
+          "faixa_etaria": "44-48",
+          "idade_min": 44,
+          "idade_max": 48,
+          "valor_saude": 406.53,
+          "valor_combo_essencial": 366.17,
+          "valor_combo_odonto_pleno": 371.54
+        },
+        {
+          "faixa_etaria": "49-53",
+          "idade_min": 49,
+          "idade_max": 53,
+          "valor_saude": 526.86,
+          "valor_combo_essencial": 473.51,
+          "valor_combo_odonto_pleno": 478.88
+        },
+        {
+          "faixa_etaria": "54-58",
+          "idade_min": 54,
+          "idade_max": 58,
+          "valor_saude": 698.09,
+          "valor_combo_essencial": 626.26,
+          "valor_combo_odonto_pleno": 631.63
+        },
+        {
+          "faixa_etaria": "59+",
+          "idade_min": 59,
+          "idade_max": null,
+          "valor_saude": 936.14,
+          "valor_combo_essencial": 838.61,
+          "valor_combo_odonto_pleno": 843.98
+        }
+      ]
+    },
+    {
+      "id": "ideal-pme-i-coletiva-completa",
+      "linha": "IDEAL PME I",
+      "acomodacao": "COLETIVA",
+      "coparticipacao": "COMPLETA",
+      "registro_ans": "502.535/25-4",
+      "tipo_contratacao": "Coletivo Empresarial",
+      "segmentacao": "Ambulatorial + Hospitalar + Obstetrícia",
+      "abrangencia": "Grupo de Municípios",
+      "pagina_fonte": 13,
+      "precos_mensais": [
+        {
+          "faixa_etaria": "00-18",
+          "idade_min": 0,
+          "idade_max": 18,
+          "valor_saude": 126.24,
+          "valor_combo_essencial": 112.71,
+          "valor_combo_odonto_pleno": 118.08
+        },
+        {
+          "faixa_etaria": "19-23",
+          "idade_min": 19,
+          "idade_max": 23,
+          "valor_saude": 138.85,
+          "valor_combo_essencial": 123.62,
+          "valor_combo_odonto_pleno": 128.99
+        },
+        {
+          "faixa_etaria": "24-28",
+          "idade_min": 24,
+          "idade_max": 28,
+          "valor_saude": 155.54,
+          "valor_combo_essencial": 138.05,
+          "valor_combo_odonto_pleno": 143.42
+        },
+        {
+          "faixa_etaria": "29-33",
+          "idade_min": 29,
+          "idade_max": 33,
+          "valor_saude": 177.31,
+          "valor_combo_essencial": 156.88,
+          "valor_combo_odonto_pleno": 162.25
+        },
+        {
+          "faixa_etaria": "34-38",
+          "idade_min": 34,
+          "idade_max": 38,
+          "valor_saude": 213.48,
+          "valor_combo_essencial": 188.16,
+          "valor_combo_odonto_pleno": 193.53
+        },
+        {
+          "faixa_etaria": "39-43",
+          "idade_min": 39,
+          "idade_max": 43,
+          "valor_saude": 260.23,
+          "valor_combo_essencial": 228.59,
+          "valor_combo_odonto_pleno": 233.96
+        },
+        {
+          "faixa_etaria": "44-48",
+          "idade_min": 44,
+          "idade_max": 48,
+          "valor_saude": 324.78,
+          "valor_combo_essencial": 284.42,
+          "valor_combo_odonto_pleno": 289.79
+        },
+        {
+          "faixa_etaria": "49-53",
+          "idade_min": 49,
+          "idade_max": 53,
+          "valor_saude": 420.9,
+          "valor_combo_essencial": 367.55,
+          "valor_combo_odonto_pleno": 372.92
+        },
+        {
+          "faixa_etaria": "54-58",
+          "idade_min": 54,
+          "idade_max": 58,
+          "valor_saude": 557.71,
+          "valor_combo_essencial": 485.87,
+          "valor_combo_odonto_pleno": 491.24
+        },
+        {
+          "faixa_etaria": "59+",
+          "idade_min": 59,
+          "idade_max": null,
+          "valor_saude": 747.88,
+          "valor_combo_essencial": 650.34,
+          "valor_combo_odonto_pleno": 655.71
+        }
+      ]
+    },
+    {
+      "id": "ideal-pme-i-coletiva-basica",
+      "linha": "IDEAL PME I",
+      "acomodacao": "COLETIVA",
+      "coparticipacao": "BÁSICA",
+      "registro_ans": "502.535/25-4",
+      "tipo_contratacao": "Coletivo Empresarial",
+      "segmentacao": "Ambulatorial + Hospitalar + Obstetrícia",
+      "abrangencia": "Grupo de Municípios",
+      "pagina_fonte": 14,
+      "precos_mensais": [
+        {
+          "faixa_etaria": "00-18",
+          "idade_min": 0,
+          "idade_max": 18,
+          "valor_saude": 154.97,
+          "valor_combo_essencial": 141.44,
+          "valor_combo_odonto_pleno": 146.81
+        },
+        {
+          "faixa_etaria": "19-23",
+          "idade_min": 19,
+          "idade_max": 23,
+          "valor_saude": 170.47,
+          "valor_combo_essencial": 155.23,
+          "valor_combo_odonto_pleno": 160.6
+        },
+        {
+          "faixa_etaria": "24-28",
+          "idade_min": 24,
+          "idade_max": 28,
+          "valor_saude": 190.93,
+          "valor_combo_essencial": 173.44,
+          "valor_combo_odonto_pleno": 178.81
+        },
+        {
+          "faixa_etaria": "29-33",
+          "idade_min": 29,
+          "idade_max": 33,
+          "valor_saude": 217.66,
+          "valor_combo_essencial": 197.23,
+          "valor_combo_odonto_pleno": 202.6
+        },
+        {
+          "faixa_etaria": "34-38",
+          "idade_min": 34,
+          "idade_max": 38,
+          "valor_saude": 262.07,
+          "valor_combo_essencial": 236.75,
+          "valor_combo_odonto_pleno": 242.12
+        },
+        {
+          "faixa_etaria": "39-43",
+          "idade_min": 39,
+          "idade_max": 43,
+          "valor_saude": 319.46,
+          "valor_combo_essencial": 287.82,
+          "valor_combo_odonto_pleno": 293.19
+        },
+        {
+          "faixa_etaria": "44-48",
+          "idade_min": 44,
+          "idade_max": 48,
+          "valor_saude": 398.69,
+          "valor_combo_essencial": 358.33,
+          "valor_combo_odonto_pleno": 363.7
+        },
+        {
+          "faixa_etaria": "49-53",
+          "idade_min": 49,
+          "idade_max": 53,
+          "valor_saude": 516.69,
+          "valor_combo_essencial": 463.34,
+          "valor_combo_odonto_pleno": 468.71
+        },
+        {
+          "faixa_etaria": "54-58",
+          "idade_min": 54,
+          "idade_max": 58,
+          "valor_saude": 684.64,
+          "valor_combo_essencial": 612.8,
+          "valor_combo_odonto_pleno": 618.17
+        },
+        {
+          "faixa_etaria": "59+",
+          "idade_min": 59,
+          "idade_max": null,
+          "valor_saude": 918.08,
+          "valor_combo_essencial": 820.54,
+          "valor_combo_odonto_pleno": 825.91
+        }
+      ]
+    },
+    {
+      "id": "ideal-pme-i-individual-completa",
+      "linha": "IDEAL PME I",
+      "acomodacao": "INDIVIDUAL",
+      "coparticipacao": "COMPLETA",
+      "registro_ans": "502.542/25-7",
+      "tipo_contratacao": "Coletivo Empresarial",
+      "segmentacao": "Ambulatorial + Hospitalar + Obstetrícia",
+      "abrangencia": "Grupo de Municípios",
+      "pagina_fonte": 15,
+      "precos_mensais": [
+        {
+          "faixa_etaria": "00-18",
+          "idade_min": 0,
+          "idade_max": 18,
+          "valor_saude": 152.82,
+          "valor_combo_essencial": 139.29,
+          "valor_combo_odonto_pleno": 144.66
+        },
+        {
+          "faixa_etaria": "19-23",
+          "idade_min": 19,
+          "idade_max": 23,
+          "valor_saude": 168.1,
+          "valor_combo_essencial": 152.86,
+          "valor_combo_odonto_pleno": 158.23
+        },
+        {
+          "faixa_etaria": "24-28",
+          "idade_min": 24,
+          "idade_max": 28,
+          "valor_saude": 188.27,
+          "valor_combo_essencial": 170.78,
+          "valor_combo_odonto_pleno": 176.15
+        },
+        {
+          "faixa_etaria": "29-33",
+          "idade_min": 29,
+          "idade_max": 33,
+          "valor_saude": 214.62,
+          "valor_combo_essencial": 194.19,
+          "valor_combo_odonto_pleno": 199.56
+        },
+        {
+          "faixa_etaria": "34-38",
+          "idade_min": 34,
+          "idade_max": 38,
+          "valor_saude": 258.41,
+          "valor_combo_essencial": 233.09,
+          "valor_combo_odonto_pleno": 238.46
+        },
+        {
+          "faixa_etaria": "39-43",
+          "idade_min": 39,
+          "idade_max": 43,
+          "valor_saude": 314.99,
+          "valor_combo_essencial": 283.36,
+          "valor_combo_odonto_pleno": 288.73
+        },
+        {
+          "faixa_etaria": "44-48",
+          "idade_min": 44,
+          "idade_max": 48,
+          "valor_saude": 393.13,
+          "valor_combo_essencial": 352.77,
+          "valor_combo_odonto_pleno": 358.14
+        },
+        {
+          "faixa_etaria": "49-53",
+          "idade_min": 49,
+          "idade_max": 53,
+          "valor_saude": 509.49,
+          "valor_combo_essencial": 456.14,
+          "valor_combo_odonto_pleno": 461.51
+        },
+        {
+          "faixa_etaria": "54-58",
+          "idade_min": 54,
+          "idade_max": 58,
+          "valor_saude": 675.07,
+          "valor_combo_essencial": 603.24,
+          "valor_combo_odonto_pleno": 608.61
+        },
+        {
+          "faixa_etaria": "59+",
+          "idade_min": 59,
+          "idade_max": null,
+          "valor_saude": 905.26,
+          "valor_combo_essencial": 807.73,
+          "valor_combo_odonto_pleno": 813.1
+        }
+      ]
+    },
+    {
+      "id": "ideal-pme-i-individual-basica",
+      "linha": "IDEAL PME I",
+      "acomodacao": "INDIVIDUAL",
+      "coparticipacao": "BÁSICA",
+      "registro_ans": "502.542/25-7",
+      "tipo_contratacao": "Coletivo Empresarial",
+      "segmentacao": "Ambulatorial + Hospitalar + Obstetrícia",
+      "abrangencia": "Grupo de Municípios",
+      "pagina_fonte": 16,
+      "precos_mensais": [
+        {
+          "faixa_etaria": "00-18",
+          "idade_min": 0,
+          "idade_max": 18,
+          "valor_saude": 188.54,
+          "valor_combo_essencial": 175.01,
+          "valor_combo_odonto_pleno": 180.38
+        },
+        {
+          "faixa_etaria": "19-23",
+          "idade_min": 19,
+          "idade_max": 23,
+          "valor_saude": 207.39,
+          "valor_combo_essencial": 192.15,
+          "valor_combo_odonto_pleno": 197.52
+        },
+        {
+          "faixa_etaria": "24-28",
+          "idade_min": 24,
+          "idade_max": 28,
+          "valor_saude": 232.29,
+          "valor_combo_essencial": 214.8,
+          "valor_combo_odonto_pleno": 220.17
+        },
+        {
+          "faixa_etaria": "29-33",
+          "idade_min": 29,
+          "idade_max": 33,
+          "valor_saude": 264.79,
+          "valor_combo_essencial": 244.36,
+          "valor_combo_odonto_pleno": 249.73
+        },
+        {
+          "faixa_etaria": "34-38",
+          "idade_min": 34,
+          "idade_max": 38,
+          "valor_saude": 318.82,
+          "valor_combo_essencial": 293.5,
+          "valor_combo_odonto_pleno": 298.87
+        },
+        {
+          "faixa_etaria": "39-43",
+          "idade_min": 39,
+          "idade_max": 43,
+          "valor_saude": 388.64,
+          "valor_combo_essencial": 357.0,
+          "valor_combo_odonto_pleno": 362.37
+        },
+        {
+          "faixa_etaria": "44-48",
+          "idade_min": 44,
+          "idade_max": 48,
+          "valor_saude": 485.04,
+          "valor_combo_essencial": 444.68,
+          "valor_combo_odonto_pleno": 450.05
+        },
+        {
+          "faixa_etaria": "49-53",
+          "idade_min": 49,
+          "idade_max": 53,
+          "valor_saude": 628.6,
+          "valor_combo_essencial": 575.25,
+          "valor_combo_odonto_pleno": 580.62
+        },
+        {
+          "faixa_etaria": "54-58",
+          "idade_min": 54,
+          "idade_max": 58,
+          "valor_saude": 832.89,
+          "valor_combo_essencial": 761.06,
+          "valor_combo_odonto_pleno": 766.43
+        },
+        {
+          "faixa_etaria": "59+",
+          "idade_min": 59,
+          "idade_max": null,
+          "valor_saude": 1116.89,
+          "valor_combo_essencial": 1019.36,
+          "valor_combo_odonto_pleno": 1024.73
+        }
+      ]
+    },
+    {
+      "id": "superior-pme-i-coletiva-completa",
+      "linha": "SUPERIOR PME I",
+      "acomodacao": "COLETIVA",
+      "coparticipacao": "COMPLETA",
+      "registro_ans": "502.547/25-8",
+      "tipo_contratacao": "Coletivo Empresarial",
+      "segmentacao": "Ambulatorial + Hospitalar + Obstetrícia",
+      "abrangencia": "Grupo de Municípios",
+      "pagina_fonte": 18,
+      "precos_mensais": [
+        {
+          "faixa_etaria": "00-18",
+          "idade_min": 0,
+          "idade_max": 18,
+          "valor_saude": 142.17,
+          "valor_combo_essencial": 128.64,
+          "valor_combo_odonto_pleno": 134.01
+        },
+        {
+          "faixa_etaria": "19-23",
+          "idade_min": 19,
+          "idade_max": 23,
+          "valor_saude": 156.4,
+          "valor_combo_essencial": 141.16,
+          "valor_combo_odonto_pleno": 146.53
+        },
+        {
+          "faixa_etaria": "24-28",
+          "idade_min": 24,
+          "idade_max": 28,
+          "valor_saude": 175.16,
+          "valor_combo_essencial": 157.67,
+          "valor_combo_odonto_pleno": 163.04
+        },
+        {
+          "faixa_etaria": "29-33",
+          "idade_min": 29,
+          "idade_max": 33,
+          "valor_saude": 199.67,
+          "valor_combo_essencial": 179.24,
+          "valor_combo_odonto_pleno": 184.61
+        },
+        {
+          "faixa_etaria": "34-38",
+          "idade_min": 34,
+          "idade_max": 38,
+          "valor_saude": 240.42,
+          "valor_combo_essencial": 215.1,
+          "valor_combo_odonto_pleno": 220.47
+        },
+        {
+          "faixa_etaria": "39-43",
+          "idade_min": 39,
+          "idade_max": 43,
+          "valor_saude": 293.08,
+          "valor_combo_essencial": 261.44,
+          "valor_combo_odonto_pleno": 266.81
+        },
+        {
+          "faixa_etaria": "44-48",
+          "idade_min": 44,
+          "idade_max": 48,
+          "valor_saude": 365.74,
+          "valor_combo_essencial": 325.38,
+          "valor_combo_odonto_pleno": 330.75
+        },
+        {
+          "faixa_etaria": "49-53",
+          "idade_min": 49,
+          "idade_max": 53,
+          "valor_saude": 474.02,
+          "valor_combo_essencial": 420.67,
+          "valor_combo_odonto_pleno": 426.04
+        },
+        {
+          "faixa_etaria": "54-58",
+          "idade_min": 54,
+          "idade_max": 58,
+          "valor_saude": 628.08,
+          "valor_combo_essencial": 556.24,
+          "valor_combo_odonto_pleno": 561.61
+        },
+        {
+          "faixa_etaria": "59+",
+          "idade_min": 59,
+          "idade_max": null,
+          "valor_saude": 842.22,
+          "valor_combo_essencial": 744.69,
+          "valor_combo_odonto_pleno": 750.06
+        }
+      ]
+    },
+    {
+      "id": "superior-pme-i-coletiva-basica",
+      "linha": "SUPERIOR PME I",
+      "acomodacao": "COLETIVA",
+      "coparticipacao": "BÁSICA",
+      "registro_ans": "502.547/25-8",
+      "tipo_contratacao": "Coletivo Empresarial",
+      "segmentacao": "Ambulatorial + Hospitalar + Obstetrícia",
+      "abrangencia": "Grupo de Municípios",
+      "pagina_fonte": 19,
+      "precos_mensais": [
+        {
+          "faixa_etaria": "00-18",
+          "idade_min": 0,
+          "idade_max": 18,
+          "valor_saude": 166.53,
+          "valor_combo_essencial": 153.0,
+          "valor_combo_odonto_pleno": 158.37
+        },
+        {
+          "faixa_etaria": "19-23",
+          "idade_min": 19,
+          "idade_max": 23,
+          "valor_saude": 183.19,
+          "valor_combo_essencial": 167.95,
+          "valor_combo_odonto_pleno": 173.32
+        },
+        {
+          "faixa_etaria": "24-28",
+          "idade_min": 24,
+          "idade_max": 28,
+          "valor_saude": 205.18,
+          "valor_combo_essencial": 187.69,
+          "valor_combo_odonto_pleno": 193.06
+        },
+        {
+          "faixa_etaria": "29-33",
+          "idade_min": 29,
+          "idade_max": 33,
+          "valor_saude": 233.9,
+          "valor_combo_essencial": 213.47,
+          "valor_combo_odonto_pleno": 218.84
+        },
+        {
+          "faixa_etaria": "34-38",
+          "idade_min": 34,
+          "idade_max": 38,
+          "valor_saude": 281.61,
+          "valor_combo_essencial": 256.29,
+          "valor_combo_odonto_pleno": 261.66
+        },
+        {
+          "faixa_etaria": "39-43",
+          "idade_min": 39,
+          "idade_max": 43,
+          "valor_saude": 343.29,
+          "valor_combo_essencial": 311.65,
+          "valor_combo_odonto_pleno": 317.02
+        },
+        {
+          "faixa_etaria": "44-48",
+          "idade_min": 44,
+          "idade_max": 48,
+          "valor_saude": 428.44,
+          "valor_combo_essencial": 388.08,
+          "valor_combo_odonto_pleno": 393.45
+        },
+        {
+          "faixa_etaria": "49-53",
+          "idade_min": 49,
+          "idade_max": 53,
+          "valor_saude": 555.25,
+          "valor_combo_essencial": 501.9,
+          "valor_combo_odonto_pleno": 507.27
+        },
+        {
+          "faixa_etaria": "54-58",
+          "idade_min": 54,
+          "idade_max": 58,
+          "valor_saude": 735.72,
+          "valor_combo_essencial": 663.88,
+          "valor_combo_odonto_pleno": 669.25
+        },
+        {
+          "faixa_etaria": "59+",
+          "idade_min": 59,
+          "idade_max": null,
+          "valor_saude": 986.58,
+          "valor_combo_essencial": 889.04,
+          "valor_combo_odonto_pleno": 894.41
+        }
+      ]
+    },
+    {
+      "id": "superior-pme-i-individual-completa",
+      "linha": "SUPERIOR PME I",
+      "acomodacao": "INDIVIDUAL",
+      "coparticipacao": "COMPLETA",
+      "registro_ans": "502.548/25-6",
+      "tipo_contratacao": "Coletivo Empresarial",
+      "segmentacao": "Ambulatorial + Hospitalar + Obstetrícia",
+      "abrangencia": "Grupo de Municípios",
+      "pagina_fonte": 20,
+      "precos_mensais": [
+        {
+          "faixa_etaria": "00-18",
+          "idade_min": 0,
+          "idade_max": 18,
+          "valor_saude": 172.62,
+          "valor_combo_essencial": 159.09,
+          "valor_combo_odonto_pleno": 164.46
+        },
+        {
+          "faixa_etaria": "19-23",
+          "idade_min": 19,
+          "idade_max": 23,
+          "valor_saude": 189.89,
+          "valor_combo_essencial": 174.65,
+          "valor_combo_odonto_pleno": 180.02
+        },
+        {
+          "faixa_etaria": "24-28",
+          "idade_min": 24,
+          "idade_max": 28,
+          "valor_saude": 212.67,
+          "valor_combo_essencial": 195.18,
+          "valor_combo_odonto_pleno": 200.55
+        },
+        {
+          "faixa_etaria": "29-33",
+          "idade_min": 29,
+          "idade_max": 33,
+          "valor_saude": 242.44,
+          "valor_combo_essencial": 222.01,
+          "valor_combo_odonto_pleno": 227.38
+        },
+        {
+          "faixa_etaria": "34-38",
+          "idade_min": 34,
+          "idade_max": 38,
+          "valor_saude": 291.9,
+          "valor_combo_essencial": 266.58,
+          "valor_combo_odonto_pleno": 271.95
+        },
+        {
+          "faixa_etaria": "39-43",
+          "idade_min": 39,
+          "idade_max": 43,
+          "valor_saude": 355.83,
+          "valor_combo_essencial": 324.19,
+          "valor_combo_odonto_pleno": 329.56
+        },
+        {
+          "faixa_etaria": "44-48",
+          "idade_min": 44,
+          "idade_max": 48,
+          "valor_saude": 444.07,
+          "valor_combo_essencial": 403.71,
+          "valor_combo_odonto_pleno": 409.08
+        },
+        {
+          "faixa_etaria": "49-53",
+          "idade_min": 49,
+          "idade_max": 53,
+          "valor_saude": 575.52,
+          "valor_combo_essencial": 522.17,
+          "valor_combo_odonto_pleno": 527.54
+        },
+        {
+          "faixa_etaria": "54-58",
+          "idade_min": 54,
+          "idade_max": 58,
+          "valor_saude": 762.56,
+          "valor_combo_essencial": 690.73,
+          "valor_combo_odonto_pleno": 696.1
+        },
+        {
+          "faixa_etaria": "59+",
+          "idade_min": 59,
+          "idade_max": null,
+          "valor_saude": 1022.61,
+          "valor_combo_essencial": 925.08,
+          "valor_combo_odonto_pleno": 930.45
+        }
+      ]
+    },
+    {
+      "id": "superior-pme-i-individual-basica",
+      "linha": "SUPERIOR PME I",
+      "acomodacao": "INDIVIDUAL",
+      "coparticipacao": "BÁSICA",
+      "registro_ans": "502.548/25-6",
+      "tipo_contratacao": "Coletivo Empresarial",
+      "segmentacao": "Ambulatorial + Hospitalar + Obstetrícia",
+      "abrangencia": "Grupo de Municípios",
+      "pagina_fonte": 21,
+      "precos_mensais": [
+        {
+          "faixa_etaria": "00-18",
+          "idade_min": 0,
+          "idade_max": 18,
+          "valor_saude": 202.91,
+          "valor_combo_essencial": 189.38,
+          "valor_combo_odonto_pleno": 194.75
+        },
+        {
+          "faixa_etaria": "19-23",
+          "idade_min": 19,
+          "idade_max": 23,
+          "valor_saude": 223.21,
+          "valor_combo_essencial": 207.97,
+          "valor_combo_odonto_pleno": 213.34
+        },
+        {
+          "faixa_etaria": "24-28",
+          "idade_min": 24,
+          "idade_max": 28,
+          "valor_saude": 250.0,
+          "valor_combo_essencial": 232.51,
+          "valor_combo_odonto_pleno": 237.88
+        },
+        {
+          "faixa_etaria": "29-33",
+          "idade_min": 29,
+          "idade_max": 33,
+          "valor_saude": 284.98,
+          "valor_combo_essencial": 264.55,
+          "valor_combo_odonto_pleno": 269.92
+        },
+        {
+          "faixa_etaria": "34-38",
+          "idade_min": 34,
+          "idade_max": 38,
+          "valor_saude": 343.12,
+          "valor_combo_essencial": 317.8,
+          "valor_combo_odonto_pleno": 323.17
+        },
+        {
+          "faixa_etaria": "39-43",
+          "idade_min": 39,
+          "idade_max": 43,
+          "valor_saude": 418.26,
+          "valor_combo_essencial": 386.62,
+          "valor_combo_odonto_pleno": 391.99
+        },
+        {
+          "faixa_etaria": "44-48",
+          "idade_min": 44,
+          "idade_max": 48,
+          "valor_saude": 522.0,
+          "valor_combo_essencial": 481.64,
+          "valor_combo_odonto_pleno": 487.01
+        },
+        {
+          "faixa_etaria": "49-53",
+          "idade_min": 49,
+          "idade_max": 53,
+          "valor_saude": 676.53,
+          "valor_combo_essencial": 623.18,
+          "valor_combo_odonto_pleno": 628.55
+        },
+        {
+          "faixa_etaria": "54-58",
+          "idade_min": 54,
+          "idade_max": 58,
+          "valor_saude": 896.4,
+          "valor_combo_essencial": 824.56,
+          "valor_combo_odonto_pleno": 829.93
+        },
+        {
+          "faixa_etaria": "59+",
+          "idade_min": 59,
+          "idade_max": null,
+          "valor_saude": 1202.08,
+          "valor_combo_essencial": 1104.54,
+          "valor_combo_odonto_pleno": 1109.91
+        }
+      ]
+    },
+    {
+      "id": "superior-r2-pme-i-coletiva-completa",
+      "linha": "SUPERIOR R2 PME I",
+      "acomodacao": "COLETIVA",
+      "coparticipacao": "COMPLETA",
+      "registro_ans": "507.320/26-1",
+      "tipo_contratacao": "Coletivo Empresarial",
+      "segmentacao": "Ambulatorial + Hospitalar + Obstetrícia",
+      "abrangencia": "Grupo de Municípios",
+      "pagina_fonte": 23,
+      "precos_mensais": [
+        {
+          "faixa_etaria": "00-18",
+          "idade_min": 0,
+          "idade_max": 18,
+          "valor_saude": 178.27,
+          "valor_combo_essencial": 164.74,
+          "valor_combo_odonto_pleno": 170.11
+        },
+        {
+          "faixa_etaria": "19-23",
+          "idade_min": 19,
+          "idade_max": 23,
+          "valor_saude": 196.1,
+          "valor_combo_essencial": 180.86,
+          "valor_combo_odonto_pleno": 186.23
+        },
+        {
+          "faixa_etaria": "24-28",
+          "idade_min": 24,
+          "idade_max": 28,
+          "valor_saude": 219.62,
+          "valor_combo_essencial": 202.13,
+          "valor_combo_odonto_pleno": 207.5
+        },
+        {
+          "faixa_etaria": "29-33",
+          "idade_min": 29,
+          "idade_max": 33,
+          "valor_saude": 250.37,
+          "valor_combo_essencial": 229.94,
+          "valor_combo_odonto_pleno": 235.31
+        },
+        {
+          "faixa_etaria": "34-38",
+          "idade_min": 34,
+          "idade_max": 38,
+          "valor_saude": 301.45,
+          "valor_combo_essencial": 276.13,
+          "valor_combo_odonto_pleno": 281.5
+        },
+        {
+          "faixa_etaria": "39-43",
+          "idade_min": 39,
+          "idade_max": 43,
+          "valor_saude": 367.48,
+          "valor_combo_essencial": 335.84,
+          "valor_combo_odonto_pleno": 341.21
+        },
+        {
+          "faixa_etaria": "44-48",
+          "idade_min": 44,
+          "idade_max": 48,
+          "valor_saude": 458.6,
+          "valor_combo_essencial": 418.24,
+          "valor_combo_odonto_pleno": 423.61
+        },
+        {
+          "faixa_etaria": "49-53",
+          "idade_min": 49,
+          "idade_max": 53,
+          "valor_saude": 594.36,
+          "valor_combo_essencial": 541.01,
+          "valor_combo_odonto_pleno": 546.38
+        },
+        {
+          "faixa_etaria": "54-58",
+          "idade_min": 54,
+          "idade_max": 58,
+          "valor_saude": 787.54,
+          "valor_combo_essencial": 715.7,
+          "valor_combo_odonto_pleno": 721.07
+        },
+        {
+          "faixa_etaria": "59+",
+          "idade_min": 59,
+          "idade_max": null,
+          "valor_saude": 1056.06,
+          "valor_combo_essencial": 958.53,
+          "valor_combo_odonto_pleno": 963.9
+        }
+      ]
+    },
+    {
+      "id": "superior-r2-pme-i-coletiva-basica",
+      "linha": "SUPERIOR R2 PME I",
+      "acomodacao": "COLETIVA",
+      "coparticipacao": "BÁSICA",
+      "registro_ans": "507.320/26-1",
+      "tipo_contratacao": "Coletivo Empresarial",
+      "segmentacao": "Ambulatorial + Hospitalar + Obstetrícia",
+      "abrangencia": "Grupo de Municípios",
+      "pagina_fonte": 24,
+      "precos_mensais": [
+        {
+          "faixa_etaria": "00-18",
+          "idade_min": 0,
+          "idade_max": 18,
+          "valor_saude": 200.03,
+          "valor_combo_essencial": 186.5,
+          "valor_combo_odonto_pleno": 191.87
+        },
+        {
+          "faixa_etaria": "19-23",
+          "idade_min": 19,
+          "idade_max": 23,
+          "valor_saude": 220.04,
+          "valor_combo_essencial": 204.8,
+          "valor_combo_odonto_pleno": 210.17
+        },
+        {
+          "faixa_etaria": "24-28",
+          "idade_min": 24,
+          "idade_max": 28,
+          "valor_saude": 246.44,
+          "valor_combo_essencial": 228.95,
+          "valor_combo_odonto_pleno": 234.32
+        },
+        {
+          "faixa_etaria": "29-33",
+          "idade_min": 29,
+          "idade_max": 33,
+          "valor_saude": 280.94,
+          "valor_combo_essencial": 260.51,
+          "valor_combo_odonto_pleno": 265.88
+        },
+        {
+          "faixa_etaria": "34-38",
+          "idade_min": 34,
+          "idade_max": 38,
+          "valor_saude": 338.26,
+          "valor_combo_essencial": 312.94,
+          "valor_combo_odonto_pleno": 318.31
+        },
+        {
+          "faixa_etaria": "39-43",
+          "idade_min": 39,
+          "idade_max": 43,
+          "valor_saude": 412.34,
+          "valor_combo_essencial": 380.7,
+          "valor_combo_odonto_pleno": 386.07
+        },
+        {
+          "faixa_etaria": "44-48",
+          "idade_min": 44,
+          "idade_max": 48,
+          "valor_saude": 514.6,
+          "valor_combo_essencial": 474.24,
+          "valor_combo_odonto_pleno": 479.61
+        },
+        {
+          "faixa_etaria": "49-53",
+          "idade_min": 49,
+          "idade_max": 53,
+          "valor_saude": 666.93,
+          "valor_combo_essencial": 613.58,
+          "valor_combo_odonto_pleno": 618.95
+        },
+        {
+          "faixa_etaria": "54-58",
+          "idade_min": 54,
+          "idade_max": 58,
+          "valor_saude": 883.69,
+          "valor_combo_essencial": 811.85,
+          "valor_combo_odonto_pleno": 817.22
+        },
+        {
+          "faixa_etaria": "59+",
+          "idade_min": 59,
+          "idade_max": null,
+          "valor_saude": 1185.01,
+          "valor_combo_essencial": 1087.47,
+          "valor_combo_odonto_pleno": 1092.84
+        }
+      ]
+    },
+    {
+      "id": "superior-r2-pme-i-individual-completa",
+      "linha": "SUPERIOR R2 PME I",
+      "acomodacao": "INDIVIDUAL",
+      "coparticipacao": "COMPLETA",
+      "registro_ans": "507.323/26-5",
+      "tipo_contratacao": "Coletivo Empresarial",
+      "segmentacao": "Ambulatorial + Hospitalar + Obstetrícia",
+      "abrangencia": "Grupo de Municípios",
+      "pagina_fonte": 25,
+      "precos_mensais": [
+        {
+          "faixa_etaria": "00-18",
+          "idade_min": 0,
+          "idade_max": 18,
+          "valor_saude": 217.5,
+          "valor_combo_essencial": 203.97,
+          "valor_combo_odonto_pleno": 209.34
+        },
+        {
+          "faixa_etaria": "19-23",
+          "idade_min": 19,
+          "idade_max": 23,
+          "valor_saude": 239.25,
+          "valor_combo_essencial": 224.01,
+          "valor_combo_odonto_pleno": 229.38
+        },
+        {
+          "faixa_etaria": "24-28",
+          "idade_min": 24,
+          "idade_max": 28,
+          "valor_saude": 267.96,
+          "valor_combo_essencial": 250.47,
+          "valor_combo_odonto_pleno": 255.84
+        },
+        {
+          "faixa_etaria": "29-33",
+          "idade_min": 29,
+          "idade_max": 33,
+          "valor_saude": 305.47,
+          "valor_combo_essencial": 285.04,
+          "valor_combo_odonto_pleno": 290.41
+        },
+        {
+          "faixa_etaria": "34-38",
+          "idade_min": 34,
+          "idade_max": 38,
+          "valor_saude": 367.8,
+          "valor_combo_essencial": 342.48,
+          "valor_combo_odonto_pleno": 347.85
+        },
+        {
+          "faixa_etaria": "39-43",
+          "idade_min": 39,
+          "idade_max": 43,
+          "valor_saude": 448.34,
+          "valor_combo_essencial": 416.7,
+          "valor_combo_odonto_pleno": 422.07
+        },
+        {
+          "faixa_etaria": "44-48",
+          "idade_min": 44,
+          "idade_max": 48,
+          "valor_saude": 559.53,
+          "valor_combo_essencial": 519.17,
+          "valor_combo_odonto_pleno": 524.54
+        },
+        {
+          "faixa_etaria": "49-53",
+          "idade_min": 49,
+          "idade_max": 53,
+          "valor_saude": 725.16,
+          "valor_combo_essencial": 671.81,
+          "valor_combo_odonto_pleno": 677.18
+        },
+        {
+          "faixa_etaria": "54-58",
+          "idade_min": 54,
+          "idade_max": 58,
+          "valor_saude": 960.83,
+          "valor_combo_essencial": 889.0,
+          "valor_combo_odonto_pleno": 894.37
+        },
+        {
+          "faixa_etaria": "59+",
+          "idade_min": 59,
+          "idade_max": null,
+          "valor_saude": 1288.48,
+          "valor_combo_essencial": 1190.95,
+          "valor_combo_odonto_pleno": 1196.32
+        }
+      ]
+    },
+    {
+      "id": "superior-r2-pme-i-individual-basica",
+      "linha": "SUPERIOR R2 PME I",
+      "acomodacao": "INDIVIDUAL",
+      "coparticipacao": "BÁSICA",
+      "registro_ans": "507.323/26-5",
+      "tipo_contratacao": "Coletivo Empresarial",
+      "segmentacao": "Ambulatorial + Hospitalar + Obstetrícia",
+      "abrangencia": "Grupo de Municípios",
+      "pagina_fonte": 26,
+      "precos_mensais": [
+        {
+          "faixa_etaria": "00-18",
+          "idade_min": 0,
+          "idade_max": 18,
+          "valor_saude": 244.56,
+          "valor_combo_essencial": 231.03,
+          "valor_combo_odonto_pleno": 236.4
+        },
+        {
+          "faixa_etaria": "19-23",
+          "idade_min": 19,
+          "idade_max": 23,
+          "valor_saude": 269.02,
+          "valor_combo_essencial": 253.78,
+          "valor_combo_odonto_pleno": 259.15
+        },
+        {
+          "faixa_etaria": "24-28",
+          "idade_min": 24,
+          "idade_max": 28,
+          "valor_saude": 301.3,
+          "valor_combo_essencial": 283.81,
+          "valor_combo_odonto_pleno": 289.18
+        },
+        {
+          "faixa_etaria": "29-33",
+          "idade_min": 29,
+          "idade_max": 33,
+          "valor_saude": 343.48,
+          "valor_combo_essencial": 323.05,
+          "valor_combo_odonto_pleno": 328.42
+        },
+        {
+          "faixa_etaria": "34-38",
+          "idade_min": 34,
+          "idade_max": 38,
+          "valor_saude": 413.54,
+          "valor_combo_essencial": 388.22,
+          "valor_combo_odonto_pleno": 393.59
+        },
+        {
+          "faixa_etaria": "39-43",
+          "idade_min": 39,
+          "idade_max": 43,
+          "valor_saude": 504.11,
+          "valor_combo_essencial": 472.47,
+          "valor_combo_odonto_pleno": 477.84
+        },
+        {
+          "faixa_etaria": "44-48",
+          "idade_min": 44,
+          "idade_max": 48,
+          "valor_saude": 629.15,
+          "valor_combo_essencial": 588.79,
+          "valor_combo_odonto_pleno": 594.16
+        },
+        {
+          "faixa_etaria": "49-53",
+          "idade_min": 49,
+          "idade_max": 53,
+          "valor_saude": 815.39,
+          "valor_combo_essencial": 762.04,
+          "valor_combo_odonto_pleno": 767.41
+        },
+        {
+          "faixa_etaria": "54-58",
+          "idade_min": 54,
+          "idade_max": 58,
+          "valor_saude": 1080.37,
+          "valor_combo_essencial": 1008.54,
+          "valor_combo_odonto_pleno": 1013.91
+        },
+        {
+          "faixa_etaria": "59+",
+          "idade_min": 59,
+          "idade_max": null,
+          "valor_saude": 1448.79,
+          "valor_combo_essencial": 1351.26,
+          "valor_combo_odonto_pleno": 1356.63
+        }
+      ]
+    },
+    {
+      "id": "premium-nacional-pme-i-coletiva-completa",
+      "linha": "PREMIUM NACIONAL PME I",
+      "acomodacao": "COLETIVA",
+      "coparticipacao": "COMPLETA",
+      "registro_ans": "494.239/22-6",
+      "tipo_contratacao": "Coletivo Empresarial",
+      "segmentacao": "Ambulatorial + Hospitalar + Obstetrícia",
+      "abrangencia": "Território Nacional",
+      "pagina_fonte": 28,
+      "precos_mensais": [
+        {
+          "faixa_etaria": "00-18",
+          "idade_min": 0,
+          "idade_max": 18,
+          "valor_saude": 314.83,
+          "valor_combo_essencial": 301.3,
+          "valor_combo_odonto_pleno": 306.67
+        },
+        {
+          "faixa_etaria": "19-23",
+          "idade_min": 19,
+          "idade_max": 23,
+          "valor_saude": 359.33,
+          "valor_combo_essencial": 343.39,
+          "valor_combo_odonto_pleno": 348.76
+        },
+        {
+          "faixa_etaria": "24-28",
+          "idade_min": 24,
+          "idade_max": 28,
+          "valor_saude": 405.69,
+          "valor_combo_essencial": 387.24,
+          "valor_combo_odonto_pleno": 392.61
+        },
+        {
+          "faixa_etaria": "29-33",
+          "idade_min": 29,
+          "idade_max": 33,
+          "valor_saude": 458.23,
+          "valor_combo_essencial": 436.93,
+          "valor_combo_odonto_pleno": 442.3
+        },
+        {
+          "faixa_etaria": "34-38",
+          "idade_min": 34,
+          "idade_max": 38,
+          "valor_saude": 533.16,
+          "valor_combo_essencial": 507.8,
+          "valor_combo_odonto_pleno": 513.17
+        },
+        {
+          "faixa_etaria": "39-43",
+          "idade_min": 39,
+          "idade_max": 43,
+          "valor_saude": 634.67,
+          "valor_combo_essencial": 603.81,
+          "valor_combo_odonto_pleno": 609.18
+        },
+        {
+          "faixa_etaria": "44-48",
+          "idade_min": 44,
+          "idade_max": 48,
+          "valor_saude": 791.45,
+          "valor_combo_essencial": 752.09,
+          "valor_combo_odonto_pleno": 757.46
+        },
+        {
+          "faixa_etaria": "49-53",
+          "idade_min": 49,
+          "idade_max": 53,
+          "valor_saude": 996.48,
+          "valor_combo_essencial": 946.01,
+          "valor_combo_odonto_pleno": 951.38
+        },
+        {
+          "faixa_etaria": "54-58",
+          "idade_min": 54,
+          "idade_max": 58,
+          "valor_saude": 1309.69,
+          "valor_combo_essencial": 1242.25,
+          "valor_combo_odonto_pleno": 1247.62
+        },
+        {
+          "faixa_etaria": "59+",
+          "idade_min": 59,
+          "idade_max": null,
+          "valor_saude": 1852.58,
+          "valor_combo_essencial": 1755.72,
+          "valor_combo_odonto_pleno": 1761.09
+        }
+      ]
+    },
+    {
+      "id": "premium-nacional-pme-i-coletiva-basica",
+      "linha": "PREMIUM NACIONAL PME I",
+      "acomodacao": "COLETIVA",
+      "coparticipacao": "BÁSICA",
+      "registro_ans": "494.239/22-6",
+      "tipo_contratacao": "Coletivo Empresarial",
+      "segmentacao": "Ambulatorial + Hospitalar + Obstetrícia",
+      "abrangencia": "Território Nacional",
+      "pagina_fonte": 29,
+      "precos_mensais": [
+        {
+          "faixa_etaria": "00-18",
+          "idade_min": 0,
+          "idade_max": 18,
+          "valor_saude": 377.36,
+          "valor_combo_essencial": 363.83,
+          "valor_combo_odonto_pleno": 369.2
+        },
+        {
+          "faixa_etaria": "19-23",
+          "idade_min": 19,
+          "idade_max": 23,
+          "valor_saude": 430.7,
+          "valor_combo_essencial": 414.76,
+          "valor_combo_odonto_pleno": 420.13
+        },
+        {
+          "faixa_etaria": "24-28",
+          "idade_min": 24,
+          "idade_max": 28,
+          "valor_saude": 486.26,
+          "valor_combo_essencial": 467.81,
+          "valor_combo_odonto_pleno": 473.18
+        },
+        {
+          "faixa_etaria": "29-33",
+          "idade_min": 29,
+          "idade_max": 33,
+          "valor_saude": 549.24,
+          "valor_combo_essencial": 527.94,
+          "valor_combo_odonto_pleno": 533.31
+        },
+        {
+          "faixa_etaria": "34-38",
+          "idade_min": 34,
+          "idade_max": 38,
+          "valor_saude": 639.05,
+          "valor_combo_essencial": 613.69,
+          "valor_combo_odonto_pleno": 619.06
+        },
+        {
+          "faixa_etaria": "39-43",
+          "idade_min": 39,
+          "idade_max": 43,
+          "valor_saude": 760.71,
+          "valor_combo_essencial": 729.85,
+          "valor_combo_odonto_pleno": 735.22
+        },
+        {
+          "faixa_etaria": "44-48",
+          "idade_min": 44,
+          "idade_max": 48,
+          "valor_saude": 948.64,
+          "valor_combo_essencial": 909.28,
+          "valor_combo_odonto_pleno": 914.65
+        },
+        {
+          "faixa_etaria": "49-53",
+          "idade_min": 49,
+          "idade_max": 53,
+          "valor_saude": 1194.39,
+          "valor_combo_essencial": 1143.92,
+          "valor_combo_odonto_pleno": 1149.29
+        },
+        {
+          "faixa_etaria": "54-58",
+          "idade_min": 54,
+          "idade_max": 58,
+          "valor_saude": 1569.82,
+          "valor_combo_essencial": 1502.38,
+          "valor_combo_odonto_pleno": 1507.75
+        },
+        {
+          "faixa_etaria": "59+",
+          "idade_min": 59,
+          "idade_max": null,
+          "valor_saude": 2220.53,
+          "valor_combo_essencial": 2123.67,
+          "valor_combo_odonto_pleno": 2129.04
+        }
+      ]
+    },
+    {
+      "id": "premium-nacional-pme-i-individual-completa",
+      "linha": "PREMIUM NACIONAL PME I",
+      "acomodacao": "INDIVIDUAL",
+      "coparticipacao": "COMPLETA",
+      "registro_ans": "494.241/22-8",
+      "tipo_contratacao": "Coletivo Empresarial",
+      "segmentacao": "Ambulatorial + Hospitalar + Obstetrícia",
+      "abrangencia": "Território Nacional",
+      "pagina_fonte": 30,
+      "precos_mensais": [
+        {
+          "faixa_etaria": "00-18",
+          "idade_min": 0,
+          "idade_max": 18,
+          "valor_saude": 374.38,
+          "valor_combo_essencial": 360.85,
+          "valor_combo_odonto_pleno": 366.22
+        },
+        {
+          "faixa_etaria": "19-23",
+          "idade_min": 19,
+          "idade_max": 23,
+          "valor_saude": 427.3,
+          "valor_combo_essencial": 411.36,
+          "valor_combo_odonto_pleno": 416.73
+        },
+        {
+          "faixa_etaria": "24-28",
+          "idade_min": 24,
+          "idade_max": 28,
+          "valor_saude": 482.44,
+          "valor_combo_essencial": 463.99,
+          "valor_combo_odonto_pleno": 469.36
+        },
+        {
+          "faixa_etaria": "29-33",
+          "idade_min": 29,
+          "idade_max": 33,
+          "valor_saude": 544.91,
+          "valor_combo_essencial": 523.61,
+          "valor_combo_odonto_pleno": 528.98
+        },
+        {
+          "faixa_etaria": "34-38",
+          "idade_min": 34,
+          "idade_max": 38,
+          "valor_saude": 634.0,
+          "valor_combo_essencial": 608.64,
+          "valor_combo_odonto_pleno": 614.01
+        },
+        {
+          "faixa_etaria": "39-43",
+          "idade_min": 39,
+          "idade_max": 43,
+          "valor_saude": 754.71,
+          "valor_combo_essencial": 723.85,
+          "valor_combo_odonto_pleno": 729.22
+        },
+        {
+          "faixa_etaria": "44-48",
+          "idade_min": 44,
+          "idade_max": 48,
+          "valor_saude": 941.16,
+          "valor_combo_essencial": 901.8,
+          "valor_combo_odonto_pleno": 907.17
+        },
+        {
+          "faixa_etaria": "49-53",
+          "idade_min": 49,
+          "idade_max": 53,
+          "valor_saude": 1184.99,
+          "valor_combo_essencial": 1134.52,
+          "valor_combo_odonto_pleno": 1139.89
+        },
+        {
+          "faixa_etaria": "54-58",
+          "idade_min": 54,
+          "idade_max": 58,
+          "valor_saude": 1557.45,
+          "valor_combo_essencial": 1490.01,
+          "valor_combo_odonto_pleno": 1495.38
+        },
+        {
+          "faixa_etaria": "59+",
+          "idade_min": 59,
+          "idade_max": null,
+          "valor_saude": 2203.03,
+          "valor_combo_essencial": 2106.17,
+          "valor_combo_odonto_pleno": 2111.54
+        }
+      ]
+    },
+    {
+      "id": "premium-nacional-pme-i-individual-basica",
+      "linha": "PREMIUM NACIONAL PME I",
+      "acomodacao": "INDIVIDUAL",
+      "coparticipacao": "BÁSICA",
+      "registro_ans": "494.241/22-8",
+      "tipo_contratacao": "Coletivo Empresarial",
+      "segmentacao": "Ambulatorial + Hospitalar + Obstetrícia",
+      "abrangencia": "Território Nacional",
+      "pagina_fonte": 31,
+      "precos_mensais": [
+        {
+          "faixa_etaria": "00-18",
+          "idade_min": 0,
+          "idade_max": 18,
+          "valor_saude": 449.42,
+          "valor_combo_essencial": 435.89,
+          "valor_combo_odonto_pleno": 441.26
+        },
+        {
+          "faixa_etaria": "19-23",
+          "idade_min": 19,
+          "idade_max": 23,
+          "valor_saude": 512.96,
+          "valor_combo_essencial": 497.02,
+          "valor_combo_odonto_pleno": 502.39
+        },
+        {
+          "faixa_etaria": "24-28",
+          "idade_min": 24,
+          "idade_max": 28,
+          "valor_saude": 579.14,
+          "valor_combo_essencial": 560.69,
+          "valor_combo_odonto_pleno": 566.06
+        },
+        {
+          "faixa_etaria": "29-33",
+          "idade_min": 29,
+          "idade_max": 33,
+          "valor_saude": 654.12,
+          "valor_combo_essencial": 632.82,
+          "valor_combo_odonto_pleno": 638.19
+        },
+        {
+          "faixa_etaria": "34-38",
+          "idade_min": 34,
+          "idade_max": 38,
+          "valor_saude": 761.09,
+          "valor_combo_essencial": 735.73,
+          "valor_combo_odonto_pleno": 741.1
+        },
+        {
+          "faixa_etaria": "39-43",
+          "idade_min": 39,
+          "idade_max": 43,
+          "valor_saude": 906.0,
+          "valor_combo_essencial": 875.14,
+          "valor_combo_odonto_pleno": 880.51
+        },
+        {
+          "faixa_etaria": "44-48",
+          "idade_min": 44,
+          "idade_max": 48,
+          "valor_saude": 1129.8,
+          "valor_combo_essencial": 1090.44,
+          "valor_combo_odonto_pleno": 1095.81
+        },
+        {
+          "faixa_etaria": "49-53",
+          "idade_min": 49,
+          "idade_max": 53,
+          "valor_saude": 1422.5,
+          "valor_combo_essencial": 1372.03,
+          "valor_combo_odonto_pleno": 1377.4
+        },
+        {
+          "faixa_etaria": "54-58",
+          "idade_min": 54,
+          "idade_max": 58,
+          "valor_saude": 1869.63,
+          "valor_combo_essencial": 1802.19,
+          "valor_combo_odonto_pleno": 1807.56
+        },
+        {
+          "faixa_etaria": "59+",
+          "idade_min": 59,
+          "idade_max": null,
+          "valor_saude": 2644.58,
+          "valor_combo_essencial": 2547.72,
+          "valor_combo_odonto_pleno": 2553.09
+        }
+      ]
+    },
+    {
+      "id": "referencia-pj-coletiva-nao-se-aplica",
+      "linha": "REFERÊNCIA PJ",
+      "acomodacao": "COLETIVA",
+      "coparticipacao": "NÃO SE APLICA",
+      "registro_ans": "485.339/20-3",
+      "tipo_contratacao": "Coletivo Empresarial",
+      "segmentacao": "Ambulatorial + Hospitalar + Obstetrícia",
+      "abrangencia": "Grupo de Municípios",
+      "pagina_fonte": 32,
+      "precos_mensais": [
+        {
+          "faixa_etaria": "00-18",
+          "idade_min": 0,
+          "idade_max": 18,
+          "valor_saude": 526.3,
+          "valor_combo_essencial": null,
+          "valor_combo_odonto_pleno": null
+        },
+        {
+          "faixa_etaria": "19-23",
+          "idade_min": 19,
+          "idade_max": 23,
+          "valor_saude": 572.12,
+          "valor_combo_essencial": null,
+          "valor_combo_odonto_pleno": null
+        },
+        {
+          "faixa_etaria": "24-28",
+          "idade_min": 24,
+          "idade_max": 28,
+          "valor_saude": 645.91,
+          "valor_combo_essencial": null,
+          "valor_combo_odonto_pleno": null
+        },
+        {
+          "faixa_etaria": "29-33",
+          "idade_min": 29,
+          "idade_max": 33,
+          "valor_saude": 729.58,
+          "valor_combo_essencial": null,
+          "valor_combo_odonto_pleno": null
+        },
+        {
+          "faixa_etaria": "34-38",
+          "idade_min": 34,
+          "idade_max": 38,
+          "valor_saude": 848.87,
+          "valor_combo_essencial": null,
+          "valor_combo_odonto_pleno": null
+        },
+        {
+          "faixa_etaria": "39-43",
+          "idade_min": 39,
+          "idade_max": 43,
+          "valor_saude": 1010.48,
+          "valor_combo_essencial": null,
+          "valor_combo_odonto_pleno": null
+        },
+        {
+          "faixa_etaria": "44-48",
+          "idade_min": 44,
+          "idade_max": 48,
+          "valor_saude": 1260.08,
+          "valor_combo_essencial": null,
+          "valor_combo_odonto_pleno": null
+        },
+        {
+          "faixa_etaria": "49-53",
+          "idade_min": 49,
+          "idade_max": 53,
+          "valor_saude": 1586.57,
+          "valor_combo_essencial": null,
+          "valor_combo_odonto_pleno": null
+        },
+        {
+          "faixa_etaria": "54-58",
+          "idade_min": 54,
+          "idade_max": 58,
+          "valor_saude": 2085.24,
+          "valor_combo_essencial": null,
+          "valor_combo_odonto_pleno": null
+        },
+        {
+          "faixa_etaria": "59+",
+          "idade_min": 59,
+          "idade_max": null,
+          "valor_saude": 2949.58,
+          "valor_combo_essencial": null,
+          "valor_combo_odonto_pleno": null
+        }
+      ]
+    }
+  ],
+  "coparticipacao_procedimentos": {
+    "campanha": {
+      "codigo": "PRC 1004.1",
+      "regra": "Para vendas e inclusões no PME em julho de 2026, Terapias - Grupo 1 ficam isentas para novos contratos, independentemente da modalidade de coparticipação.",
+      "pagina_fonte": 3
+    },
+    "completa": {
+      "AMBULATORIAL PME I": [
+        {
+          "grupo": 1,
+          "procedimento": "Consulta eletiva",
+          "tipo_cobranca": "valor_fixo",
+          "valor": 20.0
+        },
+        {
+          "grupo": 2,
+          "procedimento": "Consulta em hospital (pronto-socorro)",
+          "tipo_cobranca": "valor_fixo",
+          "valor": 30.0
+        },
+        {
+          "grupo": 3,
+          "procedimento": "Exames (procedimentos simples)",
+          "tipo_cobranca": "percentual_com_limitador",
+          "percentual": 25,
+          "limitador": 25.0
+        },
+        {
+          "grupo": 4,
+          "procedimento": "Exames (procedimentos especiais)",
+          "tipo_cobranca": "percentual_com_limitador",
+          "percentual": 25,
+          "limitador": 80.0
+        },
+        {
+          "grupo": 5,
+          "procedimento": "Terapias - Grupo 1",
+          "tipo_cobranca": "isento"
+        },
+        {
+          "grupo": 6,
+          "procedimento": "Terapias - Grupo 2",
+          "tipo_cobranca": "isento"
+        },
+        {
+          "grupo": 7,
+          "procedimento": "Terapias - Grupo 3",
+          "tipo_cobranca": "percentual_com_limitador",
+          "percentual": 40,
+          "limitador": 70.0
+        },
+        {
+          "grupo": 8,
+          "procedimento": "Internação",
+          "tipo_cobranca": "nao_se_aplica"
+        }
+      ],
+      "VITAL PME I": [
+        {
+          "grupo": 1,
+          "procedimento": "Consulta eletiva",
+          "tipo_cobranca": "valor_fixo",
+          "valor": 20.0
+        },
+        {
+          "grupo": 2,
+          "procedimento": "Consulta em hospital (pronto-socorro)",
+          "tipo_cobranca": "valor_fixo",
+          "valor": 30.0
+        },
+        {
+          "grupo": 3,
+          "procedimento": "Exames (procedimentos simples)",
+          "tipo_cobranca": "percentual_com_limitador",
+          "percentual": 25,
+          "limitador": 25.0
+        },
+        {
+          "grupo": 4,
+          "procedimento": "Exames (procedimentos especiais)",
+          "tipo_cobranca": "percentual_com_limitador",
+          "percentual": 25,
+          "limitador": 80.0
+        },
+        {
+          "grupo": 5,
+          "procedimento": "Terapias - Grupo 1",
+          "tipo_cobranca": "isento"
+        },
+        {
+          "grupo": 6,
+          "procedimento": "Terapias - Grupo 2",
+          "tipo_cobranca": "isento"
+        },
+        {
+          "grupo": 7,
+          "procedimento": "Terapias - Grupo 3",
+          "tipo_cobranca": "percentual_com_limitador",
+          "percentual": 40,
+          "limitador": 70.0
+        },
+        {
+          "grupo": 8,
+          "procedimento": "Internação",
+          "tipo_cobranca": "isento"
+        }
+      ],
+      "IDEAL_SUPERIOR_SUPERIOR_R2_PREMIUM_NACIONAL": [
+        {
+          "grupo": 1,
+          "procedimento": "Consulta eletiva",
+          "tipo_cobranca": "valor_fixo",
+          "valor": 20.0
+        },
+        {
+          "grupo": 2,
+          "procedimento": "Consulta em hospital (pronto-socorro)",
+          "tipo_cobranca": "valor_fixo",
+          "valor": 40.0
+        },
+        {
+          "grupo": 3,
+          "procedimento": "Exames (procedimentos simples)",
+          "tipo_cobranca": "percentual_com_limitador",
+          "percentual": 30,
+          "limitador": 25.0
+        },
+        {
+          "grupo": 4,
+          "procedimento": "Exames (procedimentos especiais)",
+          "tipo_cobranca": "percentual_com_limitador",
+          "percentual": 30,
+          "limitador": 80.0
+        },
+        {
+          "grupo": 5,
+          "procedimento": "Terapias - Grupo 1",
+          "tipo_cobranca": "isento"
+        },
+        {
+          "grupo": 6,
+          "procedimento": "Terapias - Grupo 2",
+          "tipo_cobranca": "isento"
+        },
+        {
+          "grupo": 7,
+          "procedimento": "Terapias - Grupo 3",
+          "tipo_cobranca": "percentual_com_limitador",
+          "percentual": 40,
+          "limitador": 70.0
+        },
+        {
+          "grupo": 8,
+          "procedimento": "Internação",
+          "tipo_cobranca": "isento"
+        }
+      ]
+    },
+    "basica": {
+      "AMBULATORIAL PME I": [
+        {
+          "grupo": 1,
+          "procedimento": "Consulta eletiva",
+          "tipo_cobranca": "isento"
+        },
+        {
+          "grupo": 2,
+          "procedimento": "Consulta em hospital (pronto-socorro)",
+          "tipo_cobranca": "isento"
+        },
+        {
+          "grupo": 3,
+          "procedimento": "Exames (procedimentos simples)",
+          "tipo_cobranca": "isento"
+        },
+        {
+          "grupo": 4,
+          "procedimento": "Exames (procedimentos especiais)",
+          "tipo_cobranca": "isento"
+        },
+        {
+          "grupo": 5,
+          "procedimento": "Terapias - Grupo 1",
+          "tipo_cobranca": "isento"
+        },
+        {
+          "grupo": 6,
+          "procedimento": "Terapias - Grupo 2",
+          "tipo_cobranca": "isento"
+        },
+        {
+          "grupo": 7,
+          "procedimento": "Terapias - Grupo 3",
+          "tipo_cobranca": "percentual_com_limitador",
+          "percentual": 40,
+          "limitador": 70.0
+        },
+        {
+          "grupo": 8,
+          "procedimento": "Internação",
+          "tipo_cobranca": "nao_se_aplica"
+        }
+      ],
+      "VITAL_IDEAL_SUPERIOR_SUPERIOR_R2_PREMIUM_NACIONAL": [
+        {
+          "grupo": 1,
+          "procedimento": "Consulta eletiva",
+          "tipo_cobranca": "isento"
+        },
+        {
+          "grupo": 2,
+          "procedimento": "Consulta em hospital (pronto-socorro)",
+          "tipo_cobranca": "isento"
+        },
+        {
+          "grupo": 3,
+          "procedimento": "Exames (procedimentos simples)",
+          "tipo_cobranca": "isento"
+        },
+        {
+          "grupo": 4,
+          "procedimento": "Exames (procedimentos especiais)",
+          "tipo_cobranca": "isento"
+        },
+        {
+          "grupo": 5,
+          "procedimento": "Terapias - Grupo 1",
+          "tipo_cobranca": "isento"
+        },
+        {
+          "grupo": 6,
+          "procedimento": "Terapias - Grupo 2",
+          "tipo_cobranca": "isento"
+        },
+        {
+          "grupo": 7,
+          "procedimento": "Terapias - Grupo 3",
+          "tipo_cobranca": "percentual_com_limitador",
+          "percentual": 40,
+          "limitador": 70.0
+        },
+        {
+          "grupo": 8,
+          "procedimento": "Internação",
+          "tipo_cobranca": "isento"
+        }
+      ]
+    }
+  },
+  "produtos_odontologicos": [
+    {
+      "produto": "Odonto Pleno",
+      "registro_ans": "496.999/23-5",
+      "preco_pme_a_partir_de": 20.69,
+      "moeda": "BRL",
+      "pagina_fonte": 33
+    },
+    {
+      "produto": "Odonto Master Orto",
+      "registro_ans": "497.034/23-9",
+      "preco_pme_a_partir_de": 89.25,
+      "moeda": "BRL",
+      "pagina_fonte": 33
+    }
+  ]
+}
