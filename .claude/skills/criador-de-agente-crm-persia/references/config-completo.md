@@ -286,7 +286,7 @@ Um-para-muitos com `agent_configs`. Campos: `name` (unico por agente, snake_case
 
 > ⚠️ **Fonte da verdade das tools (#502) — NÃO oriente por `enabled_tools`:**
 > - **Ações determinísticas** (disparadas por edge, sem LLM) → **action nodes do canvas**.
-> - **Tools chamadas pelo LLM** (webhook custom tipo `cotar_plano` + nativas) → **`agent_tools.is_enabled`**.
+> - **Tools chamadas pelo LLM** (webhook custom + nativas) → **`agent_tools.is_enabled`**.
 >   O runtime **auto-inclui** toda tool `native`/`n8n_webhook` com `is_enabled=true` da config
 >   (`loadEnabledTools`), independente do canvas. **É a fonte principal.**
 > - **`flowConfig.enabled_tools`** → **legacy/secundário**, NÃO é UI ativa (só round-trip do
@@ -628,52 +628,55 @@ inteiro no "Importar JSON" — os validadores por bloco rejeitam. Mapa de decomp
 
 ---
 
-## 16. Licoes de campo (jul/2026 — debug do agente Jordan)
+## 16. Licoes de campo (jul/2026) — flow+emit_event e higiene de prompt
 
-Aprendizados de uma sessao real de conserto (agente SDR de planos de saude). Sao os erros que
-mais custam tempo em agente flow+emit_event e em higiene de prompt.
+Aprendizados de debug de agentes em producao. Sao os erros que mais custam tempo em agente
+flow+emit_event e em higiene de prompt. (Genericos — valem pra qualquer cliente.)
 
 1. **Modo canvas/emit_event: a IA deve ter SO `emit_event`.** Quando o no `ai_agent` tem
    `instructions[]` (roteamento), NAO deixe tools nativas de acao/terminais ligadas como tool do
    LLM (`stop_agent`, `transfer_*`, `add_tag`, `move_pipeline_stage`, `offer_appointment_slots`).
    O modelo confunde "avancar" (emit_event) com "concluir" (stop_agent) e chama a errada. **Sintoma
-   classico:** `stop_agent` com `reason` = nome de um handle (ex: `reason:"cotacao_enviada"`),
-   pausando o atendimento ANTES do passo de conteudo (ex: cotar). Acoes vem dos nos de acao; a IA
-   so emite eventos. (Correcao de raiz e de runtime — ver doc de contexto pro dev.)
+   classico:** `stop_agent` com `reason` = nome de um handle do fluxo (ex:
+   `reason:"lead_qualificado"`), encerrando o atendimento ANTES do passo de conteudo daquele turno.
+   Acoes vem dos nos de acao; a IA so emite eventos. (Correcao de raiz e de runtime.)
 
 2. **Cadeia de acao = DEAD-END; nunca volte a edge pro no de IA.** Depois de `emit_event → no de
    acao`, a cadeia deve TERMINAR num no de acao. O runtime reseta `current_node_id` pra null
    (`shouldResetCurrentNodeId`: reset quando termina em action/condition) e a conversa retoma pelo
    entry na proxima mensagem — a IA NAO fica muda. Puxar uma edge do no de acao DE VOLTA pro no de
    IA = **loop infinito**: a IA reentra, `emit_event` e reativado, ela reemite o mesmo handle (a
-   condicao continua verdadeira) → 20 nos → run `failed` (`hit_max_iterations`). A protecao
-   anti-reemissao so vale DENTRO de um turno da IA, nao atravessa a reentrada.
+   condicao continua verdadeira) -> estoura o limite de nos -> run `failed` (`hit_max_iterations`).
+   A protecao anti-reemissao so vale DENTRO de um turno da IA, nao atravessa a reentrada.
 
-3. **Um motor so pro funil/tags.** Ou **canvas** (emit_event → action node) OU a **IA chamando**
-   `add_tag`/`move_pipeline_stage` como tool (roteiro). Rodar os dois briga (move 2x / um desfaz o
-   outro). Se for canvas: tire as instrucoes de tool do roteiro e deixe a IA so com emit_event. Se
-   for tool: flow minimo (entry → ai_agent) e o roteiro manda chamar as tools.
+3. **Um motor so pras acoes de CRM (funil/tags/agenda).** Ou **canvas** (emit_event -> action node)
+   OU a **IA chamando** as tools (`add_tag`/`move_pipeline_stage`...) pelo roteiro. Rodar os dois
+   briga (executa 2x / um desfaz o outro). Se for canvas: tire as instrucoes de tool do roteiro e
+   deixe a IA so com emit_event. Se for tool: flow minimo (entry -> ai_agent) e o roteiro manda
+   chamar as tools.
 
-4. **Ler fonte OU chamar tool (reforco do #6).** Uma webhook tool com descricao "use SEMPRE para X"
-   vence o "leia a fonte Y" do prompt. Se escolheu a **fonte estruturada**, DESLIGUE a tool
-   concorrente (ex: `cotar_plano`) — senao a IA chama a tool (que pode estar quebrada) e "some da
-   fonte". Ler structured_source e o caminho confiavel: injetada no prompt, sem rede/tool, roda no
-   Simulador.
+4. **Ler fonte OU chamar tool (reforco do #6).** Uma webhook/MCP tool com descricao "use SEMPRE
+   para X" vence o "leia a fonte Y" do prompt. Se escolheu a **fonte estruturada**, DESLIGUE a tool
+   concorrente — senao a IA chama a tool (que pode estar quebrada) e ignora a fonte. Ler
+   structured_source e o caminho confiavel: injetada no prompt, sem rede/tool, roda no Simulador.
 
 5. **Higiene de prompt: zero duplicacao entre as 3 camadas.** `compileStructuredPrompt` concatena
    master_prompt + commercial_rules + prohibited_actions no `system_prompt` final. Conteudo
-   repetido = mais tokens de entrada = mais lento (reasoning reprocessa tudo por chamada; observado
-   10–22s). **Principio:** master_prompt = so persona + missao + tom (NAO narrar o fluxo); fluxo =
-   so nas fases (commercial_rules); regras = so em prohibited_actions, cada uma UMA vez (juntar
-   formatacao, coparticipacao, etc.). Cuidado com message_templates re-encodando as fases.
+   repetido = mais tokens de entrada = mais lento (reasoning reprocessa tudo por chamada).
+   **Principio:** master_prompt = so persona + missao + tom (NAO narrar o fluxo); fluxo = so nas
+   fases (commercial_rules); regras = so em prohibited_actions, cada uma UMA vez (juntar formatacao,
+   duplicatas de dominio, etc.). Cuidado com message_templates re-encodando as fases.
 
-6. **Conhecimento volatil/datado vive na FONTE, nao nas regras.** Preco/promo/carencia mudam por
-   mes. Em prohibited_actions viram regra vencida quando o mes vira (ex: promo de junho no ar em
-   julho; isencao/carencia que so existiam num mes). Deixe numa `structured_source` e **troque a
+6. **Conhecimento volatil/datado vive na FONTE, nao nas regras.** Precos, promocoes, tabelas e
+   condicoes com validade mudam periodicamente. Em prohibited_actions viram regra vencida quando a
+   data passa (ex: promo do mes anterior ainda no ar). Deixe numa `structured_source` e **troque a
    fonte**, nao o prompt. Ao trocar a fonte, **varra roteiro/regras por nomes de tabela/campo
-   antigos** (ex: `pf_vital_com_obstetricia`, `pj_by_age_band`) — referencias antigas viram
-   ponteiros mortos se a estrutura da fonte mudou.
+   antigos** — se a estrutura da fonte mudou, as referencias viram ponteiros mortos.
 
 7. **Debug via `agent_steps` (AuditTab).** O audit mostra a INTENCAO: `emit_event {handle_name}` vs
    `stop_agent {reason}`. Um `reason` que e nome de handle denuncia a confusao do item 1. Use pra
-   descobrir se a IA roteou, chamou tool errada, ou pausou.
+   descobrir se a IA roteou, chamou tool errada, ou encerrou cedo.
+
+8. **Metodo de diagnostico: teste real + audit ANTES de teorizar.** Hipotese sem evidencia leva a
+   culpar o componente errado (ex: culpar o roteamento quando o vilao e uma tool concorrente).
+   Rode um caso real (WhatsApp real, nao so Simulador), leia os `agent_steps`, e so entao conclua.

@@ -223,7 +223,7 @@ Se algum item falhar, o import quebra ou o agente se comporta mal. Nao entregue 
 - **Dois agentes `is_primary`** → roteamento quebra. So um primario por org.
 - **RAG pra tabela de precos de 10 linhas** → use structured_source JSON, nao embedding.
 - **Ativar sem testar no simulador** → nunca.
-- **Modo canvas/emit_event com tools de acao ligadas pro LLM** → a IA confunde "avancar" com `stop_agent` e pausa antes de cotar (`stop_agent reason="<handle>"`). No modo emit_event, deixe a IA so com `emit_event`; acoes vem dos nos de acao (secao 16.1).
+- **Modo canvas/emit_event com tools de acao ligadas pro LLM** → a IA confunde "avancar" com `stop_agent` e encerra antes do passo de conteudo do turno (`stop_agent reason="<handle>"`). No modo emit_event, deixe a IA so com `emit_event`; acoes vem dos nos de acao (secao 16).
 - **Edge de no de acao voltando pro no de IA** → loop infinito (`hit_max_iterations`). Cadeia de acao deve terminar (dead-end); o runtime reseta pro entry sozinho (secao 16.2).
 - **Dois motores pro funil/tags** (canvas emit_event E a IA chamando add_tag/move como tool) → brigam. Escolha UM (secao 16.3).
 - **Conhecimento volatil nas Regras Gerais** (preco/promo/carencia datados) → vira regra vencida ao virar o mes; ponha em `structured_source` e troque a fonte. Ao trocar, varra roteiro/regras por nomes de tabela antigos (secao 16.6).
