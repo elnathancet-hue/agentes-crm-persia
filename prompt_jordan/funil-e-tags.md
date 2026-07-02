@@ -1,50 +1,47 @@
-# Jordan — Funil, Tags e Agendamento
+# Jordan — Funil, Tags e Agendamento (pelo canvas)
 
-Movimento de funil, tags e agendamento entregues pelo Jordan **via tool, durante a conversa**
-(a IA chama a ferramenta e continua falando). Assim ele nunca sai da conversa no meio e continua
-lendo a fonte de preços para cotar.
+Movimento de funil, tags e agendamento são feitos pelo **canvas** (nós de ação disparados por
+`emit_event`), **não** pelo roteiro. O **roteiro cuida só da conversa** (qualificar e cotar lendo
+a tabela). Assim não há dois motores brigando pelo mesmo trabalho.
 
-> **Por que não é por `emit_event`/nós de ação no meio:** o `emit_event` tira a IA da conversa e
-> encerra o turno antes de cotar. Só os **encerramentos** (lead perdido / handoff) ficam como nós
-> de ação determinísticos no fim do fluxo.
+## Como os dois se dividem
+| Onde | Responsabilidade |
+|---|---|
+| **Roteiro** (structured prompt) | conduzir a conversa, cotar lendo `Humana Saúde — Tabela de preços` |
+| **Canvas** (`fluxo-jordan.persia.flow.json`) | mover no funil, pôr tags, oferecer agenda, encerrar |
 
-## Arquitetura
-- **Fluxo** ([fluxo-jordan.persia.flow.json](fluxo-jordan.persia.flow.json)): `entry → nó de IA` +
-  duas saídas terminais — `lead_perdido` → mover **Não quer** → `stop_agent`; `encerrar` → `stop_agent`.
-- **Roteiro** ([roteiro-de-abordagem (1).json](roteiro-de-abordagem%20(1).json)): manda a IA chamar
-  `add_tag` / `move_pipeline_stage` / `offer_appointment_slots` nas fases certas.
+O nó de IA tem **gatilhos (handles)**; cada um descreve QUANDO disparar e leva a uma cadeia de
+ação que **termina ali** (não volta pro nó de IA — isso evita loop). Depois de cada ação, o sistema
+retoma a conversa sozinho na próxima mensagem.
 
-## Como habilitar (card "Ferramentas do agente", aba Regras — toggles 1-clique)
-- **Etiquetar lead** (`add_tag`)
-- **Mover no funil** (`move_pipeline_stage`)
-- **Agendar reunião** (`offer_appointment_slots`)
+## Handles do nó de IA → o que fazem
+| Handle | Dispara quando | Ação |
+|---|---|---|
+| `contato` | começa a qualificar (idade) | tag **Novo Lead** + mover **Contato** |
+| `qualificado` | perfil definido (PF/PJ, obstetrícia) | tag **qualificado** |
+| `cotacao_enviada` | apresentou a cotação | tag **Interessado** + mover **Proposta** |
+| `negociacao` | dúvida/objeção | tag **Negociando** + mover **Negociacao** |
+| `sinal_compra` | sinal de compra / docs | tag **cliente-fechado** + mover **Fechado** |
+| `agendar_reuniao` | lead quer reunião | tag **agendou-reuniao** + menu de horários (`reuniao-de-fechamento`) |
+| `lead_perdido` | não quer / fora do assunto | mover **Não quer** + `stop_agent` |
+| `encerrar` | reativação / pediu humano | `stop_agent` (sem mover) |
 
-Depois **Salvar**. `stop_agent` é feito pelos nós de ação do fluxo (não precisa como tool).
+## Habilitar (uma vez)
+- Card **Ferramentas do agente** (aba Regras): as ações do canvas (mover, tag, agenda, stop) são
+  **nós de ação determinísticos** — funcionam sem toggle. O `emit_event` é ligado automático quando
+  o nó de IA tem gatilhos.
+- **Não** precisa ligar `add_tag`/`move_pipeline_stage` como tool do LLM (o canvas faz isso).
 
-## Nomes reais usados (precisam existir no CRM, exatamente assim)
-**Funil (etapas):** Novo · Contato · Proposta · Negociacao · Fechado · Não quer
+## Nomes reais (já usados nos nós de ação)
+**Etapas:** Novo · Contato · Proposta · Negociacao · Fechado · Não quer
 **Tags:** Novo Lead · qualificado · Interessado · Negociando · cliente-fechado · agendou-reuniao
-**Serviço de agenda:** `reuniao-de-fechamento` (Reunião de fechamento)
-
-## Mapa (fase do roteiro → o que a IA chama)
-| Fase | Tag | Move | Agenda |
-|---|---|---|---|
-| 2 · Idade (início) | `Novo Lead` | `Contato` | — |
-| 4 · Perfil PF/PJ definido | `qualificado` | — | — |
-| 6/7 · Cotação apresentada | `Interessado` | `Proposta` | — |
-| 8 · Dúvidas/negociação | `Negociando` | `Negociacao` | — |
-| 9 · Agendar reunião | `agendou-reuniao` | — | `offer_appointment_slots` (reuniao-de-fechamento) |
-| 10 · Sinal de compra/docs | `cliente-fechado` | `Fechado` | — |
-| 11 · Reativação | — | — | encerra (handle `encerrar` → stop) |
-| 12 · Fora do escopo | — | `Não quer` (se perdido) | encerra (handle `lead_perdido`/`encerrar`) |
-
-## Preço
-Continua via **fonte estruturada** (`precos.json` / `promocoes-junho-2026.json`). O Jordan lê a
-tabela — não usa a tool `cotar_plano` (n8n). Se o `cotar_plano` estiver habilitado no agente,
-**desligue**, para não competir com a leitura da fonte.
+**Agenda:** `reuniao-de-fechamento` (Reunião de fechamento) — precisa de um **profissional + horários** atribuídos, senão o menu vem vazio.
 
 ## Como subir
-1. Ligar os 3 toggles acima + Salvar.
-2. Reimportar [roteiro-de-abordagem (1).json](roteiro-de-abordagem%20(1).json) (Importar JSON → Substituir) + Salvar.
-3. No canvas → **Importar fluxo** → [fluxo-jordan.persia.flow.json](fluxo-jordan.persia.flow.json) → preview → Substituir.
-4. Conferir que a fonte de preços está ativa e o `cotar_plano` está desligado.
+1. **Canvas** → botão **Importar fluxo** → [fluxo-jordan.persia.flow.json](fluxo-jordan.persia.flow.json) → preview → **Substituir** → Salvar.
+2. **Roteiro** → Importar JSON → Substituir → [roteiro-de-abordagem (1).json](roteiro-de-abordagem%20(1).json) → Salvar.
+3. Conferir: fonte `Humana Saúde — Tabela de preços` **ativa**; `cotar_plano` **desligado**; profissional atribuído à `reuniao-de-fechamento`.
+
+## Regra de ouro (pra não voltar o bug)
+Nunca faça uma seta de um nó de ação **voltar pro nó de IA** — isso gera loop infinito (o run
+falha com `hit_max_iterations`). Cada cadeia de ação deve **terminar** num nó de ação.
