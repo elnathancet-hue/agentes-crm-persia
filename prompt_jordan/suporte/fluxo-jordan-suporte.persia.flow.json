@@ -1,0 +1,116 @@
+{
+  "kind": "persia.flow",
+  "schema_version": 1,
+  "entry_node_id": "entry-1",
+  "nodes": [
+    {
+      "id": "entry-1",
+      "type": "entry",
+      "position": { "x": -1200, "y": 0 },
+      "data": { "label": "Conversa iniciada", "trigger": "conversation_started", "config": {} }
+    },
+    {
+      "id": "ai-1",
+      "type": "ai_agent",
+      "position": { "x": -720, "y": 0 },
+      "data": {
+        "label": "Jordan Suporte",
+        "system_prompt": "",
+        "no_split": false,
+        "instructions": [
+          { "id": "evt-novo-suporte", "output_handle": "novo_suporte", "description": "Quando identificar que a mensagem é uma solicitação de suporte de cliente ativo." },
+          { "id": "evt-em-atendimento", "output_handle": "em_atendimento", "description": "Quando começar a tratar a solicitação: consultar a base, coletar dados ou orientar o cliente." },
+          { "id": "evt-assunto-boleto", "output_handle": "assunto_boleto", "description": "Assunto: boleto, segunda via ou cobrança." },
+          { "id": "evt-assunto-pagamento", "output_handle": "assunto_pagamento", "description": "Assunto: pagamento não identificado, pago mas consta pendente." },
+          { "id": "evt-assunto-carteirinha", "output_handle": "assunto_carteirinha", "description": "Assunto: carteirinha digital." },
+          { "id": "evt-assunto-aplicativo", "output_handle": "assunto_aplicativo", "description": "Assunto: aplicativo (acesso, senha, cadastro, função)." },
+          { "id": "evt-assunto-rede", "output_handle": "assunto_rede", "description": "Assunto: rede credenciada, hospitais ou cidades atendidas." },
+          { "id": "evt-assunto-agendamento", "output_handle": "assunto_agendamento", "description": "Assunto: agendamento de consulta/exame." },
+          { "id": "evt-assunto-autorizacao", "output_handle": "assunto_autorizacao", "description": "Assunto: autorização de exame, procedimento, cirurgia ou internação." },
+          { "id": "evt-assunto-carencia", "output_handle": "assunto_carencia", "description": "Assunto: carência." },
+          { "id": "evt-assunto-copay", "output_handle": "assunto_copay", "description": "Assunto: coparticipação." },
+          { "id": "evt-assunto-dados", "output_handle": "assunto_dados", "description": "Assunto: dados cadastrais (atualizar/corrigir endereço, telefone, e-mail, nome)." },
+          { "id": "evt-assunto-dependente", "output_handle": "assunto_dependente", "description": "Assunto: inclusão ou exclusão de dependente." },
+          { "id": "evt-assunto-cancelamento", "output_handle": "assunto_cancelamento", "description": "Assunto: cancelamento do plano." },
+          { "id": "evt-assunto-reclamacao", "output_handle": "assunto_reclamacao", "description": "Assunto: reclamação." },
+          { "id": "evt-assunto-outro", "output_handle": "assunto_outro", "description": "Assunto: qualquer outro suporte não coberto pelos anteriores." },
+          { "id": "evt-resolvido", "output_handle": "resolvido", "description": "Quando o cliente CONFIRMAR que a orientação resolveu, ou houver confirmação objetiva da solução." },
+          { "id": "evt-ajuda-jordan", "output_handle": "ajuda_jordan", "description": "Quando precisar de intervenção humana: informação fora da base, erro cadastral, cobrança indevida, risco de cancelamento, reclamação, cliente insatisfeito, ou a IA não resolve com segurança." },
+          { "id": "evt-nao-solucionado", "output_handle": "nao_solucionado", "description": "Quando a orientação não resolveu e não há mais caminho pela IA para aquele caso." }
+        ]
+      }
+    },
+
+    { "id": "act-tag-suporte", "type": "action", "position": { "x": -240, "y": -820 }, "data": { "label": "Tag: suporte", "action_type": "add_tag", "config": { "tag_name": "suporte" } } },
+    { "id": "act-move-novo", "type": "action", "position": { "x": 220, "y": -820 }, "data": { "label": "Mover: Novo Suporte", "action_type": "move_pipeline_stage", "config": { "pipeline_id": "a02f3d21-a739-47e9-8e9e-a1e42f81c8fa", "stage_id": "29b7a9e9-31d3-47f2-a501-ce5a6a892351", "stage_name": "Novo Suporte" } } },
+
+    { "id": "act-move-atendimento", "type": "action", "position": { "x": -240, "y": -680 }, "data": { "label": "Mover: IA em Atendimento", "action_type": "move_pipeline_stage", "config": { "pipeline_id": "a02f3d21-a739-47e9-8e9e-a1e42f81c8fa", "stage_id": "6dace839-0233-41ad-bc5b-50e8fcd3a551", "stage_name": "IA em Atendimento" } } },
+
+    { "id": "act-tag-boleto", "type": "action", "position": { "x": -240, "y": -560 }, "data": { "label": "Tag: Boleto", "action_type": "add_tag", "config": { "tag_name": "Boleto" } } },
+    { "id": "act-tag-pagamento", "type": "action", "position": { "x": -240, "y": -480 }, "data": { "label": "Tag: Pagamento", "action_type": "add_tag", "config": { "tag_name": "Pagamento" } } },
+    { "id": "act-tag-carteirinha", "type": "action", "position": { "x": -240, "y": -400 }, "data": { "label": "Tag: Carteirinha", "action_type": "add_tag", "config": { "tag_name": "Carteirinha" } } },
+    { "id": "act-tag-aplicativo", "type": "action", "position": { "x": -240, "y": -320 }, "data": { "label": "Tag: Aplicativo", "action_type": "add_tag", "config": { "tag_name": "Aplicativo" } } },
+    { "id": "act-tag-rede", "type": "action", "position": { "x": -240, "y": -240 }, "data": { "label": "Tag: rede credenciada", "action_type": "add_tag", "config": { "tag_name": "rede credenciada" } } },
+    { "id": "act-tag-agendamento", "type": "action", "position": { "x": -240, "y": -160 }, "data": { "label": "Tag: Agendamento", "action_type": "add_tag", "config": { "tag_name": "Agendamento" } } },
+    { "id": "act-tag-autorizacao", "type": "action", "position": { "x": -240, "y": -80 }, "data": { "label": "Tag: Autorização", "action_type": "add_tag", "config": { "tag_name": "Autorização" } } },
+    { "id": "act-tag-carencia", "type": "action", "position": { "x": -240, "y": 0 }, "data": { "label": "Tag: Carência", "action_type": "add_tag", "config": { "tag_name": "Carência" } } },
+    { "id": "act-tag-copay", "type": "action", "position": { "x": -240, "y": 80 }, "data": { "label": "Tag: Coparticipação", "action_type": "add_tag", "config": { "tag_name": "Coparticipação" } } },
+    { "id": "act-tag-dados", "type": "action", "position": { "x": -240, "y": 160 }, "data": { "label": "Tag: Dados_cadastrais", "action_type": "add_tag", "config": { "tag_name": "Dados_cadastrais" } } },
+    { "id": "act-tag-dependente", "type": "action", "position": { "x": -240, "y": 240 }, "data": { "label": "Tag: Inclusão_exclusão", "action_type": "add_tag", "config": { "tag_name": "Inclusão_exclusão" } } },
+    { "id": "act-tag-cancelamento", "type": "action", "position": { "x": -240, "y": 320 }, "data": { "label": "Tag: Cancelamento", "action_type": "add_tag", "config": { "tag_name": "Cancelamento" } } },
+    { "id": "act-tag-reclamacao", "type": "action", "position": { "x": -240, "y": 400 }, "data": { "label": "Tag: Reclamação", "action_type": "add_tag", "config": { "tag_name": "Reclamação" } } },
+    { "id": "act-tag-outro", "type": "action", "position": { "x": -240, "y": 480 }, "data": { "label": "Tag: Outro_suporte", "action_type": "add_tag", "config": { "tag_name": "Outro_suporte" } } },
+
+    { "id": "act-tag-resolvido", "type": "action", "position": { "x": -240, "y": 600 }, "data": { "label": "Tag: resolvido", "action_type": "add_tag", "config": { "tag_name": "resolvido" } } },
+    { "id": "act-move-resolvido", "type": "action", "position": { "x": 220, "y": 600 }, "data": { "label": "Mover: Sup Resolvido", "action_type": "move_pipeline_stage", "config": { "pipeline_id": "a02f3d21-a739-47e9-8e9e-a1e42f81c8fa", "stage_id": "e3f66c47-bf24-4a02-bf41-d60af2780c3f", "stage_name": "Sup Resolvido" } } },
+
+    { "id": "act-move-ajuda", "type": "action", "position": { "x": -240, "y": 720 }, "data": { "label": "Mover: Ajuda Jordan", "action_type": "move_pipeline_stage", "config": { "pipeline_id": "a02f3d21-a739-47e9-8e9e-a1e42f81c8fa", "stage_id": "916e11fb-bdb0-4d66-a267-d305c4192e78", "stage_name": "Ajuda Jordan" } } },
+    { "id": "act-stop-ajuda", "type": "action", "position": { "x": 220, "y": 720 }, "data": { "label": "Pausar agente (humano assume)", "action_type": "stop_agent", "config": { "reason": "Ajuda Jordan: caso exige intervenção humana; histórico e dados entregues." } } },
+
+    { "id": "act-move-naosol", "type": "action", "position": { "x": -240, "y": 860 }, "data": { "label": "Mover: Não solucionado", "action_type": "move_pipeline_stage", "config": { "pipeline_id": "a02f3d21-a739-47e9-8e9e-a1e42f81c8fa", "stage_id": "d076b4a7-0e9b-47d6-95c1-ae75e2e3e5fb", "stage_name": "Não solucionado" } } }
+  ],
+  "edges": [
+    { "id": "e-entry-ai", "source": "entry-1", "target": "ai-1", "sourceHandle": "default", "targetHandle": "in" },
+
+    { "id": "e-novo-1", "source": "ai-1", "target": "act-tag-suporte", "sourceHandle": "novo_suporte", "targetHandle": "in" },
+    { "id": "e-novo-2", "source": "act-tag-suporte", "target": "act-move-novo", "sourceHandle": "default", "targetHandle": "in" },
+
+    { "id": "e-atendimento-1", "source": "ai-1", "target": "act-move-atendimento", "sourceHandle": "em_atendimento", "targetHandle": "in" },
+
+    { "id": "e-boleto", "source": "ai-1", "target": "act-tag-boleto", "sourceHandle": "assunto_boleto", "targetHandle": "in" },
+    { "id": "e-pagamento", "source": "ai-1", "target": "act-tag-pagamento", "sourceHandle": "assunto_pagamento", "targetHandle": "in" },
+    { "id": "e-carteirinha", "source": "ai-1", "target": "act-tag-carteirinha", "sourceHandle": "assunto_carteirinha", "targetHandle": "in" },
+    { "id": "e-aplicativo", "source": "ai-1", "target": "act-tag-aplicativo", "sourceHandle": "assunto_aplicativo", "targetHandle": "in" },
+    { "id": "e-rede", "source": "ai-1", "target": "act-tag-rede", "sourceHandle": "assunto_rede", "targetHandle": "in" },
+    { "id": "e-agendamento", "source": "ai-1", "target": "act-tag-agendamento", "sourceHandle": "assunto_agendamento", "targetHandle": "in" },
+    { "id": "e-autorizacao", "source": "ai-1", "target": "act-tag-autorizacao", "sourceHandle": "assunto_autorizacao", "targetHandle": "in" },
+    { "id": "e-carencia", "source": "ai-1", "target": "act-tag-carencia", "sourceHandle": "assunto_carencia", "targetHandle": "in" },
+    { "id": "e-copay", "source": "ai-1", "target": "act-tag-copay", "sourceHandle": "assunto_copay", "targetHandle": "in" },
+    { "id": "e-dados", "source": "ai-1", "target": "act-tag-dados", "sourceHandle": "assunto_dados", "targetHandle": "in" },
+    { "id": "e-dependente", "source": "ai-1", "target": "act-tag-dependente", "sourceHandle": "assunto_dependente", "targetHandle": "in" },
+    { "id": "e-cancelamento", "source": "ai-1", "target": "act-tag-cancelamento", "sourceHandle": "assunto_cancelamento", "targetHandle": "in" },
+    { "id": "e-reclamacao", "source": "ai-1", "target": "act-tag-reclamacao", "sourceHandle": "assunto_reclamacao", "targetHandle": "in" },
+    { "id": "e-outro", "source": "ai-1", "target": "act-tag-outro", "sourceHandle": "assunto_outro", "targetHandle": "in" },
+
+    { "id": "e-resolvido-1", "source": "ai-1", "target": "act-tag-resolvido", "sourceHandle": "resolvido", "targetHandle": "in" },
+    { "id": "e-resolvido-2", "source": "act-tag-resolvido", "target": "act-move-resolvido", "sourceHandle": "default", "targetHandle": "in" },
+
+    { "id": "e-ajuda-1", "source": "ai-1", "target": "act-move-ajuda", "sourceHandle": "ajuda_jordan", "targetHandle": "in" },
+    { "id": "e-ajuda-2", "source": "act-move-ajuda", "target": "act-stop-ajuda", "sourceHandle": "default", "targetHandle": "in" },
+
+    { "id": "e-naosol-1", "source": "ai-1", "target": "act-move-naosol", "sourceHandle": "nao_solucionado", "targetHandle": "in" }
+  ],
+  "enabled_tool_names": ["emit_event"],
+  "viewport": { "x": 500, "y": 500, "zoom": 0.5 },
+  "reference_names": {
+    "pipelines": { "a02f3d21-a739-47e9-8e9e-a1e42f81c8fa": "Suporte a Clientes" },
+    "stages": {
+      "29b7a9e9-31d3-47f2-a501-ce5a6a892351": "Novo Suporte",
+      "6dace839-0233-41ad-bc5b-50e8fcd3a551": "IA em Atendimento",
+      "916e11fb-bdb0-4d66-a267-d305c4192e78": "Ajuda Jordan",
+      "e3f66c47-bf24-4a02-bf41-d60af2780c3f": "Sup Resolvido",
+      "d076b4a7-0e9b-47d6-95c1-ae75e2e3e5fb": "Não solucionado"
+    },
+    "tags": ["suporte", "Boleto", "Pagamento", "Carteirinha", "Aplicativo", "rede credenciada", "Agendamento", "Autorização", "Carência", "Coparticipação", "Dados_cadastrais", "Inclusão_exclusão", "Cancelamento", "Reclamação", "Outro_suporte", "resolvido"]
+  }
+}

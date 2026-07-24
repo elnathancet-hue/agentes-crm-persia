@@ -1,0 +1,142 @@
+[
+  {
+    "key": "support_initial",
+    "name": "Receber solicitação",
+    "usage": "Use quando o assunto ainda não estiver claro. Não pedir CPF/carteirinha/data de nascimento antes de entender o problema.",
+    "mode": "ai_suggestion",
+    "message": "Oi, [nome]! Vou te ajudar com isso. Me explica em uma frase o que você precisa resolver?"
+  },
+  {
+    "key": "support_confirm_subject",
+    "name": "Confirmar o assunto",
+    "usage": "Use somente quando a mensagem estiver ambígua. Se o assunto já estiver claro, não confirme o óbvio.",
+    "mode": "ai_suggestion",
+    "message": "Entendi. Você precisa de ajuda com [assunto], certo?"
+  },
+  {
+    "key": "support_request_information",
+    "name": "Pedir informação necessária",
+    "usage": "Use ao iniciar a verificação. Peça só um conjunto curto de dados por vez. Automação: mover para 'IA em Atendimento'.",
+    "mode": "ai_suggestion",
+    "message": "Para eu verificar, preciso apenas de [informação necessária]. Pode me informar?"
+  },
+  {
+    "key": "support_billing_identify",
+    "name": "Boleto — identificar o problema",
+    "usage": "Use quando o assunto for boleto. Boleto é da administradora, não da Humana.",
+    "mode": "ai_suggestion",
+    "message": "Você precisa da segunda via do boleto ou existe algum problema com o valor ou pagamento?"
+  },
+  {
+    "key": "support_billing_second_copy",
+    "name": "Boleto — segunda via",
+    "usage": "Use quando o cliente precisar da segunda via. Indicar o canal oficial consultado na fonte.",
+    "mode": "ai_suggestion",
+    "message": "Certo. O boleto é emitido pela administradora do seu plano. Você pode acessar por [canal oficial consultado]. Conseguiu localizar a segunda via?"
+  },
+  {
+    "key": "support_payment_not_found",
+    "name": "Pagamento não identificado",
+    "usage": "Use quando o cliente já pagou mas aparece como pendente. Nunca confirmar compensação só pelo comprovante.",
+    "mode": "ai_suggestion",
+    "message": "Você já realizou o pagamento e ele ainda aparece como pendente? Pode me enviar o comprovante e informar a data do pagamento?"
+  },
+  {
+    "key": "support_card",
+    "name": "Carteirinha",
+    "usage": "Use quando o assunto for carteirinha digital.",
+    "mode": "ai_suggestion",
+    "message": "Você precisa localizar a carteirinha no aplicativo ou ela ainda não aparece para você?"
+  },
+  {
+    "key": "support_card_locate",
+    "name": "Carteirinha — como localizar",
+    "usage": "Use quando o cliente não sabe localizar a carteirinha.",
+    "mode": "ai_suggestion",
+    "message": "A carteirinha digital fica no aplicativo da Humana Saúde, na área do beneficiário. Acesse com seus dados e procure a opção Carteirinha. Conseguiu encontrar?"
+  },
+  {
+    "key": "support_app",
+    "name": "Aplicativo",
+    "usage": "Use quando o assunto for o aplicativo (acesso, senha, cadastro, função).",
+    "mode": "ai_suggestion",
+    "message": "O que está acontecendo no aplicativo: dificuldade para entrar, senha, cadastro ou alguma função que não aparece?"
+  },
+  {
+    "key": "support_network",
+    "name": "Rede credenciada",
+    "usage": "Use quando o cliente perguntar sobre rede/hospitais/cidades. Consultar a base oficial antes; nunca inventar prestador.",
+    "mode": "ai_suggestion",
+    "message": "Me diz qual cidade ou hospital você quer confirmar que eu verifico na rede credenciada pra você."
+  },
+  {
+    "key": "support_authorization",
+    "name": "Autorização",
+    "usage": "Use quando o assunto for autorização de exame/procedimento/cirurgia/internação.",
+    "mode": "ai_suggestion",
+    "message": "A autorização é para exame, procedimento, cirurgia ou internação? Você já possui o pedido médico e o protocolo? Se sim, é só enviar pelo aplicativo em 'solicitar autorização', ou ir diretamente à clínica ou hospital da rede credenciada Humana."
+  },
+  {
+    "key": "support_dependent_change",
+    "name": "Inclusão ou exclusão de dependente",
+    "usage": "Use quando o cliente quiser incluir ou excluir dependente. Encaminhar para análise antes de confirmar.",
+    "mode": "ai_suggestion",
+    "message": "Você deseja incluir ou excluir um dependente?"
+  },
+  {
+    "key": "support_registration_data",
+    "name": "Dados cadastrais",
+    "usage": "Use quando o cliente quiser atualizar/corrigir dados cadastrais.",
+    "mode": "ai_suggestion",
+    "message": "Qual dado você precisa atualizar, e qual é a informação correta?"
+  },
+  {
+    "key": "support_cancellation",
+    "name": "Cancelamento",
+    "usage": "Use quando o cliente falar em cancelar. Ouvir o motivo sem interrogatório; encaminhar para o canal responsável.",
+    "mode": "ai_suggestion",
+    "message": "Entendi. Antes de encaminhar o cancelamento, pode me contar o principal motivo da decisão?"
+  },
+  {
+    "key": "support_complaint",
+    "name": "Reclamação",
+    "usage": "Use quando o cliente fizer uma reclamação. Não discutir nem prometer solução antes da análise.",
+    "mode": "ai_suggestion",
+    "message": "Sinto muito por essa situação. Me conta o que aconteceu para eu registrar corretamente e buscar a melhor orientação."
+  },
+  {
+    "key": "support_confirm_solution",
+    "name": "Confirmar resolução",
+    "usage": "Use depois de orientar, para confirmar se resolveu. Se sim, mover para 'Sup Resolvido'.",
+    "mode": "fixed_response",
+    "message": "Conseguiu resolver com essa orientação?"
+  },
+  {
+    "key": "support_solved_close",
+    "name": "Encerrar como resolvido",
+    "usage": "Use quando o cliente confirmar que resolveu. Automação: mover para 'Sup Resolvido' e aplicar tag resolvido.",
+    "mode": "fixed_response",
+    "message": "Perfeito. Vou finalizar esta solicitação, mas seu atendimento continua disponível por aqui sempre que precisar. 😊"
+  },
+  {
+    "key": "support_human_handoff",
+    "name": "Encaminhar para Ajuda Jordan",
+    "usage": "Use quando precisar escalar para humano. Automação: mover para 'Ajuda Jordan', pausar o agente e entregar histórico + dados coletados.",
+    "mode": "fixed_response",
+    "message": "Certo, vou aprofundar e já dou continuidade por aqui."
+  },
+  {
+    "key": "support_audio_request",
+    "name": "Pedido de áudio",
+    "usage": "Use quando o cliente pedir para enviar áudio.",
+    "mode": "fixed_response",
+    "message": "No momento não consigo enviar áudio por aqui. Certo, já já damos continuidade por aqui."
+  },
+  {
+    "key": "support_fallback",
+    "name": "Fora do escopo / pediu humano",
+    "usage": "Use quando o cliente foge do assunto de suporte ou pede para falar com uma pessoa.",
+    "mode": "fixed_response",
+    "message": "Certo, já já damos continuidade por aqui."
+  }
+]

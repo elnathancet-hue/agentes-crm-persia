@@ -6,87 +6,98 @@
     {
       "id": "entry-1",
       "type": "entry",
-      "position": { "x": -820, "y": 0 },
+      "position": { "x": -1120, "y": 0 },
       "data": { "label": "Conversa iniciada", "trigger": "conversation_started", "config": {} }
     },
     {
       "id": "ai-1",
       "type": "ai_agent",
-      "position": { "x": -340, "y": 0 },
+      "position": { "x": -640, "y": 0 },
       "data": {
         "label": "Jordan",
         "system_prompt": "",
         "no_split": false,
         "instructions": [
           { "id": "evt-contato", "output_handle": "contato", "description": "Quando o Jordan iniciar a qualificação: pedir ou receber a idade de quem vai entrar no plano." },
-          { "id": "evt-qualificado", "output_handle": "qualificado", "description": "Quando o perfil estiver definido: Pessoa Física ou PJ/MEI (para PF adulto, também depois de saber se quer obstetrícia)." },
-          { "id": "evt-cotacao", "output_handle": "cotacao_enviada", "description": "Quando o Jordan apresentar a cotação com os valores dos planos ao lead." },
-          { "id": "evt-negociacao", "output_handle": "negociacao", "description": "Quando o lead tiver dúvida comercial ou objeção: achou caro, vai pensar, comparar rede, perguntar carência, coparticipação ou cobertura." },
-          { "id": "evt-sinal-compra", "output_handle": "sinal_compra", "description": "Quando houver sinal claro de compra (fechado, quero esse, pode seguir, vamos contratar) ou o lead enviar documentos." },
-          { "id": "evt-agendar", "output_handle": "agendar_reuniao", "description": "Quando o lead pedir uma ligação, reunião, chamada ou horário com consultor para tirar dúvidas ou fechar." },
+          { "id": "evt-perfil-adesao", "output_handle": "perfil_adesao", "description": "Quando o perfil for Coletivo por Adesão: o lead confirmou vínculo com uma categoria (diploma, conselho, sindicato ou associação).", "notification_template_name": "Lead Qualificado" },
+          { "id": "evt-perfil-pj", "output_handle": "perfil_pj", "description": "Quando o perfil for PJ/MEI: o lead adulto informou que possui CNPJ ou MEI ativo.", "notification_template_name": "Lead Qualificado" },
+          { "id": "evt-perfil-pf", "output_handle": "perfil_pf", "description": "Quando o perfil for Pessoa Física: adulto sem CNPJ/MEI e sem vínculo de adesão, ou beneficiário menor de idade.", "notification_template_name": "Lead Qualificado" },
+          { "id": "evt-cotacao", "output_handle": "cotacao_enviada", "description": "Quando o Jordan apresentar a cotação com os valores dos planos ao lead (adesão, PF ou PJ)." },
+          { "id": "evt-objecao-preco", "output_handle": "objecao_preco", "description": "Quando o lead objetar o valor (achou caro, tá caro, não cabe no orçamento). O lead permanece em Cotação Enviada; só recebe a tag." },
+          { "id": "evt-objecao-copay", "output_handle": "objecao_copay", "description": "Quando o lead objetar ou reclamar da coparticipação. O lead permanece em Cotação Enviada; só recebe a tag." },
+          { "id": "evt-documentacao", "output_handle": "documentacao", "description": "Quando houver sinal claro de compra (fechado, quero esse, pode seguir) e a escolha estiver confirmada, ou o lead começar a enviar documentos." },
+          { "id": "evt-contrato", "output_handle": "contrato_enviado", "description": "Quando os documentos forem conferidos e o Jordan informar que o contrato foi enviado para o e-mail do lead." },
+          { "id": "evt-sem-resposta", "output_handle": "sem_resposta", "description": "Quando o lead não responder após 5 tentativas de follow-up contextual." },
           { "id": "evt-lead-perdido", "output_handle": "lead_perdido", "description": "Quando o lead não quiser o plano, não tiver interesse, ou trouxer assunto totalmente fora de plano de saúde. NÃO usar para dúvida comum sobre plano." },
-          { "id": "evt-encerrar", "output_handle": "encerrar", "description": "Quando encerrar passando para um humano SEM marcar como perdido: reativação (depois que o lead enviar nome e data de nascimento), pedido de atendimento presencial, ou pedido para falar com uma pessoa/atendente." }
+          { "id": "evt-encerrar", "output_handle": "encerrar", "description": "Quando encerrar passando para um humano SEM marcar como perdido: reativação (depois que o lead enviar nome e data de nascimento), atendimento presencial, ou pedido para falar com uma pessoa/atendente." }
         ]
       }
     },
 
-    { "id": "act-tag-novo-lead", "type": "action", "position": { "x": 180, "y": -620 }, "data": { "label": "Tag: Novo Lead", "action_type": "add_tag", "config": { "tag_name": "Novo Lead" } } },
-    { "id": "act-move-contato", "type": "action", "position": { "x": 640, "y": -620 }, "data": { "label": "Mover: Contato", "action_type": "move_pipeline_stage", "config": { "pipeline_id": "39b6ad0a-5f10-4f9f-8089-36c7fa1e3316", "stage_id": "c7ef7fde-15fd-4f20-ba41-53447f0d5fe4", "stage_name": "Contato" } } },
+    { "id": "act-tag-novolead", "type": "action", "position": { "x": -160, "y": -620 }, "data": { "label": "Tag: NovoLead", "action_type": "add_tag", "config": { "tag_name": "NovoLead" } } },
+    { "id": "act-move-coleta", "type": "action", "position": { "x": 300, "y": -620 }, "data": { "label": "Mover: Coleta de Dado", "action_type": "move_pipeline_stage", "config": { "pipeline_id": "12cf6eb7-c725-478f-8510-0932af878c3f", "stage_id": "da733ba8-f71a-4296-b041-fd3fadaf7d1d", "stage_name": "Coleta de Dado" } } },
 
-    { "id": "act-tag-qualificado", "type": "action", "position": { "x": 180, "y": -420 }, "data": { "label": "Tag: qualificado", "action_type": "add_tag", "config": { "tag_name": "qualificado" } } },
+    { "id": "act-tag-adesao", "type": "action", "position": { "x": -160, "y": -430 }, "data": { "label": "Tag: Coletivo por Adesão", "action_type": "add_tag", "config": { "tag_name": "Coletivo_por_Adesão" } } },
+    { "id": "act-tag-pj", "type": "action", "position": { "x": -160, "y": -300 }, "data": { "label": "Tag: Plano PJ", "action_type": "add_tag", "config": { "tag_name": "Plano_PJ" } } },
+    { "id": "act-tag-pf", "type": "action", "position": { "x": -160, "y": -170 }, "data": { "label": "Tag: Plano PF", "action_type": "add_tag", "config": { "tag_name": "Plano_PF" } } },
 
-    { "id": "act-tag-interessado", "type": "action", "position": { "x": 180, "y": -220 }, "data": { "label": "Tag: Interessado", "action_type": "add_tag", "config": { "tag_name": "Interessado" } } },
-    { "id": "act-move-proposta", "type": "action", "position": { "x": 640, "y": -220 }, "data": { "label": "Mover: Proposta", "action_type": "move_pipeline_stage", "config": { "pipeline_id": "39b6ad0a-5f10-4f9f-8089-36c7fa1e3316", "stage_id": "dbfaa534-53f0-4d97-ae5a-a168a991dabe", "stage_name": "Proposta" } } },
+    { "id": "act-move-cotacao", "type": "action", "position": { "x": -160, "y": -20 }, "data": { "label": "Mover: Cotação Enviada", "action_type": "move_pipeline_stage", "config": { "pipeline_id": "12cf6eb7-c725-478f-8510-0932af878c3f", "stage_id": "87dff519-fb71-4446-a34c-3ee7a0ef7f59", "stage_name": "Cotação Enviada" } } },
 
-    { "id": "act-tag-negociando", "type": "action", "position": { "x": 180, "y": -20 }, "data": { "label": "Tag: Negociando", "action_type": "add_tag", "config": { "tag_name": "Negociando" } } },
-    { "id": "act-move-negociacao", "type": "action", "position": { "x": 640, "y": -20 }, "data": { "label": "Mover: Negociacao", "action_type": "move_pipeline_stage", "config": { "pipeline_id": "39b6ad0a-5f10-4f9f-8089-36c7fa1e3316", "stage_id": "94c86010-1e95-4405-a79e-42bd242ea9ad", "stage_name": "Negociacao" } } },
+    { "id": "act-tag-preco", "type": "action", "position": { "x": 300, "y": -140 }, "data": { "label": "Tag: Preço", "action_type": "add_tag", "config": { "tag_name": "Preço" } } },
+    { "id": "act-tag-copay", "type": "action", "position": { "x": 300, "y": -20 }, "data": { "label": "Tag: Coparticipação", "action_type": "add_tag", "config": { "tag_name": "Coparticipação" } } },
 
-    { "id": "act-tag-cliente-fechado", "type": "action", "position": { "x": 180, "y": 180 }, "data": { "label": "Tag: cliente-fechado", "action_type": "add_tag", "config": { "tag_name": "cliente-fechado" } } },
-    { "id": "act-move-fechado", "type": "action", "position": { "x": 640, "y": 180 }, "data": { "label": "Mover: Fechado", "action_type": "move_pipeline_stage", "config": { "pipeline_id": "39b6ad0a-5f10-4f9f-8089-36c7fa1e3316", "stage_id": "61b1c5e0-e99a-47b4-af9e-e84113f2bf1d", "stage_name": "Fechado" } } },
+    { "id": "act-move-documentacao", "type": "action", "position": { "x": -160, "y": 130 }, "data": { "label": "Mover: Documentação", "action_type": "move_pipeline_stage", "config": { "pipeline_id": "12cf6eb7-c725-478f-8510-0932af878c3f", "stage_id": "a072465b-deb0-403b-998b-a7a1f65322ab", "stage_name": "Documentação" } } },
 
-    { "id": "act-tag-agendou", "type": "action", "position": { "x": 180, "y": 380 }, "data": { "label": "Tag: agendou-reuniao", "action_type": "add_tag", "config": { "tag_name": "agendou-reuniao" } } },
-    { "id": "act-offer-slots", "type": "action", "position": { "x": 640, "y": 380 }, "data": { "label": "Oferecer horários (reunião)", "action_type": "offer_appointment_slots", "config": { "type_slug": "reuniao-de-fechamento", "days_ahead": 7, "duration_minutes": 60, "intro_text": "Estes são os horários livres para a reunião. Toque em uma opção para escolher:" } } },
+    { "id": "act-move-contrato", "type": "action", "position": { "x": -160, "y": 280 }, "data": { "label": "Mover: Contrato Enviado", "action_type": "move_pipeline_stage", "config": { "pipeline_id": "12cf6eb7-c725-478f-8510-0932af878c3f", "stage_id": "471fccc0-de5e-4fcc-9cb3-271c41990062", "stage_name": "Contrato Enviado" } } },
 
-    { "id": "act-move-nao-quer", "type": "action", "position": { "x": 180, "y": 600 }, "data": { "label": "Mover: Não quer", "action_type": "move_pipeline_stage", "config": { "pipeline_id": "39b6ad0a-5f10-4f9f-8089-36c7fa1e3316", "stage_id": "f4c090ee-da5a-4aa3-8695-34d07759c7d2", "stage_name": "Não quer" } } },
-    { "id": "act-stop-agent", "type": "action", "position": { "x": 640, "y": 600 }, "data": { "label": "Pausar agente (humano assume)", "action_type": "stop_agent", "config": { "reason": "Encerramento: lead perdido, reativação ou pedido de atendimento humano." } } }
+    { "id": "act-move-parou", "type": "action", "position": { "x": -160, "y": 430 }, "data": { "label": "Mover: Parou de responder", "action_type": "move_pipeline_stage", "config": { "pipeline_id": "12cf6eb7-c725-478f-8510-0932af878c3f", "stage_id": "9420580a-ae0d-4916-a7d7-34b03f22e777", "stage_name": "Parou de responder" } } },
+
+    { "id": "act-tag-desqualificado", "type": "action", "position": { "x": -160, "y": 600 }, "data": { "label": "Tag: Desqualificado", "action_type": "add_tag", "config": { "tag_name": "Desqualificado" } } },
+    { "id": "act-move-perdido", "type": "action", "position": { "x": 300, "y": 600 }, "data": { "label": "Mover: Não quer comprar agora", "action_type": "move_pipeline_stage", "config": { "pipeline_id": "12cf6eb7-c725-478f-8510-0932af878c3f", "stage_id": "317c7468-f184-4065-a571-ddcb7913ed0c", "stage_name": "Não quer comprar agora" } } },
+    { "id": "act-stop-agent", "type": "action", "position": { "x": 760, "y": 500 }, "data": { "label": "Pausar agente (humano assume)", "action_type": "stop_agent", "config": { "reason": "Encerramento: lead perdido, reativação ou pedido de atendimento humano." } } }
   ],
   "edges": [
     { "id": "e-entry-ai", "source": "entry-1", "target": "ai-1", "sourceHandle": "default", "targetHandle": "in" },
 
-    { "id": "e-contato-1", "source": "ai-1", "target": "act-tag-novo-lead", "sourceHandle": "contato", "targetHandle": "in" },
-    { "id": "e-contato-2", "source": "act-tag-novo-lead", "target": "act-move-contato", "sourceHandle": "default", "targetHandle": "in" },
+    { "id": "e-contato-1", "source": "ai-1", "target": "act-tag-novolead", "sourceHandle": "contato", "targetHandle": "in" },
+    { "id": "e-contato-2", "source": "act-tag-novolead", "target": "act-move-coleta", "sourceHandle": "default", "targetHandle": "in" },
 
-    { "id": "e-qualificado-1", "source": "ai-1", "target": "act-tag-qualificado", "sourceHandle": "qualificado", "targetHandle": "in" },
+    { "id": "e-perfil-adesao", "source": "ai-1", "target": "act-tag-adesao", "sourceHandle": "perfil_adesao", "targetHandle": "in" },
+    { "id": "e-perfil-pj", "source": "ai-1", "target": "act-tag-pj", "sourceHandle": "perfil_pj", "targetHandle": "in" },
+    { "id": "e-perfil-pf", "source": "ai-1", "target": "act-tag-pf", "sourceHandle": "perfil_pf", "targetHandle": "in" },
 
-    { "id": "e-cotacao-1", "source": "ai-1", "target": "act-tag-interessado", "sourceHandle": "cotacao_enviada", "targetHandle": "in" },
-    { "id": "e-cotacao-2", "source": "act-tag-interessado", "target": "act-move-proposta", "sourceHandle": "default", "targetHandle": "in" },
+    { "id": "e-cotacao-1", "source": "ai-1", "target": "act-move-cotacao", "sourceHandle": "cotacao_enviada", "targetHandle": "in" },
 
-    { "id": "e-negociacao-1", "source": "ai-1", "target": "act-tag-negociando", "sourceHandle": "negociacao", "targetHandle": "in" },
-    { "id": "e-negociacao-2", "source": "act-tag-negociando", "target": "act-move-negociacao", "sourceHandle": "default", "targetHandle": "in" },
+    { "id": "e-objecao-preco", "source": "ai-1", "target": "act-tag-preco", "sourceHandle": "objecao_preco", "targetHandle": "in" },
+    { "id": "e-objecao-copay", "source": "ai-1", "target": "act-tag-copay", "sourceHandle": "objecao_copay", "targetHandle": "in" },
 
-    { "id": "e-sinal-1", "source": "ai-1", "target": "act-tag-cliente-fechado", "sourceHandle": "sinal_compra", "targetHandle": "in" },
-    { "id": "e-sinal-2", "source": "act-tag-cliente-fechado", "target": "act-move-fechado", "sourceHandle": "default", "targetHandle": "in" },
+    { "id": "e-documentacao-1", "source": "ai-1", "target": "act-move-documentacao", "sourceHandle": "documentacao", "targetHandle": "in" },
 
-    { "id": "e-agendar-1", "source": "ai-1", "target": "act-tag-agendou", "sourceHandle": "agendar_reuniao", "targetHandle": "in" },
-    { "id": "e-agendar-2", "source": "act-tag-agendou", "target": "act-offer-slots", "sourceHandle": "default", "targetHandle": "in" },
+    { "id": "e-contrato-1", "source": "ai-1", "target": "act-move-contrato", "sourceHandle": "contrato_enviado", "targetHandle": "in" },
 
-    { "id": "e-perdido-1", "source": "ai-1", "target": "act-move-nao-quer", "sourceHandle": "lead_perdido", "targetHandle": "in" },
-    { "id": "e-perdido-2", "source": "act-move-nao-quer", "target": "act-stop-agent", "sourceHandle": "default", "targetHandle": "in" },
+    { "id": "e-sem-resposta-1", "source": "ai-1", "target": "act-move-parou", "sourceHandle": "sem_resposta", "targetHandle": "in" },
+
+    { "id": "e-perdido-1", "source": "ai-1", "target": "act-tag-desqualificado", "sourceHandle": "lead_perdido", "targetHandle": "in" },
+    { "id": "e-perdido-2", "source": "act-tag-desqualificado", "target": "act-move-perdido", "sourceHandle": "default", "targetHandle": "in" },
+    { "id": "e-perdido-3", "source": "act-move-perdido", "target": "act-stop-agent", "sourceHandle": "default", "targetHandle": "in" },
 
     { "id": "e-encerrar-1", "source": "ai-1", "target": "act-stop-agent", "sourceHandle": "encerrar", "targetHandle": "in" }
   ],
   "enabled_tool_names": ["emit_event"],
-  "viewport": { "x": 200, "y": 340, "zoom": 0.55 },
+  "viewport": { "x": 400, "y": 320, "zoom": 0.55 },
   "reference_names": {
-    "pipelines": { "39b6ad0a-5f10-4f9f-8089-36c7fa1e3316": "Funil Principal" },
+    "pipelines": { "12cf6eb7-c725-478f-8510-0932af878c3f": "Funil Principal" },
     "stages": {
-      "2afa12dc-6033-4108-bcd9-edb599555428": "Novo",
-      "c7ef7fde-15fd-4f20-ba41-53447f0d5fe4": "Contato",
-      "dbfaa534-53f0-4d97-ae5a-a168a991dabe": "Proposta",
-      "94c86010-1e95-4405-a79e-42bd242ea9ad": "Negociacao",
-      "61b1c5e0-e99a-47b4-af9e-e84113f2bf1d": "Fechado",
-      "f4c090ee-da5a-4aa3-8695-34d07759c7d2": "Não quer"
+      "7a3e3814-7b73-42b6-800a-59c6fefd781a": "Novo Lead",
+      "da733ba8-f71a-4296-b041-fd3fadaf7d1d": "Coleta de Dado",
+      "87dff519-fb71-4446-a34c-3ee7a0ef7f59": "Cotação Enviada",
+      "a072465b-deb0-403b-998b-a7a1f65322ab": "Documentação",
+      "471fccc0-de5e-4fcc-9cb3-271c41990062": "Contrato Enviado",
+      "9420580a-ae0d-4916-a7d7-34b03f22e777": "Parou de responder",
+      "317c7468-f184-4065-a571-ddcb7913ed0c": "Não quer comprar agora",
+      "170eac5a-33f9-40d4-8aa3-97d3508286cc": "Cliente ativo",
+      "5e2abe5c-bc91-4226-8736-5b7826cb7d0a": "Perdido"
     },
-    "agenda_services": { "reuniao-de-fechamento": "Reunião de fechamento" }
+    "tags": ["NovoLead", "Coletivo_por_Adesão", "Plano_PJ", "Plano_PF", "Preço", "Coparticipação", "Desqualificado"]
   }
 }

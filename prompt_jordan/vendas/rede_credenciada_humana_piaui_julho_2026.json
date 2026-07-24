@@ -1,0 +1,88 @@
+{
+  "schema_version": "1.0",
+  "metadata": {
+    "titulo": "Rede Credenciada Humana Saúde - Piauí/Maranhão",
+    "competencia": "2026-07",
+    "estado_comercializacao": "Piauí",
+    "observacao": "Cidades e hospitais por linha (Vital e Superior), separados por perfil (Pessoa Física vs PJ/Coletivo por Adesão). Fonte: roteiro de rede credenciada Humana. Não citar prestador fora desta lista; se o lead pedir um prestador ausente, responder que vai verificar."
+  },
+  "redes": [
+    {
+      "perfil": "Pessoa Física",
+      "linhas": [
+        {
+          "linha": "VITAL",
+          "nivel": "entrada",
+          "cidades": ["Teresina", "Timon", "Altos", "União", "Pedreiras"],
+          "hospitais": [
+            "Hospital Santa Maria",
+            "Prontomed Infantil",
+            "Med Imagem (Centro, Kids e Maternidade)",
+            "Hospital Francisco Vilar",
+            "Hospital Flávio Santos",
+            "Hospital Vitória"
+          ]
+        },
+        {
+          "linha": "SUPERIOR",
+          "nivel": "topo",
+          "cidades": [
+            "Teresina", "Timon", "Caxias", "José de Freitas", "Altos", "União",
+            "Pedreiras", "Coelho Neto", "Campo Maior", "Uruçuí", "Bom Jesus",
+            "Bacabal", "Codó", "Picos", "Floriano", "Piripiri", "Parnaíba"
+          ],
+          "quantidade_cidades": 17,
+          "hospitais": [
+            "Hospital Santa Maria",
+            "Prontomed Infantil",
+            "Med Imagem (Centro, Kids e Maternidade)",
+            "Hospital Francisco Vilar",
+            "Hospital Flávio Santos",
+            "Hospital Vitória",
+            "Clínica Otorrinos"
+          ],
+          "observacao_hospitais": "Inclui os hospitais da linha Vital, mais Clínica Otorrinos e os demais hospitais da rede própria ampliada."
+        }
+      ]
+    },
+    {
+      "perfil": "Pessoa Jurídica e Coletivo por Adesão",
+      "linhas": [
+        {
+          "linha": "VITAL",
+          "nivel": "entrada",
+          "cidades": ["Teresina", "Timon", "Altos", "União", "Pedreiras"],
+          "hospitais": [
+            "Hospital Santa Maria",
+            "Prontomed Infantil",
+            "Med Imagem (Centro, Kids e Maternidade)",
+            "Hospital Francisco Vilar",
+            "Hospital Flávio Santos",
+            "Hospital Vitória"
+          ]
+        },
+        {
+          "linha": "SUPERIOR",
+          "nivel": "topo",
+          "cidades": [
+            "Teresina", "Timon", "Caxias", "José de Freitas", "Altos", "União",
+            "Pedreiras", "Coelho Neto", "Campo Maior", "Uruçuí", "Bom Jesus",
+            "Bacabal", "Codó", "Picos", "Floriano", "Piripiri", "Parnaíba"
+          ],
+          "quantidade_cidades": 17,
+          "hospitais": [
+            "Hospital Santa Maria",
+            "Prontomed Infantil",
+            "Med Imagem (Centro, Kids e Maternidade)",
+            "Hospital Francisco Vilar",
+            "Hospital Flávio Santos",
+            "Hospital Vitória",
+            "Med Imagem Jóquei",
+            "Hospital São Marcos",
+            "Hospital São Paulo"
+          ]
+        }
+      ]
+    }
+  ]
+}
