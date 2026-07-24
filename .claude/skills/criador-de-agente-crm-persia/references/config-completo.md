@@ -528,12 +528,15 @@ Coisas que travam de verdade ao montar um agente, em ordem de quanto custam temp
    (native + n8n_webhook sao AUTO-INCLUIDAS pelo runner). `enabled_tools` do flow e
    legacy/secundario — a UNICA coisa que ainda depende dele e tool **MCP** (o auto-include
    nao cobre `execution_mode='mcp'`). Sintoma de tool ausente: agente diz "vou verificar".
-   - **Onde se LIGA uma tool (UI real):** card **"Ferramentas do agente"** (`QuickToolsCard`) na
-     aba **Regras** — 5 toggles: Etiquetar / Mover no funil / **Agendar reuniao** (= menu
-     interativo `offer_appointment_slots`) / Enviar midia / Notificar equipe. **Nao existe modal
-     "Inteligencia de Decisao" navegavel** (`DecisionIntelligenceModal` = codigo morto, nao
-     plugado). Tools fora dos 5 → aba **Ferramentas** gated por flag `native_agent_tools_ui`
-     (default OFF).
+   - **Onde se LIGA uma tool (UI real, jul/2026):** card **"Ferramentas do agente"**
+     (`NativeToolsCard` — substituiu o `QuickToolsCard`, removido no #510) na aba **Regras**.
+     **Sempre visivel, NAO gated por flag.** Toggles (lista curada): Agendar reuniao
+     (`offer_appointment_slots`) / Cancelar / Reagendar / Confirmar / Etiquetar lead / Mover no
+     funil / Enviar midia. Cada toggle chama `setNativeToolEnabled` (cria/liga a linha em
+     `agent_tools`; caller religado no #502 P1). **Fora do card:** `stop_agent`/`transfer_*` (no de
+     canvas OU linha direta em `agent_tools`), `trigger_notification` (tela Notificacoes).
+     `DecisionIntelligenceModal` = codigo morto. A flag `native_agent_tools_ui` so controla criar
+     tool de **webhook** (nao afeta runtime).
    - **Mencionar com `@` no roteiro NAO habilita** — o dropdown do `@` so lista tools JA
      habilitadas (`RulesTab.tsx`: `tools.filter(is_enabled)`). Se a tool nao aparece no `@`, ela
      nao foi ligada no card (ou o preset esta gated — ver abaixo).
