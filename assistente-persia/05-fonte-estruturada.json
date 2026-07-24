@@ -1,34 +1,41 @@
 {
-  "_como_usar": "Na aba Regras/Fontes do agente, clique em 'Adicionar fonte' > tipo JSON. Use o nome e o data_type abaixo e cole o objeto 'data' no campo de dados. Não há importação em lote de fontes; é uma fonte por vez.",
-  "name": "planos_persiacrm",
+  "_como_usar": "Aba Fontes do agente > Adicionar fonte > tipo JSON. Nome sugerido 'Pérsia — posicionamento', categoria Serviços. Cole o objeto 'data'. É o que a Luana LÊ para posicionar a Pérsia sem inventar.",
+  "name": "persia_posicionamento",
   "type": "json",
   "data_type": "services",
-  "description": "Planos e posicionamento da PérsiaCRM. Preço SEMPRE sob consulta, não há valores aqui de propósito.",
+  "description": "O que a Pérsia é, o que resolve e como posicionar. Preço é sob consulta (definido na call). Não inventar funcionalidades nem números.",
   "data": {
-    "produto": "PérsiaCRM: agente de IA (SDR) + CRM completo, tudo dentro do WhatsApp.",
-    "publico_alvo": "Pequenas e médias empresas que vendem ou atendem pelo WhatsApp e sofrem com lead demorando, conversas espalhadas e time ineficiente.",
+    "o_que_e": "A Pérsia constrói a operação de atendimento e vendas do WhatsApp do cliente. Não é só uma ferramenta: junta IA, CRM (funil kanban), follow-up, agendamento e notificações para a equipe, montados de acordo com como o negócio vende.",
+    "promessa": "Fazer o lead sentir que a Pérsia entendeu a bagunça do WhatsApp dele melhor do que ele mesmo, e mostrar o que dá para melhorar antes de vender qualquer coisa.",
+    "o_que_a_persia_faz": [
+      "IA de atendimento e qualificação no WhatsApp, construída para o contexto do negócio (não genérica)",
+      "CRM com funil kanban para acompanhar cada lead por etapa",
+      "Follow-up automático com contexto, para o lead não esfriar",
+      "Agendamento de calls/reuniões direto no WhatsApp",
+      "Notificações para a equipe quando um lead fica quente ou agenda",
+      "Passagem suave da IA para um atendente humano quando necessário"
+    ],
     "diferenciais": [
-      "IA personalizada por especialistas, não é template pronto",
-      "Funciona no número de WhatsApp que a empresa já usa",
-      "Conversa natural, sem soar robô",
-      "Passagem da IA para humano sem perder o contexto",
-      "Suporte e otimização contínua baseada em dados de conversão",
-      "Treinamento e consultoria inclusos"
+      "IA personalizada por especialistas, construída sobre a operação real do cliente, não um template pronto",
+      "A IA entende o contexto, conduz a conversa e sabe quando chamar alguém da equipe",
+      "A entrega é a operação completa, não só um chatbot solto",
+      "Funciona no número de WhatsApp que a empresa já usa"
     ],
-    "planos": [
-      { "nome": "Essencial", "para": "Quem está começando a automatizar", "inclui": "IA SDR + funções básicas de CRM", "preco": "Sob consulta" },
-      { "nome": "CRM", "para": "Times que precisam de colaboração e mais volume", "inclui": "Tudo do Essencial + colaboração de equipe e maior volume", "preco": "Sob consulta" },
-      { "nome": "Growth", "para": "Operações que querem escalar campanhas", "inclui": "Tudo do CRM + automação de campanhas e distribuição de leads", "preco": "Sob consulta" }
+    "segmentos_atendidos": ["Saúde", "Estética", "Imobiliárias", "Escritórios de serviços", "Varejo"],
+    "dores_que_resolve": [
+      { "dor": "Lead some depois do primeiro contato", "solucao": "IA que conduz + follow-up automático com contexto" },
+      { "dor": "Sem follow-up / equipe esquece de retornar", "solucao": "Follow-up automático e lembretes por etapa" },
+      { "dor": "Agenda confusa, abandono e no-show", "solucao": "Agendamento no WhatsApp com menu e lembretes" },
+      { "dor": "Equipe sem padrão, cada um responde de um jeito", "solucao": "Processo único: IA + CRM padronizam o atendimento" },
+      { "dor": "Ferramenta subutilizada", "solucao": "Operação montada em volta da ferramenta, não só a ferramenta" },
+      { "dor": "Sem visibilidade dos leads", "solucao": "Funil kanban com cada lead por etapa" }
     ],
-    "funcionalidades_chave": [
-      "Agente IA SDR que qualifica e agenda automaticamente",
-      "Inbox unificada com histórico do lead",
-      "Funil kanban visual",
-      "Lembretes automáticos com integração de calendário",
-      "Campanhas em massa e gestão de grupos",
-      "Passagem suave da IA para atendente humano",
-      "Mobile-first, funciona inteiro pelo celular"
-    ],
-    "regra_de_preco": "Se o lead perguntar preço, explique que é sob consulta porque a solução é personalizada, e convide para agendar a conversa com o especialista."
+    "a_call": "Uma call de análise consultiva de cerca de 30 minutos com o time da Pérsia: o time entende como o negócio vende hoje e mostra o que dá para melhorar na operação do WhatsApp. É análise, não apresentação genérica.",
+    "regra_de_preco": "Não informar valores. O investimento é personalizado e definido na call com o time, depois de entender o caso. Se perguntarem preço, explicar isso e conduzir para agendar a call.",
+    "o_que_a_luana_nao_faz": [
+      "Não fecha preço nem monta proposta (isso é na call)",
+      "Não promete resultado, número ou funcionalidade que não esteja aqui",
+      "Não vende a Pérsia logo de início: primeiro entende e espelha a dor"
+    ]
   }
 }

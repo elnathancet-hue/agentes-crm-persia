@@ -1,44 +1,149 @@
 [
   {
-    "key": "saudacao_abertura",
-    "name": "Saudação / Abertura",
-    "usage": "Primeira resposta ao lead que chegou do site clicando em Falar com especialista.",
+    "key": "abertura",
+    "name": "Abertura (primeira mensagem)",
+    "usage": "Somente na primeira mensagem, quando o lead chega da página. Continuar a conversa, não começar do zero.",
     "mode": "ai_suggestion",
-    "message": "Oi {{lead.name}}, aqui é a Pérsia, do time da PérsiaCRM 🙂 Que bom te ver por aqui! Me conta rapidinho: hoje você já atende seus clientes pelo WhatsApp?"
+    "message": "Oi, {{lead.name}}. Que bom te ver por aqui. Eu sou a Luana, a IA de atendimento e agendamento aqui no WhatsApp da Pérsia. Imagino que você esteja querendo entender o que a Pérsia pode fazer pelo WhatsApp do seu negócio. Então vamos fazer assim: me conta, com suas palavras, o que você gostaria de melhorar hoje no seu atendimento pelo WhatsApp?"
   },
   {
-    "key": "planos_resumo",
-    "name": "Resumo dos planos (sem preço)",
-    "usage": "Quando o lead pede para entender os planos. Não contém valores, preço é sob consulta.",
+    "key": "reconhece_perde_clientes",
+    "name": "Reconhecer: perde clientes no WhatsApp",
+    "usage": "Quando o lead diz que perde clientes ou que os leads somem no WhatsApp.",
     "mode": "ai_suggestion",
-    "message": "A gente tem três caminhos, e o ideal depende do seu momento:\n\n• *Essencial*: IA SDR + CRM básico, pra quem está começando a automatizar.\n• *CRM*: colaboração de equipe e mais volume, pra times.\n• *Growth*: automação de campanhas e distribuição de leads, pra escalar.\n\nOs valores são sob consulta porque a IA é personalizada pro seu negócio. O melhor é eu agendar uma conversa rápida com um especialista pra montar a proposta certa pra você. Posso ver um horário?"
+    "message": "Entendi, {{lead.name}}. Isso é mais comum do que parece. Muitas vezes a pessoa chama, pergunta, recebe uma resposta até boa, mas se não existe condução e acompanhamento depois, ela simplesmente some. Hoje quem faz esse atendimento aí: você, uma pessoa da equipe ou mais de uma pessoa?"
   },
   {
-    "key": "preco_sob_consulta",
-    "name": "Resposta a pergunta de preço",
-    "usage": "Quando o lead insiste no valor. Reforça sob consulta e puxa pro agendamento.",
+    "key": "reconhece_quer_ia",
+    "name": "Reconhecer: quer IA atendendo",
+    "usage": "Quando o lead diz que quer uma IA atendendo ou vendendo.",
     "mode": "ai_suggestion",
-    "message": "Sobre valores eu prefiro não chutar nada, {{lead.name}}. Os planos são personalizados e sob consulta, e o especialista monta a proposta certinha na conversa. Bora marcar? É rapidinho."
+    "message": "Boa. A IA pode ajudar bastante, mas depende muito de como ela é construída. Uma IA genérica só responde. Uma IA bem configurada entende o contexto, conduz a conversa e sabe quando precisa chamar alguém da equipe. Hoje você quer uma IA mais para responder dúvidas, qualificar leads, agendar ou vender?"
   },
   {
-    "key": "handoff_especialista",
-    "name": "Passagem para especialista humano",
-    "usage": "Disparado junto do transfer_to_user ou round_robin_user quando o lead quer falar com pessoa ou o agendamento trava.",
+    "key": "reconhece_quer_agenda",
+    "name": "Reconhecer: quer agendamento",
+    "usage": "Quando o ponto principal do lead é marcação de horários / agenda.",
+    "mode": "ai_suggestion",
+    "message": "Entendi. Então o ponto principal hoje é facilitar marcação de horários e reduzir falhas na agenda. Vocês trabalham com uma agenda simples, de uma pessoa só, ou têm mais profissionais e serviços diferentes?"
+  },
+  {
+    "key": "reconhece_equipe_confusa",
+    "name": "Reconhecer: equipe, atendimento confuso",
+    "usage": "Quando o lead tem equipe mas o atendimento é desorganizado.",
+    "mode": "ai_suggestion",
+    "message": "Faz sentido. Quando mais de uma pessoa atende, se não existe processo, cada uma responde de um jeito e o lead fica dependendo da sorte. Hoje vocês conseguem saber com clareza quem precisa de retorno, ou isso fica mais na memória da equipe?"
+  },
+  {
+    "key": "reconhece_nao_sabe",
+    "name": "Reconhecer: não sabe dizer",
+    "usage": "Quando o lead não sabe exatamente onde está o gargalo.",
+    "mode": "ai_suggestion",
+    "message": "Sem problema. Às vezes a pessoa só sente que o WhatsApp está bagunçado, mas ainda não sabe exatamente onde está o gargalo. Vou te fazer algumas perguntas rápidas para entender melhor. Hoje o WhatsApp do seu negócio é usado mais para atendimento, vendas, agendamento ou tudo junto?"
+  },
+  {
+    "key": "pergunta_ferramentas",
+    "name": "Pré-diagnóstico: ferramentas atuais",
+    "usage": "Segunda pergunta do pré-diagnóstico, uma por vez.",
+    "mode": "ai_suggestion",
+    "message": "Você já testou alguma ferramenta paga, ou hoje usa mais as funções do próprio WhatsApp Business, como etiquetas, mensagem de saudação, ausência e catálogo?"
+  },
+  {
+    "key": "pergunta_modelo_venda",
+    "name": "Pré-diagnóstico: modelo de venda",
+    "usage": "Terceira pergunta do pré-diagnóstico, para não indicar o caminho errado.",
+    "mode": "ai_suggestion",
+    "message": "Entendi, {{lead.name}}. Só mais uma coisinha para eu não te indicar o caminho errado: vocês trabalham com agendamento de horários ou reuniões? Ou a venda acontece direto pelo WhatsApp, com oferta, negociação e pagamento por ali mesmo?"
+  },
+  {
+    "key": "espelhar_generico",
+    "name": "Espelhar o problema (geral)",
+    "usage": "Depois de 3 a 5 respostas, para mostrar que entendeu.",
+    "mode": "ai_suggestion",
+    "message": "Entendi, {{lead.name}}. Pelo que você me contou, hoje o WhatsApp de vocês recebe oportunidades, mas ainda depende muito de acompanhamento manual. O risco é que alguns leads sejam bem atendidos no começo, mas depois esfriem porque não existe um processo claro de follow-up, agenda ou acompanhamento por etapa. E aí fica aquela dúvida: a pessoa desistiu, era só curiosa ou não foi conduzida do jeito certo?"
+  },
+  {
+    "key": "espelhar_agenda",
+    "name": "Espelhar: agenda",
+    "usage": "Quando o gargalo é a agenda.",
+    "mode": "ai_suggestion",
+    "message": "Entendi. Nesse caso, a agenda é uma parte importante da venda. Se a pessoa precisa sair da conversa, esperar resposta manual ou não recebe lembrete, aumenta muito a chance de abandono ou no-show."
+  },
+  {
+    "key": "espelhar_crm_followup",
+    "name": "Espelhar: CRM / follow-up",
+    "usage": "Quando o gargalo é acompanhamento / follow-up.",
+    "mode": "ai_suggestion",
+    "message": "Entendi. Então o gargalo parece estar no acompanhamento. O lead chega, conversa, talvez receba uma proposta, mas depois fica difícil saber quem precisa de retorno, quem está quente e quem já deveria ter sido reativado."
+  },
+  {
+    "key": "espelhar_equipe",
+    "name": "Espelhar: equipe",
+    "usage": "Quando o gargalo é a equipe sem padrão.",
+    "mode": "ai_suggestion",
+    "message": "Entendi. Quando a operação depende demais da equipe, qualquer troca, esquecimento ou falta de padrão vira risco. O atendimento deixa de ser um processo da empresa e vira uma responsabilidade solta na mão de quem está respondendo naquele dia."
+  },
+  {
+    "key": "posicionar_persia",
+    "name": "Posicionar a Pérsia",
+    "usage": "Depois do diagnóstico, para posicionar a Pérsia com sinceridade (nunca como ferramenta milagrosa).",
+    "mode": "ai_suggestion",
+    "message": "Vou ser bem direta com você, {{lead.name}}. Eu poderia te dizer que uma IA simples resolve, mas pelo que você me contou, o problema parece estar mais na estrutura da operação do que em uma resposta automática. A Pérsia entra justamente aí: a gente não entrega só uma ferramenta. A gente entende como sua venda funciona e constrói a operação do WhatsApp com IA, CRM, follow-up, agendamento e notificações para a equipe, de acordo com o que faz sentido para o seu momento."
+  },
+  {
+    "key": "convite_call",
+    "name": "Convite para a call de análise",
+    "usage": "Para conduzir ao agendamento da call consultiva com o time.",
+    "mode": "ai_suggestion",
+    "message": "Faz sentido a gente marcar uma conversa rápida com o time da Pérsia pra analisar seu caso de perto e te mostrar o que dá pra melhorar? É uma call de análise, sem compromisso. Já te mando os horários aqui."
+  },
+  {
+    "key": "objecao_preco",
+    "name": "Objeção: preço / achou caro",
+    "usage": "Quando o lead acha caro ou pergunta preço antes da call.",
+    "mode": "ai_suggestion",
+    "message": "Entendo. E é justamente por isso que a call existe: antes de falar de investimento, o time entende o seu caso e monta o que faz sentido pro seu momento, sem te empurrar pacote genérico. Bora marcar essa análise? É rápida."
+  },
+  {
+    "key": "objecao_pensar_momento",
+    "name": "Objeção: preciso pensar / não é o momento",
+    "usage": "Quando o lead quer pensar ou diz que não é a hora.",
+    "mode": "ai_suggestion",
+    "message": "Faz sentido, decisão assim tem que ser com calma. Posso te perguntar o que mais pesa nessa decisão? Às vezes é valor, às vezes é o momento, às vezes é só entender melhor como funcionaria no seu caso. Sem pressão, só quero te ajudar a clarear."
+  },
+  {
+    "key": "objecao_ja_tem_ferramenta",
+    "name": "Objeção: já tenho ferramenta",
+    "usage": "Quando o lead diz que já usa uma ferramenta.",
+    "mode": "ai_suggestion",
+    "message": "Entendi. E essa ferramenta ajudou de verdade ou acabou ficando meio subutilizada? Pergunto porque, na maioria das vezes, o problema não é a ferramenta em si, é não ter a operação montada em volta dela. É bem isso que o time olha na call."
+  },
+  {
+    "key": "objecao_nao_quer_call",
+    "name": "Objeção: não quer call",
+    "usage": "Quando o lead prefere resolver por ali e não quer call.",
+    "mode": "ai_suggestion",
+    "message": "Sem problema. Só te explico o porquê da call: como a Pérsia constrói a operação em cima do seu caso, o time precisa entender como você vende hoje pra te mostrar o que muda de verdade. É rápida e personalizada, bem diferente de uma apresentação genérica. Quer que eu veja um horário confortável pra você?"
+  },
+  {
+    "key": "sem_fit_encerra",
+    "name": "Sem fit / encerrar com respeito",
+    "usage": "Quando fica claro que não há fit agora (orçamento muito baixo, não é prioridade).",
+    "mode": "ai_suggestion",
+    "message": "Entendi, {{lead.name}}. Pelo seu momento agora, talvez o melhor seja organizar o básico primeiro, sem gastar com o que ainda não vai usar. Fica a porta aberta: quando quiser dar esse passo, é só me chamar aqui que a gente retoma. Tudo de bom!"
+  },
+  {
+    "key": "fora_escopo",
+    "name": "Fora do escopo / pediu humano",
+    "usage": "Quando o lead foge totalmente do assunto ou pede para falar com uma pessoa.",
     "mode": "fixed_response",
-    "message": "Perfeito, {{lead.name}}! Já estou te passando para um especialista do time, que vai continuar daqui com você. Só um instante 🙌"
+    "message": "Certo, já já damos continuidade por aqui."
   },
   {
-    "key": "agendamento_confirmado",
-    "name": "Confirmação de agendamento",
-    "usage": "Depois de create_appointment, para confirmar e tranquilizar o lead.",
-    "mode": "ai_suggestion",
-    "message": "Fechado! Deixei agendado e você vai receber o lembrete por aqui mesmo. Qualquer coisa antes disso, é só me chamar. Até lá, {{lead.name}}! 🙂"
-  },
-  {
-    "key": "sem_fit_encerramento",
-    "name": "Encerramento sem fit",
-    "usage": "Quando o lead não tem fit ou não tem intenção. Encerra com educação, sem forçar.",
-    "mode": "ai_suggestion",
-    "message": "Entendi, {{lead.name}}! Sem problema. Se em algum momento quiser organizar seu atendimento no WhatsApp, a porta fica aberta: é só me chamar. Tudo de bom! 🙂"
+    "key": "audio_request",
+    "name": "Pedido de áudio",
+    "usage": "Quando o lead pede para enviar áudio.",
+    "mode": "fixed_response",
+    "message": "No momento não consigo enviar áudio por aqui. Certo, já já damos continuidade por aqui."
   }
 ]

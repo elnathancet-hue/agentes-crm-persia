@@ -1,0 +1,209 @@
+{
+  "kind": "persia.flow",
+  "schema_version": 1,
+  "entry_node_id": "entry-1",
+  "nodes": [
+    {
+      "id": "entry-1",
+      "type": "entry",
+      "position": { "x": -760, "y": 0 },
+      "data": { "label": "Conversa iniciada", "trigger": "conversation_started", "config": {} }
+    },
+    {
+      "id": "ai-1",
+      "type": "ai_agent",
+      "position": { "x": -300, "y": 0 },
+      "data": {
+        "label": "Luana",
+        "system_prompt": "Modo canvas: use SOMENTE emit_event com um dos handles configurados. Nunca chame add_tag, move_pipeline_stage, offer_appointment_slots, cancel_appointment, reschedule_appointment ou stop_agent diretamente. Há no máximo 20 caminhos neste nó, então emita eventos apenas para ações realmente configuradas no canvas.",
+        "no_split": false,
+        "instructions": [
+          {
+            "id": "evt-prediagnostico",
+            "output_handle": "prediagnostico",
+            "description": "Quando o lead responder à abertura e a Luana começar a entender o caso/dor principal."
+          },
+          {
+            "id": "evt-qualificacao",
+            "output_handle": "qualificacao",
+            "description": "Quando a Luana começar a medir estrutura: quem atende, ferramentas usadas, modelo de venda ou operação atual."
+          },
+          {
+            "id": "evt-oferecer-call",
+            "output_handle": "oferecer_call",
+            "description": "Quando o lead aceitar marcar uma call de análise e não houver call ativa futura para ele."
+          },
+          {
+            "id": "evt-cancelar-call",
+            "output_handle": "cancelar_call",
+            "description": "Quando o lead pedir explicitamente para cancelar a call/agendamento ativo."
+          },
+          {
+            "id": "evt-reagendar-call",
+            "output_handle": "reagendar_call",
+            "description": "Quando o lead pedir explicitamente para trocar, remarcar ou escolher outro horário para a call ativa."
+          },
+          {
+            "id": "evt-call-agendada",
+            "output_handle": "call_agendada",
+            "description": "Quando ficar claro pelo contexto/mensagem que a call já foi agendada ou confirmada."
+          },
+          {
+            "id": "evt-sem-fit",
+            "output_handle": "sem_fit",
+            "description": "Quando ficar claro que não há fit para a Pérsia agora."
+          },
+          {
+            "id": "evt-baixo-orcamento",
+            "output_handle": "baixo_orcamento",
+            "description": "Quando o lead desistir por orçamento muito baixo, preço ou achar caro."
+          },
+          {
+            "id": "evt-nao-prioridade",
+            "output_handle": "nao_prioridade",
+            "description": "Quando o lead disser que não é prioridade, não é o momento ou quer deixar para depois."
+          },
+          {
+            "id": "evt-humano-fora-escopo",
+            "output_handle": "humano_ou_fora_escopo",
+            "description": "Quando o lead pedir humano/atendente ou trouxer assunto totalmente fora do atendimento comercial da Pérsia."
+          },
+          {
+            "id": "evt-origem-lp",
+            "output_handle": "tag_lp_persia",
+            "description": "Quando ficar claro que o lead veio da página/LP/site da Pérsia."
+          },
+          {
+            "id": "evt-origem-instagram",
+            "output_handle": "tag_instagram",
+            "description": "Quando o lead disser que veio pelo Instagram."
+          },
+          {
+            "id": "evt-origem-indicacao",
+            "output_handle": "tag_indicacao",
+            "description": "Quando o lead disser que veio por indicação."
+          },
+          {
+            "id": "evt-origem-trafego",
+            "output_handle": "tag_trafego_pago",
+            "description": "Quando o lead disser que veio por anúncio, tráfego pago ou campanha."
+          },
+          {
+            "id": "evt-segmento-saude",
+            "output_handle": "tag_saude",
+            "description": "Quando o negócio do lead for saúde, clínica, consultório ou atendimento de saúde."
+          },
+          {
+            "id": "evt-segmento-estetica",
+            "output_handle": "tag_estetica",
+            "description": "Quando o negócio do lead for estética, beleza, clínica estética ou procedimentos estéticos."
+          },
+          {
+            "id": "evt-segmento-imobiliaria",
+            "output_handle": "tag_imobiliaria",
+            "description": "Quando o negócio do lead for imobiliária, corretor, incorporadora ou vendas de imóveis."
+          },
+          {
+            "id": "evt-segmento-escritorio",
+            "output_handle": "tag_escritorio_servicos",
+            "description": "Quando o negócio do lead for escritório, consultoria, contabilidade, jurídico ou prestação de serviços."
+          },
+          {
+            "id": "evt-segmento-varejo",
+            "output_handle": "tag_varejo",
+            "description": "Quando o negócio do lead for varejo, loja, comércio ou venda de produtos."
+          },
+          {
+            "id": "evt-fit-alto",
+            "output_handle": "tag_fit_alto",
+            "description": "Quando o lead tem operação com volume/dor clara, percebe valor e parece pronto para uma call."
+          }
+        ]
+      }
+    },
+
+    { "id": "act-move-prediagnostico", "type": "action", "position": { "x": 180, "y": -520 }, "data": { "label": "Mover: Prédiagnóstico", "action_type": "move_pipeline_stage", "config": { "pipeline_id": "89a1d134-2995-4a8c-9899-9ff813dc042a", "stage_id": "7fc5d73d-6328-42f6-b549-df6637976704", "stage_name": "Prédiagnóstico" } } },
+    { "id": "act-move-qualificacao", "type": "action", "position": { "x": 180, "y": -380 }, "data": { "label": "Mover: Qualificação", "action_type": "move_pipeline_stage", "config": { "pipeline_id": "89a1d134-2995-4a8c-9899-9ff813dc042a", "stage_id": "089c1cd5-f0b0-4a2b-9ffe-92c61a429bd3", "stage_name": "Qualificação" } } },
+
+    { "id": "act-offer-call", "type": "action", "position": { "x": 180, "y": -180 }, "data": { "label": "Oferecer horários: Call", "action_type": "offer_appointment_slots", "config": { "type_slug": "call" } } },
+    { "id": "act-cancel-call", "type": "action", "position": { "x": 180, "y": -40 }, "data": { "label": "Cancelar call ativa", "action_type": "cancel_appointment", "config": {} } },
+    { "id": "act-reschedule-call", "type": "action", "position": { "x": 180, "y": 100 }, "data": { "label": "Reagendar call ativa", "action_type": "reschedule_appointment", "config": { "type_slug": "call" } } },
+    { "id": "act-move-call-agendada", "type": "action", "position": { "x": 180, "y": 240 }, "data": { "label": "Mover: Call Agendada", "action_type": "move_pipeline_stage", "config": { "pipeline_id": "89a1d134-2995-4a8c-9899-9ff813dc042a", "stage_id": "747d0f5e-c94c-42c1-b78a-306b4888f33b", "stage_name": "Call Agendada" } } },
+
+    { "id": "act-tag-fit-baixo", "type": "action", "position": { "x": 180, "y": 460 }, "data": { "label": "Tag: fit-baixo", "action_type": "add_tag", "config": { "tag_name": "fit-baixo" } } },
+    { "id": "act-move-sem-fit", "type": "action", "position": { "x": 560, "y": 460 }, "data": { "label": "Mover: Sem fit", "action_type": "move_pipeline_stage", "config": { "pipeline_id": "89a1d134-2995-4a8c-9899-9ff813dc042a", "stage_id": "f2ac5049-bd6c-4d9a-aaa9-739c1fd90f63", "stage_name": "Sem fit" } } },
+    { "id": "act-tag-baixo-orcamento", "type": "action", "position": { "x": 180, "y": 620 }, "data": { "label": "Tag: baixo-orcamento", "action_type": "add_tag", "config": { "tag_name": "baixo-orcamento" } } },
+    { "id": "act-move-baixo-orcamento", "type": "action", "position": { "x": 560, "y": 620 }, "data": { "label": "Mover: Sem orçamento / achou caro", "action_type": "move_pipeline_stage", "config": { "pipeline_id": "89a1d134-2995-4a8c-9899-9ff813dc042a", "stage_id": "b3aee706-58e1-4949-a514-34fec707dbb6", "stage_name": "Sem orçamento / achou caro" } } },
+    { "id": "act-tag-objecao-momento", "type": "action", "position": { "x": 180, "y": 780 }, "data": { "label": "Tag: objeção-momento", "action_type": "add_tag", "config": { "tag_name": "objeção-momento" } } },
+    { "id": "act-move-nao-prioridade", "type": "action", "position": { "x": 560, "y": 780 }, "data": { "label": "Mover: Não é prioridade agora", "action_type": "move_pipeline_stage", "config": { "pipeline_id": "89a1d134-2995-4a8c-9899-9ff813dc042a", "stage_id": "acaa7f9d-310f-406b-83e9-8935f818fe0c", "stage_name": "Não é prioridade agora" } } },
+    { "id": "act-stop-agent", "type": "action", "position": { "x": 940, "y": 620 }, "data": { "label": "Pausar agente (humano assume)", "action_type": "stop_agent", "config": { "reason": "Encerramento por perda, falta de fit, pedido de humano ou fora de escopo." } } },
+
+    { "id": "act-tag-lp-persia", "type": "action", "position": { "x": 560, "y": -520 }, "data": { "label": "Tag: lp-persia", "action_type": "add_tag", "config": { "tag_name": "lp-persia" } } },
+    { "id": "act-tag-instagram", "type": "action", "position": { "x": 560, "y": -420 }, "data": { "label": "Tag: instagram", "action_type": "add_tag", "config": { "tag_name": "instagram" } } },
+    { "id": "act-tag-indicacao", "type": "action", "position": { "x": 560, "y": -320 }, "data": { "label": "Tag: indicacao", "action_type": "add_tag", "config": { "tag_name": "indicacao" } } },
+    { "id": "act-tag-trafego-pago", "type": "action", "position": { "x": 560, "y": -220 }, "data": { "label": "Tag: trafego-pago", "action_type": "add_tag", "config": { "tag_name": "trafego-pago" } } },
+    { "id": "act-tag-saude", "type": "action", "position": { "x": 920, "y": -520 }, "data": { "label": "Tag: saude", "action_type": "add_tag", "config": { "tag_name": "saude" } } },
+    { "id": "act-tag-estetica", "type": "action", "position": { "x": 920, "y": -420 }, "data": { "label": "Tag: estetica", "action_type": "add_tag", "config": { "tag_name": "estetica" } } },
+    { "id": "act-tag-imobiliaria", "type": "action", "position": { "x": 920, "y": -320 }, "data": { "label": "Tag: imobiliaria", "action_type": "add_tag", "config": { "tag_name": "imobiliaria" } } },
+    { "id": "act-tag-escritorio-servicos", "type": "action", "position": { "x": 920, "y": -220 }, "data": { "label": "Tag: escritorio-servicos", "action_type": "add_tag", "config": { "tag_name": "escritorio-servicos" } } },
+    { "id": "act-tag-varejo", "type": "action", "position": { "x": 920, "y": -120 }, "data": { "label": "Tag: Varejo", "action_type": "add_tag", "config": { "tag_name": "Varejo" } } },
+    { "id": "act-tag-fit-alto", "type": "action", "position": { "x": 1280, "y": -520 }, "data": { "label": "Tag: fit-alto", "action_type": "add_tag", "config": { "tag_name": "fit-alto" } } }
+  ],
+  "edges": [
+    { "id": "e-entry-ai", "source": "entry-1", "target": "ai-1", "sourceHandle": "default", "targetHandle": "in" },
+
+    { "id": "e-prediagnostico", "source": "ai-1", "target": "act-move-prediagnostico", "sourceHandle": "prediagnostico", "targetHandle": "in" },
+    { "id": "e-qualificacao", "source": "ai-1", "target": "act-move-qualificacao", "sourceHandle": "qualificacao", "targetHandle": "in" },
+    { "id": "e-offer-call", "source": "ai-1", "target": "act-offer-call", "sourceHandle": "oferecer_call", "targetHandle": "in" },
+    { "id": "e-cancel-call", "source": "ai-1", "target": "act-cancel-call", "sourceHandle": "cancelar_call", "targetHandle": "in" },
+    { "id": "e-reschedule-call", "source": "ai-1", "target": "act-reschedule-call", "sourceHandle": "reagendar_call", "targetHandle": "in" },
+    { "id": "e-call-agendada", "source": "ai-1", "target": "act-move-call-agendada", "sourceHandle": "call_agendada", "targetHandle": "in" },
+
+    { "id": "e-sem-fit-tag", "source": "ai-1", "target": "act-tag-fit-baixo", "sourceHandle": "sem_fit", "targetHandle": "in" },
+    { "id": "e-sem-fit-move", "source": "act-tag-fit-baixo", "target": "act-move-sem-fit", "sourceHandle": "default", "targetHandle": "in" },
+    { "id": "e-sem-fit-stop", "source": "act-move-sem-fit", "target": "act-stop-agent", "sourceHandle": "default", "targetHandle": "in" },
+    { "id": "e-baixo-orcamento-tag", "source": "ai-1", "target": "act-tag-baixo-orcamento", "sourceHandle": "baixo_orcamento", "targetHandle": "in" },
+    { "id": "e-baixo-orcamento-move", "source": "act-tag-baixo-orcamento", "target": "act-move-baixo-orcamento", "sourceHandle": "default", "targetHandle": "in" },
+    { "id": "e-baixo-orcamento-stop", "source": "act-move-baixo-orcamento", "target": "act-stop-agent", "sourceHandle": "default", "targetHandle": "in" },
+    { "id": "e-nao-prioridade-tag", "source": "ai-1", "target": "act-tag-objecao-momento", "sourceHandle": "nao_prioridade", "targetHandle": "in" },
+    { "id": "e-nao-prioridade-move", "source": "act-tag-objecao-momento", "target": "act-move-nao-prioridade", "sourceHandle": "default", "targetHandle": "in" },
+    { "id": "e-nao-prioridade-stop", "source": "act-move-nao-prioridade", "target": "act-stop-agent", "sourceHandle": "default", "targetHandle": "in" },
+    { "id": "e-humano-fora-escopo-stop", "source": "ai-1", "target": "act-stop-agent", "sourceHandle": "humano_ou_fora_escopo", "targetHandle": "in" },
+
+    { "id": "e-tag-lp-persia", "source": "ai-1", "target": "act-tag-lp-persia", "sourceHandle": "tag_lp_persia", "targetHandle": "in" },
+    { "id": "e-tag-instagram", "source": "ai-1", "target": "act-tag-instagram", "sourceHandle": "tag_instagram", "targetHandle": "in" },
+    { "id": "e-tag-indicacao", "source": "ai-1", "target": "act-tag-indicacao", "sourceHandle": "tag_indicacao", "targetHandle": "in" },
+    { "id": "e-tag-trafego-pago", "source": "ai-1", "target": "act-tag-trafego-pago", "sourceHandle": "tag_trafego_pago", "targetHandle": "in" },
+    { "id": "e-tag-saude", "source": "ai-1", "target": "act-tag-saude", "sourceHandle": "tag_saude", "targetHandle": "in" },
+    { "id": "e-tag-estetica", "source": "ai-1", "target": "act-tag-estetica", "sourceHandle": "tag_estetica", "targetHandle": "in" },
+    { "id": "e-tag-imobiliaria", "source": "ai-1", "target": "act-tag-imobiliaria", "sourceHandle": "tag_imobiliaria", "targetHandle": "in" },
+    { "id": "e-tag-escritorio-servicos", "source": "ai-1", "target": "act-tag-escritorio-servicos", "sourceHandle": "tag_escritorio_servicos", "targetHandle": "in" },
+    { "id": "e-tag-varejo", "source": "ai-1", "target": "act-tag-varejo", "sourceHandle": "tag_varejo", "targetHandle": "in" },
+    { "id": "e-tag-fit-alto", "source": "ai-1", "target": "act-tag-fit-alto", "sourceHandle": "tag_fit_alto", "targetHandle": "in" }
+  ],
+  "enabled_tool_names": ["emit_event"],
+  "viewport": { "x": 220, "y": 260, "zoom": 0.5 },
+  "reference_names": {
+    "pipelines": { "89a1d134-2995-4a8c-9899-9ff813dc042a": "Atendimento & Vendas" },
+    "stages": {
+      "2386c40f-82cf-4968-85d3-e3b8f13316e4": "Novo Lead",
+      "7fc5d73d-6328-42f6-b549-df6637976704": "Prédiagnóstico",
+      "089c1cd5-f0b0-4a2b-9ffe-92c61a429bd3": "Qualificação",
+      "747d0f5e-c94c-42c1-b78a-306b4888f33b": "Call Agendada",
+      "898a9bf5-353b-4dc4-a3d1-53c8a3ad147b": "Sem resposta",
+      "f04b913b-e885-4e9b-9560-42918d635807": "Contrato assinado",
+      "cc2d0c0c-d609-43ba-81c5-546170a69929": "Call Realizada",
+      "41159848-daae-4a21-b7cc-43185b275021": "Proposta Enviada",
+      "186d2db3-04f7-4799-98c9-0e5cbf19c358": "Negociação",
+      "778c452e-d43f-4f16-9596-8e92bc3136d5": "Aguardando Contrato/Pagamento",
+      "f2278c34-c0ab-413e-a75f-ff56e554574f": "Pagamento Realizado",
+      "a61e9c0c-f04f-4ff7-a2cd-a12800b7d747": "Onboarding Agendado",
+      "d572670d-b918-413c-8c8d-c0594a9f5bc4": "Cliente Ativo",
+      "f2ac5049-bd6c-4d9a-aaa9-739c1fd90f63": "Sem fit",
+      "b3aee706-58e1-4949-a514-34fec707dbb6": "Sem orçamento / achou caro",
+      "acaa7f9d-310f-406b-83e9-8935f818fe0c": "Não é prioridade agora",
+      "b3f1416c-0ab3-47be-a147-b4943711acfe": "Fechou com concorrente"
+    },
+    "agenda_services": { "call": "Call" }
+  }
+}
